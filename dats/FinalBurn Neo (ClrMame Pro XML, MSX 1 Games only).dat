@@ -168,6 +168,18 @@
 		<video type="raster" orientation="horizontal" width="272" height="228" aspectx="4" aspecty="3"/>
 		<driver status="good"/>
 	</game>
+	<game name="3kings" romof="msx" sourcefile="msx/d_msx.cpp">
+		<comment>Homebrew</comment>
+		<description>3Kings ~ Three Kingdoms (M2) (HB, v1.3)</description>
+		<year>2026</year>
+		<manufacturer>Gen Hasegawa</manufacturer>
+		<rom name="3Kings ~ Three Kingdoms v1.3 (2026)(Gen Hasegawa).rom" size="262144" crc="df7e7ca2"/>
+		<rom name="msx.rom" merge="msx.rom" size="32768" crc="a317e6b4"/>
+		<rom name="msxj.rom" merge="msxj.rom" size="32768" crc="071135e0"/>
+		<rom name="kanji.rom" merge="kanji.rom" size="262144" crc="1f6406fb"/>
+		<video type="raster" orientation="horizontal" width="272" height="228" aspectx="4" aspecty="3"/>
+		<driver status="good"/>
+	</game>
 	<game name="4x4offroad" romof="msx" sourcefile="msx/d_msx.cpp">
 		<comment>NB: switch tape side at title screen.</comment>
 		<description>4x4 Off-Road Racing (Euro)</description>
@@ -393,6 +405,18 @@
 		<year>1988</year>
 		<manufacturer>Zigurat Software</manufacturer>
 		<rom name="Afteroids (Euro, ES)(1988)(Zigurat Software).rom" size="131072" crc="8a599dad"/>
+		<rom name="msx.rom" merge="msx.rom" size="32768" crc="a317e6b4"/>
+		<rom name="msxj.rom" merge="msxj.rom" size="32768" crc="071135e0"/>
+		<rom name="kanji.rom" merge="kanji.rom" size="262144" crc="1f6406fb"/>
+		<video type="raster" orientation="horizontal" width="272" height="228" aspectx="4" aspecty="3"/>
+		<driver status="good"/>
+	</game>
+	<game name="airplane" romof="msx" sourcefile="msx/d_msx.cpp">
+		<comment>Homebrew</comment>
+		<description>Airplane (HB)</description>
+		<year>1982-2026</year>
+		<manufacturer>Jeroen Derwort</manufacturer>
+		<rom name="Airplane (1992-2026)(Jeroen Derwort).rom" size="32768" crc="a0b9e934"/>
 		<rom name="msx.rom" merge="msx.rom" size="32768" crc="a317e6b4"/>
 		<rom name="msxj.rom" merge="msxj.rom" size="32768" crc="071135e0"/>
 		<rom name="kanji.rom" merge="kanji.rom" size="262144" crc="1f6406fb"/>
@@ -1208,7 +1232,7 @@
 		<description>Ascend (HB)</description>
 		<year>2022</year>
 		<manufacturer>Inufuto</manufacturer>
-		<rom name="Ascend (2022)(Inufuto).rom" size="9528" crc="81ee38e6"/>
+		<rom name="Ascend (2022)(Inufuto).cas" size="9564" crc="4fb7bbc8"/>
 		<rom name="msx.rom" merge="msx.rom" size="32768" crc="a317e6b4"/>
 		<rom name="msxj.rom" merge="msxj.rom" size="32768" crc="071135e0"/>
 		<rom name="kanji.rom" merge="kanji.rom" size="262144" crc="1f6406fb"/>
@@ -1226,11 +1250,35 @@
 		<video type="raster" orientation="horizontal" width="272" height="228" aspectx="4" aspecty="3"/>
 		<driver status="good"/>
 	</game>
+	<game name="asterescue" romof="msx" sourcefile="msx/d_msx.cpp">
+		<comment>Homebrew</comment>
+		<description>Asteroid Rescue (HB)</description>
+		<year>2026</year>
+		<manufacturer>Electric Adventures</manufacturer>
+		<rom name="Asteroid Rescue (2026)(Electric Adventures).rom" size="49152" crc="f80fc416"/>
+		<rom name="msx.rom" merge="msx.rom" size="32768" crc="a317e6b4"/>
+		<rom name="msxj.rom" merge="msxj.rom" size="32768" crc="071135e0"/>
+		<rom name="kanji.rom" merge="kanji.rom" size="262144" crc="1f6406fb"/>
+		<video type="raster" orientation="horizontal" width="272" height="228" aspectx="4" aspecty="3"/>
+		<driver status="good"/>
+	</game>
 	<game name="astrobls" romof="msx" sourcefile="msx/d_msx.cpp">
 		<description>Astro Blaster (Euro)</description>
 		<year>1988</year>
 		<manufacturer>Eurosoft</manufacturer>
 		<rom name="Astro Blaster (Euro, NL)(1988)(Eurosoft)[RUN'CAS-'].cas" size="21976" crc="550da760"/>
+		<rom name="msx.rom" merge="msx.rom" size="32768" crc="a317e6b4"/>
+		<rom name="msxj.rom" merge="msxj.rom" size="32768" crc="071135e0"/>
+		<rom name="kanji.rom" merge="kanji.rom" size="262144" crc="1f6406fb"/>
+		<video type="raster" orientation="horizontal" width="272" height="228" aspectx="4" aspecty="3"/>
+		<driver status="good"/>
+	</game>
+	<game name="astrojump" romof="msx" sourcefile="msx/d_msx.cpp">
+		<comment>Homebrew</comment>
+		<description>Astro Jump (HB)</description>
+		<year>2026</year>
+		<manufacturer>Tiago Tresoldi, Freja Lindgren</manufacturer>
+		<rom name="Astro Jump (2026)(Tiago Tresoldi, Freja Lindgren).rom" size="16384" crc="cbce45b7"/>
 		<rom name="msx.rom" merge="msx.rom" size="32768" crc="a317e6b4"/>
 		<rom name="msxj.rom" merge="msxj.rom" size="32768" crc="071135e0"/>
 		<rom name="kanji.rom" merge="kanji.rom" size="262144" crc="1f6406fb"/>
@@ -1407,11 +1455,69 @@
 		<video type="raster" orientation="horizontal" width="272" height="228" aspectx="4" aspecty="3"/>
 		<driver status="good"/>
 	</game>
+	<game name="avespacial1" romof="msx" sourcefile="msx/d_msx.cpp">
+		<description>Aventura Espacial I, La: Explorando Mundos (Euro, Spanish)</description>
+		<year>1990</year>
+		<manufacturer>Aventuras AD</manufacturer>
+		<rom name="Aventura Espacial I, La - Explorando Mundos (Euro, ES)(1990)(Aventuras AD)(Side A)[RUN'CAS-'].cas" size="50543" crc="0de4c65e"/>
+		<rom name="msx.rom" merge="msx.rom" size="32768" crc="a317e6b4"/>
+		<rom name="msxj.rom" merge="msxj.rom" size="32768" crc="071135e0"/>
+		<rom name="kanji.rom" merge="kanji.rom" size="262144" crc="1f6406fb"/>
+		<video type="raster" orientation="horizontal" width="272" height="228" aspectx="4" aspecty="3"/>
+		<driver status="good"/>
+	</game>
+	<game name="avespacial2" cloneof="avespacial1" romof="avespacial1" sourcefile="msx/d_msx.cpp">
+		<comment>Password: CANES VENATICI</comment>
+		<description>Aventura Espacial II, La: En los Dominios del Cerebelo (Euro, Spanish)</description>
+		<year>1990</year>
+		<manufacturer>Aventuras AD</manufacturer>
+		<rom name="Aventura Espacial II, La - En los Dominios del Cerebelo (Euro, ES)(1990)(Aventuras AD)(Side B)[RUN'CAS-'].cas" size="52071" crc="7718bb02"/>
+		<rom name="msx.rom" merge="msx.rom" size="32768" crc="a317e6b4"/>
+		<rom name="msxj.rom" merge="msxj.rom" size="32768" crc="071135e0"/>
+		<rom name="kanji.rom" merge="kanji.rom" size="262144" crc="1f6406fb"/>
+		<video type="raster" orientation="horizontal" width="272" height="228" aspectx="4" aspecty="3"/>
+		<driver status="good"/>
+	</game>
+	<game name="avoriginal1" romof="msx" sourcefile="msx/d_msx.cpp">
+		<description>Aventura Original I, La: La Busqueda (Euro, Spanish)</description>
+		<year>1989</year>
+		<manufacturer>Aventuras AD</manufacturer>
+		<rom name="Aventura Original I, La - La Busqueda (Euro, ES)(1989)(Aventuras AD)(Side A)[RUN'CAS-'].cas" size="50440" crc="9d5aeb55"/>
+		<rom name="msx.rom" merge="msx.rom" size="32768" crc="a317e6b4"/>
+		<rom name="msxj.rom" merge="msxj.rom" size="32768" crc="071135e0"/>
+		<rom name="kanji.rom" merge="kanji.rom" size="262144" crc="1f6406fb"/>
+		<video type="raster" orientation="horizontal" width="272" height="228" aspectx="4" aspecty="3"/>
+		<driver status="good"/>
+	</game>
+	<game name="avoriginal2" cloneof="avoriginal1" romof="avoriginal1" sourcefile="msx/d_msx.cpp">
+		<comment>Password: TIMACUS</comment>
+		<description>Aventura Original II, La: El Encuentro (Euro, Spanish)</description>
+		<year>1989</year>
+		<manufacturer>Aventuras AD</manufacturer>
+		<rom name="Aventura Original II, La - El Encuentro (Euro, ES)(1989)(Aventuras AD)(Side B)[RUN'CAS-'].cas" size="53944" crc="eeac4cca"/>
+		<rom name="msx.rom" merge="msx.rom" size="32768" crc="a317e6b4"/>
+		<rom name="msxj.rom" merge="msxj.rom" size="32768" crc="071135e0"/>
+		<rom name="kanji.rom" merge="kanji.rom" size="262144" crc="1f6406fb"/>
+		<video type="raster" orientation="horizontal" width="272" height="228" aspectx="4" aspecty="3"/>
+		<driver status="good"/>
+	</game>
 	<game name="averno" romof="msx" sourcefile="msx/d_msx.cpp">
 		<description>Averno (Euro, Spanish)</description>
 		<year>1989</year>
 		<manufacturer>Proein Soft Line</manufacturer>
 		<rom name="Averno (Euro, ES)(1989)(Proein Soft Line)[RUN'CAS-'].cas" size="20446" crc="9d6996a4"/>
+		<rom name="msx.rom" merge="msx.rom" size="32768" crc="a317e6b4"/>
+		<rom name="msxj.rom" merge="msxj.rom" size="32768" crc="071135e0"/>
+		<rom name="kanji.rom" merge="kanji.rom" size="262144" crc="1f6406fb"/>
+		<video type="raster" orientation="horizontal" width="272" height="228" aspectx="4" aspecty="3"/>
+		<driver status="good"/>
+	</game>
+	<game name="awass" romof="msx" sourcefile="msx/d_msx.cpp">
+		<comment>Homebrew</comment>
+		<description>Awass (HB)</description>
+		<year>2026</year>
+		<manufacturer>Inufuto</manufacturer>
+		<rom name="Awass (2026)(Inufuto).cas" size="9356" crc="01a17136"/>
 		<rom name="msx.rom" merge="msx.rom" size="32768" crc="a317e6b4"/>
 		<rom name="msxj.rom" merge="msxj.rom" size="32768" crc="071135e0"/>
 		<rom name="kanji.rom" merge="kanji.rom" size="262144" crc="1f6406fb"/>
@@ -1531,7 +1637,7 @@
 	</game>
 	<game name="gantan" romof="msx" sourcefile="msx/d_msx.cpp">
 		<comment>Homebrew</comment>
-		<description>Back to the Gantan - Year of the Rat (HB)</description>
+		<description>Back to the Gantan: Year of the Rat (HB)</description>
 		<year>2020</year>
 		<manufacturer>Nao</manufacturer>
 		<rom name="Back to the Gantan (2020)(Nao).rom" size="524288" crc="171d176b"/>
@@ -1894,7 +2000,7 @@
 		<description>Battlot (HB)</description>
 		<year>2021</year>
 		<manufacturer>Inufuto</manufacturer>
-		<rom name="Battlot (2021)(Inufuto).rom" size="9662" crc="4f14d982"/>
+		<rom name="Battlot (2021)(Inufuto).cas" size="9771" crc="f29c8e55"/>
 		<rom name="msx.rom" merge="msx.rom" size="32768" crc="a317e6b4"/>
 		<rom name="msxj.rom" merge="msxj.rom" size="32768" crc="071135e0"/>
 		<rom name="kanji.rom" merge="kanji.rom" size="262144" crc="1f6406fb"/>
@@ -2019,6 +2125,18 @@
 		<year>2006</year>
 		<manufacturer>Darkstone</manufacturer>
 		<rom name="BeeZ (2006)(Darkstone).rom" size="32768" crc="c51814db"/>
+		<rom name="msx.rom" merge="msx.rom" size="32768" crc="a317e6b4"/>
+		<rom name="msxj.rom" merge="msxj.rom" size="32768" crc="071135e0"/>
+		<rom name="kanji.rom" merge="kanji.rom" size="262144" crc="1f6406fb"/>
+		<video type="raster" orientation="horizontal" width="272" height="228" aspectx="4" aspecty="3"/>
+		<driver status="good"/>
+	</game>
+	<game name="berzerk" romof="msx" sourcefile="msx/d_msx.cpp">
+		<comment>Homebrew</comment>
+		<description>Berzerk (HB)</description>
+		<year>2026</year>
+		<manufacturer>Pixel Forge</manufacturer>
+		<rom name="Berzerk (2026)(Pixel Forge).rom" size="32768" crc="d129de5d"/>
 		<rom name="msx.rom" merge="msx.rom" size="32768" crc="a317e6b4"/>
 		<rom name="msxj.rom" merge="msxj.rom" size="32768" crc="071135e0"/>
 		<rom name="kanji.rom" merge="kanji.rom" size="262144" crc="1f6406fb"/>
@@ -2414,6 +2532,18 @@
 		<video type="raster" orientation="horizontal" width="272" height="228" aspectx="4" aspecty="3"/>
 		<driver status="good"/>
 	</game>
+	<game name="boltmsx" romof="msx" sourcefile="msx/d_msx.cpp">
+		<comment>Homebrew</comment>
+		<description>BOLT: Escape from the Factory (HB)</description>
+		<year>2026</year>
+		<manufacturer>DD Studios</manufacturer>
+		<rom name="BOLT - Escape from the Factory (2026)(DD Studios).rom" size="32768" crc="8aaa6bbe"/>
+		<rom name="msx.rom" merge="msx.rom" size="32768" crc="a317e6b4"/>
+		<rom name="msxj.rom" merge="msxj.rom" size="32768" crc="071135e0"/>
+		<rom name="kanji.rom" merge="kanji.rom" size="262144" crc="1f6406fb"/>
+		<video type="raster" orientation="horizontal" width="272" height="228" aspectx="4" aspecty="3"/>
+		<driver status="good"/>
+	</game>
 	<game name="bombjack" romof="msx" sourcefile="msx/d_msx.cpp">
 		<comment>Homebrew</comment>
 		<description>Bomb Jack (HB, v1.2)</description>
@@ -2463,8 +2593,8 @@
 	<game name="bombmank1" cloneof="bombman" romof="bombman" sourcefile="msx/d_msx.cpp">
 		<description>Bomber Man (Korea)</description>
 		<year>1986</year>
-		<manufacturer>Korea Soft Bank</manufacturer>
-		<rom name="Bomber Man (Korea)(1986)(Korea Soft Bank).rom" size="16384" crc="3df1f56f"/>
+		<manufacturer>Korea SoftBank</manufacturer>
+		<rom name="Bomber Man (Korea)(1986)(Korea SoftBank).rom" size="16384" crc="3df1f56f"/>
 		<rom name="msx.rom" merge="msx.rom" size="32768" crc="a317e6b4"/>
 		<rom name="msxj.rom" merge="msxj.rom" size="32768" crc="071135e0"/>
 		<rom name="kanji.rom" merge="kanji.rom" size="262144" crc="1f6406fb"/>
@@ -2474,8 +2604,8 @@
 	<game name="bombmank2" cloneof="bombman" romof="bombman" sourcefile="msx/d_msx.cpp">
 		<description>Bomber Man (Korea, Alt)</description>
 		<year>1986</year>
-		<manufacturer>Korea Soft Bank</manufacturer>
-		<rom name="Bomber Man (Korea, Alt)(1986)(Korea Soft Bank).rom" size="8192" crc="c9a2c37e"/>
+		<manufacturer>Korea SoftBank</manufacturer>
+		<rom name="Bomber Man (Korea, Alt)(1986)(Korea SoftBank).rom" size="8192" crc="c9a2c37e"/>
 		<rom name="msx.rom" merge="msx.rom" size="32768" crc="a317e6b4"/>
 		<rom name="msxj.rom" merge="msxj.rom" size="32768" crc="071135e0"/>
 		<rom name="kanji.rom" merge="kanji.rom" size="262144" crc="1f6406fb"/>
@@ -3114,6 +3244,18 @@
 		<video type="raster" orientation="horizontal" width="272" height="228" aspectx="4" aspecty="3"/>
 		<driver status="good"/>
 	</game>
+	<game name="c0man" romof="msx" sourcefile="msx/d_msx.cpp">
+		<comment>Homebrew</comment>
+		<description>c0MAN (HB, v1.1)</description>
+		<year>2026</year>
+		<manufacturer>FONY</manufacturer>
+		<rom name="c0MAN v1.1 (2026)(FONY).rom" size="16384" crc="8c63b2c0"/>
+		<rom name="msx.rom" merge="msx.rom" size="32768" crc="a317e6b4"/>
+		<rom name="msxj.rom" merge="msxj.rom" size="32768" crc="071135e0"/>
+		<rom name="kanji.rom" merge="kanji.rom" size="262144" crc="1f6406fb"/>
+		<video type="raster" orientation="horizontal" width="272" height="228" aspectx="4" aspecty="3"/>
+		<driver status="good"/>
+	</game>
 	<game name="cso" romof="msx" sourcefile="msx/d_msx.cpp">
 		<description>C_So! (Japan)</description>
 		<year>1985</year>
@@ -3174,7 +3316,19 @@
 		<description>Cacorm (HB)</description>
 		<year>2022</year>
 		<manufacturer>Inufuto</manufacturer>
-		<rom name="Cacorm (2022)(Inufuto).rom" size="8357" crc="d32b2732"/>
+		<rom name="Cacorm (2022)(Inufuto).cas" size="8363" crc="7d9a0cb1"/>
+		<rom name="msx.rom" merge="msx.rom" size="32768" crc="a317e6b4"/>
+		<rom name="msxj.rom" merge="msxj.rom" size="32768" crc="071135e0"/>
+		<rom name="kanji.rom" merge="kanji.rom" size="262144" crc="1f6406fb"/>
+		<video type="raster" orientation="horizontal" width="272" height="228" aspectx="4" aspecty="3"/>
+		<driver status="good"/>
+	</game>
+	<game name="calebeadv" romof="msx" sourcefile="msx/d_msx.cpp">
+		<comment>Homebrew</comment>
+		<description>Calebe Adventure (HB, v1.3)</description>
+		<year>2026</year>
+		<manufacturer>Paulo Pereira &amp; Calebe Rodrigues Goncalves</manufacturer>
+		<rom name="Calebe Adventure v1.3 (2026)(Paulo Pereira &amp; Calebe Rodrigues Goncalves).rom" size="393216" crc="3625af7b"/>
 		<rom name="msx.rom" merge="msx.rom" size="32768" crc="a317e6b4"/>
 		<rom name="msxj.rom" merge="msxj.rom" size="32768" crc="071135e0"/>
 		<rom name="kanji.rom" merge="kanji.rom" size="262144" crc="1f6406fb"/>
@@ -3595,7 +3749,7 @@
 		<description>Cavit (HB)</description>
 		<year>2021</year>
 		<manufacturer>Inufuto</manufacturer>
-		<rom name="Cavit (2021)(Inufuto).rom" size="9791" crc="32ad4281"/>
+		<rom name="Cavit (2021)(Inufuto).cas" size="9892" crc="fc10fe98"/>
 		<rom name="msx.rom" merge="msx.rom" size="32768" crc="a317e6b4"/>
 		<rom name="msxj.rom" merge="msxj.rom" size="32768" crc="071135e0"/>
 		<rom name="kanji.rom" merge="kanji.rom" size="262144" crc="1f6406fb"/>
@@ -3630,6 +3784,18 @@
 		<year>2019-20</year>
 		<manufacturer>Spacesugar</manufacturer>
 		<rom name="Chambers of Thyrea (2020)(Spacesugar).rom" size="32768" crc="2da2f419"/>
+		<rom name="msx.rom" merge="msx.rom" size="32768" crc="a317e6b4"/>
+		<rom name="msxj.rom" merge="msxj.rom" size="32768" crc="071135e0"/>
+		<rom name="kanji.rom" merge="kanji.rom" size="262144" crc="1f6406fb"/>
+		<video type="raster" orientation="horizontal" width="272" height="228" aspectx="4" aspecty="3"/>
+		<driver status="good"/>
+	</game>
+	<game name="champbilliards" romof="msx" sourcefile="msx/d_msx.cpp">
+		<comment>Homebrew</comment>
+		<description>Champion Billiards (HB)</description>
+		<year>2020</year>
+		<manufacturer>Mastropiero</manufacturer>
+		<rom name="Champion Billiards (2020)(Mastropiero).rom" size="32768" crc="6e647e49"/>
 		<rom name="msx.rom" merge="msx.rom" size="32768" crc="a317e6b4"/>
 		<rom name="msxj.rom" merge="msxj.rom" size="32768" crc="071135e0"/>
 		<rom name="kanji.rom" merge="kanji.rom" size="262144" crc="1f6406fb"/>
@@ -3803,6 +3969,29 @@
 		<video type="raster" orientation="horizontal" width="272" height="228" aspectx="4" aspecty="3"/>
 		<driver status="good"/>
 	</game>
+	<game name="chichenitza1" romof="msx" sourcefile="msx/d_msx.cpp">
+		<description>Chichen Itza - Part 1 (Euro, Spanish)</description>
+		<year>1992</year>
+		<manufacturer>Aventuras AD</manufacturer>
+		<rom name="Chichen Itza - Part 1 (Euro, ES)(1992)(Aventuras AD)(Side A)[RUN'CAS-'].cas" size="58151" crc="06b447ba"/>
+		<rom name="msx.rom" merge="msx.rom" size="32768" crc="a317e6b4"/>
+		<rom name="msxj.rom" merge="msxj.rom" size="32768" crc="071135e0"/>
+		<rom name="kanji.rom" merge="kanji.rom" size="262144" crc="1f6406fb"/>
+		<video type="raster" orientation="horizontal" width="272" height="228" aspectx="4" aspecty="3"/>
+		<driver status="good"/>
+	</game>
+	<game name="chichenitza2" cloneof="chichenitza1" romof="chichenitza1" sourcefile="msx/d_msx.cpp">
+		<comment>Password: RICO PAPASITO</comment>
+		<description>Chichen Itza - Part 2 (Euro, Spanish)</description>
+		<year>1992</year>
+		<manufacturer>Aventuras AD</manufacturer>
+		<rom name="Chichen Itza - Part 2 (Euro, ES)(1992)(Aventuras AD)(Side B)[RUN'CAS-'].cas" size="51111" crc="d1e12c88"/>
+		<rom name="msx.rom" merge="msx.rom" size="32768" crc="a317e6b4"/>
+		<rom name="msxj.rom" merge="msxj.rom" size="32768" crc="071135e0"/>
+		<rom name="kanji.rom" merge="kanji.rom" size="262144" crc="1f6406fb"/>
+		<video type="raster" orientation="horizontal" width="272" height="228" aspectx="4" aspecty="3"/>
+		<driver status="good"/>
+	</game>
 	<game name="chickfighter" romof="msx" sourcefile="msx/d_msx.cpp">
 		<description>Chick Fighter ~ Hiyoko Fighter (Japan)</description>
 		<year>1983</year>
@@ -3850,10 +4039,10 @@
 	</game>
 	<game name="chimneyman" romof="msx" sourcefile="msx/d_msx.cpp">
 		<comment>Homebrew, DSK2ROM conversion</comment>
-		<description>ChimneyMan (HB, v1.5)</description>
+		<description>Chimney Man (HB, v1.5)</description>
 		<year>2024</year>
 		<manufacturer>GameCast Entertainment</manufacturer>
-		<rom name="ChimneyMan v1.5 (2024)(GameCast).rom" size="753664" crc="3a36ef6a"/>
+		<rom name="Chimney Man v1.5 (2024)(GameCast).rom" size="753664" crc="3a36ef6a"/>
 		<rom name="msx.rom" merge="msx.rom" size="32768" crc="a317e6b4"/>
 		<rom name="msxj.rom" merge="msxj.rom" size="32768" crc="071135e0"/>
 		<rom name="kanji.rom" merge="kanji.rom" size="262144" crc="1f6406fb"/>
@@ -3997,6 +4186,18 @@
 		<year>1990</year>
 		<manufacturer>Positive</manufacturer>
 		<rom name="Choy-Lee-Fut Kung-Fu Warrior (Euro, ES)(1990)(Positive)[RUN'CAS-'].cas" size="39899" crc="59a62215"/>
+		<rom name="msx.rom" merge="msx.rom" size="32768" crc="a317e6b4"/>
+		<rom name="msxj.rom" merge="msxj.rom" size="32768" crc="071135e0"/>
+		<rom name="kanji.rom" merge="kanji.rom" size="262144" crc="1f6406fb"/>
+		<video type="raster" orientation="horizontal" width="272" height="228" aspectx="4" aspecty="3"/>
+		<driver status="good"/>
+	</game>
+	<game name="chronorunner" romof="msx" sourcefile="msx/d_msx.cpp">
+		<comment>Homebrew</comment>
+		<description>Chrono Runner (HB, v1.1)</description>
+		<year>2026</year>
+		<manufacturer>MSX Italia Association</manufacturer>
+		<rom name="Chrono Runner v1.1 (2026)(MSX Italia Association).rom" size="131072" crc="5652e7a1"/>
 		<rom name="msx.rom" merge="msx.rom" size="32768" crc="a317e6b4"/>
 		<rom name="msxj.rom" merge="msxj.rom" size="32768" crc="071135e0"/>
 		<rom name="kanji.rom" merge="kanji.rom" size="262144" crc="1f6406fb"/>
@@ -4293,7 +4494,7 @@
 		<driver status="good"/>
 	</game>
 	<game name="cnyumon" romof="msx" sourcefile="msx/d_msx.cpp">
-		<description>Computer Nyuumon ~ Computer Lessons (Japan)</description>
+		<description>Computer Nyuumon (Japan)</description>
 		<year>1985</year>
 		<manufacturer>Casio</manufacturer>
 		<rom name="Computer Nyuumon - Computer Lessons (Japan)(1985)(Casio).rom" size="32768" crc="50bb1930"/>
@@ -4374,6 +4575,18 @@
 		<year>1983</year>
 		<manufacturer>Sega</manufacturer>
 		<rom name="Congo Bongo (Japan)(1983)(Sega).rom" size="65536" crc="cb054111"/>
+		<rom name="msx.rom" merge="msx.rom" size="32768" crc="a317e6b4"/>
+		<rom name="msxj.rom" merge="msxj.rom" size="32768" crc="071135e0"/>
+		<rom name="kanji.rom" merge="kanji.rom" size="262144" crc="1f6406fb"/>
+		<video type="raster" orientation="horizontal" width="272" height="228" aspectx="4" aspecty="3"/>
+		<driver status="good"/>
+	</game>
+	<game name="congobongo3d" romof="msx" sourcefile="msx/d_msx.cpp">
+		<comment>Homebrew</comment>
+		<description>Congo Bongo: The Isometric Edition (HB, v1.1)</description>
+		<year>2026</year>
+		<manufacturer>Mastropiero</manufacturer>
+		<rom name="Congo Bongo - The Isometric Edition v1.1 (2026)(Mastropiero).rom" size="32768" crc="3c403f70"/>
 		<rom name="msx.rom" merge="msx.rom" size="32768" crc="a317e6b4"/>
 		<rom name="msxj.rom" merge="msxj.rom" size="32768" crc="071135e0"/>
 		<rom name="kanji.rom" merge="kanji.rom" size="262144" crc="1f6406fb"/>
@@ -4905,7 +5118,7 @@
 		<video type="raster" orientation="horizontal" width="272" height="228" aspectx="4" aspecty="3"/>
 		<driver status="good"/>
 	</game>
-	<game name="dskeiba" romof="msx" sourcefile="msx/d_msx.cpp">
+	<game name="dskeiba" cloneof="exjockey" romof="exjockey" sourcefile="msx/d_msx.cpp">
 		<description>Dai Shougai Keiba (Japan)</description>
 		<year>1984</year>
 		<manufacturer>Casio</manufacturer>
@@ -5109,7 +5322,7 @@
 		<driver status="good"/>
 	</game>
 	<game name="deepdng2" romof="msx" sourcefile="msx/d_msx.cpp">
-		<description>Deep Dungeon II - Yuushi no Monshou (Japan)</description>
+		<description>Deep Dungeon II: Yuushi no Monshou (Japan)</description>
 		<year>1988</year>
 		<manufacturer>ScapTrust</manufacturer>
 		<rom name="Deep Dungeon II (Japan)(1988)(ScapTrust).rom" size="131072" crc="101db19c"/>
@@ -5397,6 +5610,30 @@
 		<video type="raster" orientation="horizontal" width="272" height="228" aspectx="4" aspecty="3"/>
 		<driver status="good"/>
 	</game>
+	<game name="cozumel1" romof="msx" sourcefile="msx/d_msx.cpp">
+		<description>Diosa de Cozumel, La - Part 1 (Euro, Spanish)</description>
+		<year>1990</year>
+		<manufacturer>Aventuras AD</manufacturer>
+		<rom name="Diosa de Cozumel, La - Part 1 (Euro, ES)(1990)(Aventuras AD)(Side A)[RUN'CAS-'].cas" size="61338" crc="a97f3695"/>
+		<rom name="msx.rom" merge="msx.rom" size="32768" crc="a317e6b4"/>
+		<rom name="msxj.rom" merge="msxj.rom" size="32768" crc="071135e0"/>
+		<rom name="kanji.rom" merge="kanji.rom" size="262144" crc="1f6406fb"/>
+		<video type="raster" orientation="horizontal" width="272" height="228" aspectx="4" aspecty="3"/>
+		<driver status="good"/>
+	</game>
+	<game name="cozumel2" cloneof="cozumel1" romof="cozumel1" sourcefile="msx/d_msx.cpp">
+		<comment>To start Part 2 change tape to Side B and enter PARTE2</comment>
+		<description>Diosa de Cozumel, La - Part 2 (Euro, Spanish)</description>
+		<year>1990</year>
+		<manufacturer>Aventuras AD</manufacturer>
+		<rom name="Diosa de Cozumel, La - Part 2 (Euro, ES)(1990)(Aventuras AD)(Side B)[RUN'CAS-'].cas" size="60916" crc="158b94e7"/>
+		<rom name="Diosa de Cozumel, La - Part 2 (Euro, ES)(1990)(Aventuras AD)(PARTE2)[RUN'CAS-'].cas" size="554" crc="d5a4b94f"/>
+		<rom name="msx.rom" merge="msx.rom" size="32768" crc="a317e6b4"/>
+		<rom name="msxj.rom" merge="msxj.rom" size="32768" crc="071135e0"/>
+		<rom name="kanji.rom" merge="kanji.rom" size="262144" crc="1f6406fb"/>
+		<video type="raster" orientation="horizontal" width="272" height="228" aspectx="4" aspecty="3"/>
+		<driver status="good"/>
+	</game>
 	<game name="dipdip" romof="msx" sourcefile="msx/d_msx.cpp">
 		<description>Dip Dip (Euro, Spanish)</description>
 		<year>1985</year>
@@ -5492,6 +5729,18 @@
 		<year>1985</year>
 		<manufacturer>Sega</manufacturer>
 		<rom name="Doki Doki Penguin Land (Japan, Alt)(1985)(Sega).rom" size="32768" crc="de4af7f6"/>
+		<rom name="msx.rom" merge="msx.rom" size="32768" crc="a317e6b4"/>
+		<rom name="msxj.rom" merge="msxj.rom" size="32768" crc="071135e0"/>
+		<rom name="kanji.rom" merge="kanji.rom" size="262144" crc="1f6406fb"/>
+		<video type="raster" orientation="horizontal" width="272" height="228" aspectx="4" aspecty="3"/>
+		<driver status="good"/>
+	</game>
+	<game name="quijote" romof="msx" sourcefile="msx/d_msx.cpp">
+		<comment>Homebrew, Password Part 2: EL INGENIOSO HIDALGO</comment>
+		<description>Don Quijote (Spanish) (HB)</description>
+		<year>2026</year>
+		<manufacturer>FX Software</manufacturer>
+		<rom name="Don Quijote ES (2026)(FX Software).rom" size="327680" crc="8614a193"/>
 		<rom name="msx.rom" merge="msx.rom" size="32768" crc="a317e6b4"/>
 		<rom name="msxj.rom" merge="msxj.rom" size="32768" crc="071135e0"/>
 		<rom name="kanji.rom" merge="kanji.rom" size="262144" crc="1f6406fb"/>
@@ -6130,6 +6379,18 @@
 		<video type="raster" orientation="horizontal" width="272" height="228" aspectx="4" aspecty="3"/>
 		<driver status="good"/>
 	</game>
+	<game name="endurance" romof="msx" sourcefile="msx/d_msx.cpp">
+		<comment>Homebrew</comment>
+		<description>Endurance (HB)</description>
+		<year>2020</year>
+		<manufacturer>Fabio Ritter</manufacturer>
+		<rom name="Endurance (2020)(Fabio Ritter).rom" size="49120" crc="13caaac6"/>
+		<rom name="msx.rom" merge="msx.rom" size="32768" crc="a317e6b4"/>
+		<rom name="msxj.rom" merge="msxj.rom" size="32768" crc="071135e0"/>
+		<rom name="kanji.rom" merge="kanji.rom" size="262144" crc="1f6406fb"/>
+		<video type="raster" orientation="horizontal" width="272" height="228" aspectx="4" aspecty="3"/>
+		<driver status="good"/>
+	</game>
 	<game name="entombed" romof="msx" sourcefile="msx/d_msx.cpp">
 		<comment>Homebrew</comment>
 		<description>Entombed (HB, v1.1)</description>
@@ -6256,7 +6517,7 @@
 		<driver status="good"/>
 	</game>
 	<game name="exerion2" romof="msx" sourcefile="msx/d_msx.cpp">
-		<description>Exerion II - Zorni (Japan)</description>
+		<description>Exerion II: Zorni (Japan)</description>
 		<year>1985</year>
 		<manufacturer>Toshiba EMI</manufacturer>
 		<rom name="Exerion II - Zorni (Japan)(1985)(Toshiba EMI).rom" size="16384" crc="0b6c146f"/>
@@ -6267,7 +6528,7 @@
 		<driver status="good"/>
 	</game>
 	<game name="exerion2a" cloneof="exerion2" romof="exerion2" sourcefile="msx/d_msx.cpp">
-		<description>Exerion II - Zorni (Japan, Alt)</description>
+		<description>Exerion II: Zorni (Japan, Alt)</description>
 		<year>1985</year>
 		<manufacturer>Toshiba EMI</manufacturer>
 		<rom name="Exerion II - Zorni (Japan, Alt)(1985)(Toshiba EMI).rom" size="16384" crc="f3144243"/>
@@ -6361,6 +6622,18 @@
 		<year>1987</year>
 		<manufacturer>Eaglesoft</manufacturer>
 		<rom name="Exterminator (Euro, NL)(1987)(Eaglesoft)[RUN'CAS-'].cas" size="27056" crc="ccec8d53"/>
+		<rom name="msx.rom" merge="msx.rom" size="32768" crc="a317e6b4"/>
+		<rom name="msxj.rom" merge="msxj.rom" size="32768" crc="071135e0"/>
+		<rom name="kanji.rom" merge="kanji.rom" size="262144" crc="1f6406fb"/>
+		<video type="raster" orientation="horizontal" width="272" height="228" aspectx="4" aspecty="3"/>
+		<driver status="good"/>
+	</game>
+	<game name="eyebrawls" romof="msx" sourcefile="msx/d_msx.cpp">
+		<comment>Homebrew</comment>
+		<description>Eye Brawls (HB, 5-9-26)</description>
+		<year>2026</year>
+		<manufacturer>Jess Creations</manufacturer>
+		<rom name="Eye Brawls 5-9-26 (2026)(Jess Creations).rom" size="32768" crc="c1a37604"/>
 		<rom name="msx.rom" merge="msx.rom" size="32768" crc="a317e6b4"/>
 		<rom name="msxj.rom" merge="msxj.rom" size="32768" crc="071135e0"/>
 		<rom name="kanji.rom" merge="kanji.rom" size="262144" crc="1f6406fb"/>
@@ -6825,7 +7098,7 @@
 		<driver status="good"/>
 	</game>
 	<game name="fsim" romof="msx" sourcefile="msx/d_msx.cpp">
-		<description>Flight Simulator - Gyorai Kougeki (Japan)</description>
+		<description>Flight Simulator: Gyorai Kougeki (Japan)</description>
 		<year>1988</year>
 		<manufacturer>subLOGIC</manufacturer>
 		<rom name="Flight Simulator - Gyorai Kougeki (Japan)(1988)(subLOGIC).rom" size="131072" crc="a6165bd4"/>
@@ -6886,6 +7159,18 @@
 		<year>2021</year>
 		<manufacturer>Robosoft</manufacturer>
 		<rom name="FlyGuy (2021)(Robosoft).rom" size="32768" crc="955fc82b"/>
+		<rom name="msx.rom" merge="msx.rom" size="32768" crc="a317e6b4"/>
+		<rom name="msxj.rom" merge="msxj.rom" size="32768" crc="071135e0"/>
+		<rom name="kanji.rom" merge="kanji.rom" size="262144" crc="1f6406fb"/>
+		<video type="raster" orientation="horizontal" width="272" height="228" aspectx="4" aspecty="3"/>
+		<driver status="good"/>
+	</game>
+	<game name="flyingshark" romof="msx" sourcefile="msx/d_msx.cpp">
+		<comment>Homebrew, TI-99 version made by Rasmus</comment>
+		<description>Flying Shark - TI992MSX (HB)</description>
+		<year>2026</year>
+		<manufacturer>Maggoo</manufacturer>
+		<rom name="Flying Shark - TI992MSX (2026)(Maggoo).rom" size="524288" crc="35310951"/>
 		<rom name="msx.rom" merge="msx.rom" size="32768" crc="a317e6b4"/>
 		<rom name="msxj.rom" merge="msxj.rom" size="32768" crc="071135e0"/>
 		<rom name="kanji.rom" merge="kanji.rom" size="262144" crc="1f6406fb"/>
@@ -7195,6 +7480,18 @@
 		<video type="raster" orientation="horizontal" width="272" height="228" aspectx="4" aspecty="3"/>
 		<driver status="good"/>
 	</game>
+	<game name="galaxy" romof="msx" sourcefile="msx/d_msx.cpp">
+		<comment>Homebrew</comment>
+		<description>Galaxy (HB)</description>
+		<year>2026</year>
+		<manufacturer>Gamecast Entertainment</manufacturer>
+		<rom name="Galaxy (2026)(Gamecast Entertainment).rom" size="32768" crc="be4cdb4c"/>
+		<rom name="msx.rom" merge="msx.rom" size="32768" crc="a317e6b4"/>
+		<rom name="msxj.rom" merge="msxj.rom" size="32768" crc="071135e0"/>
+		<rom name="kanji.rom" merge="kanji.rom" size="262144" crc="1f6406fb"/>
+		<video type="raster" orientation="horizontal" width="272" height="228" aspectx="4" aspecty="3"/>
+		<driver status="good"/>
+	</game>
 	<game name="galforce" romof="msx" sourcefile="msx/d_msx.cpp">
 		<description>Gall Force: Defense of Chaos (Japan)</description>
 		<year>1986</year>
@@ -7383,10 +7680,10 @@
 	</game>
 	<game name="genesis" romof="msx" sourcefile="msx/d_msx.cpp">
 		<comment>Homebrew</comment>
-		<description>Genesis: dawn of a new day (HB)</description>
+		<description>Genesis: Dawn of a New Day (HB)</description>
 		<year>2012</year>
 		<manufacturer>Retroworks</manufacturer>
-		<rom name="Genesis dawn of a new day (2012)(Retroworks).rom" size="131072" crc="391e6f9a"/>
+		<rom name="Genesis - Dawn of a New Day (2012)(Retroworks).rom" size="131072" crc="391e6f9a"/>
 		<rom name="msx.rom" merge="msx.rom" size="32768" crc="a317e6b4"/>
 		<rom name="msxj.rom" merge="msxj.rom" size="32768" crc="071135e0"/>
 		<rom name="kanji.rom" merge="kanji.rom" size="262144" crc="1f6406fb"/>
@@ -7896,10 +8193,22 @@
 	</game>
 	<game name="grielex" cloneof="griel" romof="griel" sourcefile="msx/d_msx.cpp">
 		<comment>Homebrew</comment>
-		<description>Griel's Quest for the Sangraal - Extended Version (HB)</description>
+		<description>Griel's Quest for the Sangraal: Extended Version (HB)</description>
 		<year>2005</year>
 		<manufacturer>Karoshi Corporation</manufacturer>
 		<rom name="Griel's Quest for the Sangraal EX (2005)(Karoshi Corp.).rom" size="32768" crc="c9427fe2"/>
+		<rom name="msx.rom" merge="msx.rom" size="32768" crc="a317e6b4"/>
+		<rom name="msxj.rom" merge="msxj.rom" size="32768" crc="071135e0"/>
+		<rom name="kanji.rom" merge="kanji.rom" size="262144" crc="1f6406fb"/>
+		<video type="raster" orientation="horizontal" width="272" height="228" aspectx="4" aspecty="3"/>
+		<driver status="good"/>
+	</game>
+	<game name="gssoccer" romof="msx" sourcefile="msx/d_msx.cpp">
+		<comment>Homebrew</comment>
+		<description>GS Soccer (HB, v1.3)</description>
+		<year>2025</year>
+		<manufacturer>Fausto Pracek</manufacturer>
+		<rom name="GS Soccer v1.3 (2025)(Fausto Pracek).rom" size="16384" crc="80706f87"/>
 		<rom name="msx.rom" merge="msx.rom" size="32768" crc="a317e6b4"/>
 		<rom name="msxj.rom" merge="msxj.rom" size="32768" crc="071135e0"/>
 		<rom name="kanji.rom" merge="kanji.rom" size="262144" crc="1f6406fb"/>
@@ -7922,6 +8231,18 @@
 		<year>1986</year>
 		<manufacturer>Compile</manufacturer>
 		<rom name="Guardic (Japan, Alt)(1986)(Compile).rom" size="32768" crc="106230b8"/>
+		<rom name="msx.rom" merge="msx.rom" size="32768" crc="a317e6b4"/>
+		<rom name="msxj.rom" merge="msxj.rom" size="32768" crc="071135e0"/>
+		<rom name="kanji.rom" merge="kanji.rom" size="262144" crc="1f6406fb"/>
+		<video type="raster" orientation="horizontal" width="272" height="228" aspectx="4" aspecty="3"/>
+		<driver status="good"/>
+	</game>
+	<game name="gvajillas" romof="msx" sourcefile="msx/d_msx.cpp">
+		<comment>Homebrew, Password Part 2: SPIELBERG</comment>
+		<description>Guerra de las Vajillas, La (Spanish) (HB)</description>
+		<year>2019</year>
+		<manufacturer>FX Software</manufacturer>
+		<rom name="Guerra de las Vajillas, La ES (2019)(FX Software).rom" size="327680" crc="47dcd091"/>
 		<rom name="msx.rom" merge="msx.rom" size="32768" crc="a317e6b4"/>
 		<rom name="msxj.rom" merge="msxj.rom" size="32768" crc="071135e0"/>
 		<rom name="kanji.rom" merge="kanji.rom" size="262144" crc="1f6406fb"/>
@@ -8013,7 +8334,7 @@
 		<description>Guntus (HB)</description>
 		<year>2022</year>
 		<manufacturer>Inufuto</manufacturer>
-		<rom name="Guntus (2022)(Inufuto).rom" size="11733" crc="54722d30"/>
+		<rom name="Guntus (2022)(Inufuto).cas" size="11755" crc="38f7d711"/>
 		<rom name="msx.rom" merge="msx.rom" size="32768" crc="a317e6b4"/>
 		<rom name="msxj.rom" merge="msxj.rom" size="32768" crc="071135e0"/>
 		<rom name="kanji.rom" merge="kanji.rom" size="262144" crc="1f6406fb"/>
@@ -8328,10 +8649,10 @@
 		<driver status="good"/>
 	</game>
 	<game name="helitank" romof="msx" sourcefile="msx/d_msx.cpp">
-		<description>Helitank (Japan)</description>
+		<description>Heli-tank (Japan)</description>
 		<year>1984</year>
 		<manufacturer>ASCII Corp.</manufacturer>
-		<rom name="Helitank (Japan)(1984)(ASCII).rom" size="16384" crc="cd63cd50"/>
+		<rom name="Heli-tank (Japan)(1984)(ASCII).rom" size="16384" crc="cd63cd50"/>
 		<rom name="msx.rom" merge="msx.rom" size="32768" crc="a317e6b4"/>
 		<rom name="msxj.rom" merge="msxj.rom" size="32768" crc="071135e0"/>
 		<rom name="kanji.rom" merge="kanji.rom" size="262144" crc="1f6406fb"/>
@@ -8339,7 +8660,7 @@
 		<driver status="good"/>
 	</game>
 	<game name="hercules" romof="msx" sourcefile="msx/d_msx.cpp">
-		<description>Hercules - Slayer of the Damned (Euro)</description>
+		<description>Hercules: Slayer of the Damned (Euro)</description>
 		<year>1988</year>
 		<manufacturer>Gremlin Graphics</manufacturer>
 		<rom name="Hercules - Slayer of the Damned (Euro, GB)(1988)(Gremlin Graphics)[BLOAD'CAS-',R].cas" size="138666" crc="2b3fc6f5"/>
@@ -8476,7 +8797,7 @@
 		<description>Hopman (HB)</description>
 		<year>2023</year>
 		<manufacturer>Inufuto</manufacturer>
-		<rom name="Hopman (2023)(Inufuto).rom" size="9803" crc="d262daa4"/>
+		<rom name="Hopman (2023)(Inufuto).cas" size="9825" crc="a2b74631"/>
 		<rom name="msx.rom" merge="msx.rom" size="32768" crc="a317e6b4"/>
 		<rom name="msxj.rom" merge="msxj.rom" size="32768" crc="071135e0"/>
 		<rom name="kanji.rom" merge="kanji.rom" size="262144" crc="1f6406fb"/>
@@ -8910,7 +9231,7 @@
 		<description>Impetus (HB)</description>
 		<year>2021</year>
 		<manufacturer>Inufuto</manufacturer>
-		<rom name="Impetus (2021)(Inufuto).rom" size="16352" crc="6f7e32ca"/>
+		<rom name="Impetus (2021)(Inufuto).cas" size="16374" crc="038bc2db"/>
 		<rom name="msx.rom" merge="msx.rom" size="32768" crc="a317e6b4"/>
 		<rom name="msxj.rom" merge="msxj.rom" size="32768" crc="071135e0"/>
 		<rom name="kanji.rom" merge="kanji.rom" size="262144" crc="1f6406fb"/>
@@ -9055,6 +9376,18 @@
 		<video type="raster" orientation="horizontal" width="272" height="228" aspectx="4" aspecty="3"/>
 		<driver status="good"/>
 	</game>
+	<game name="isabrave" romof="msx" sourcefile="msx/d_msx.cpp">
+		<comment>Homebrew</comment>
+		<description>Isa Brave: Underworld keys (HB)</description>
+		<year>2026</year>
+		<manufacturer>Tom Martin</manufacturer>
+		<rom name="Isa Brave - Underworld keys (2026)(Tom Martin).rom" size="49152" crc="75dcd405"/>
+		<rom name="msx.rom" merge="msx.rom" size="32768" crc="a317e6b4"/>
+		<rom name="msxj.rom" merge="msxj.rom" size="32768" crc="071135e0"/>
+		<rom name="kanji.rom" merge="kanji.rom" size="262144" crc="1f6406fb"/>
+		<video type="raster" orientation="horizontal" width="272" height="228" aspectx="4" aspecty="3"/>
+		<driver status="good"/>
+	</game>
 	<game name="isitar7" romof="msx" sourcefile="msx/d_msx.cpp">
 		<comment>Homebrew</comment>
 		<description>Isitar 7 (HB)</description>
@@ -9158,6 +9491,29 @@
 		<video type="raster" orientation="horizontal" width="272" height="228" aspectx="4" aspecty="3"/>
 		<driver status="good"/>
 	</game>
+	<game name="jabato2" cloneof="jabato1" romof="jabato1" sourcefile="msx/d_msx.cpp">
+		<comment>Password: INEXES LOXIKO</comment>
+		<description>Jabato en Africa (Euro, Spanish)</description>
+		<year>1989</year>
+		<manufacturer>Aventuras AD</manufacturer>
+		<rom name="Jabato en Africa (Euro, ES)(1989)(Aventuras AD)(Side B)[RUN'CAS-'].cas" size="57339" crc="4f12b6be"/>
+		<rom name="msx.rom" merge="msx.rom" size="32768" crc="a317e6b4"/>
+		<rom name="msxj.rom" merge="msxj.rom" size="32768" crc="071135e0"/>
+		<rom name="kanji.rom" merge="kanji.rom" size="262144" crc="1f6406fb"/>
+		<video type="raster" orientation="horizontal" width="272" height="228" aspectx="4" aspecty="3"/>
+		<driver status="good"/>
+	</game>
+	<game name="jabato1" romof="msx" sourcefile="msx/d_msx.cpp">
+		<description>Jabato vs Imperio: Libertad (Euro, Spanish)</description>
+		<year>1989</year>
+		<manufacturer>Aventuras AD</manufacturer>
+		<rom name="Jabato vs Imperio - Libertad (Euro, ES)(1989)(Aventuras AD)(Side A)[RUN'CAS-'].cas" size="56255" crc="74c8abe0"/>
+		<rom name="msx.rom" merge="msx.rom" size="32768" crc="a317e6b4"/>
+		<rom name="msxj.rom" merge="msxj.rom" size="32768" crc="071135e0"/>
+		<rom name="kanji.rom" merge="kanji.rom" size="262144" crc="1f6406fb"/>
+		<video type="raster" orientation="horizontal" width="272" height="228" aspectx="4" aspecty="3"/>
+		<driver status="good"/>
+	</game>
 	<game name="nipper" romof="msx" sourcefile="msx/d_msx.cpp">
 		<description>Jack the Nipper (Euro)</description>
 		<year>1986</year>
@@ -9170,7 +9526,7 @@
 		<driver status="good"/>
 	</game>
 	<game name="nipper2" romof="msx" sourcefile="msx/d_msx.cpp">
-		<description>Jack the Nipper II - In Coconut Capers (Euro)</description>
+		<description>Jack the Nipper II: In Coconut Capers (Euro)</description>
 		<year>1987</year>
 		<manufacturer>Gremlin Graphics</manufacturer>
 		<rom name="Jack the Nipper II - In Coconut Capers (Euro, GB)(1987)(Gremlin Graphics).rom" size="131072" crc="6b0fd271"/>
@@ -9337,7 +9693,7 @@
 		<driver status="good"/>
 	</game>
 	<game name="jsw2" romof="msx" sourcefile="msx/d_msx.cpp">
-		<description>Jet Set Willy II - The Final Frontier (USA)</description>
+		<description>Jet Set Willy II: The Final Frontier (USA)</description>
 		<year>1985</year>
 		<manufacturer>Software Projects</manufacturer>
 		<rom name="Jet Set Willy II - The Final Frontier (USA)(1985)(Software Projects)[RUN'CAS-'].cas" size="51429" crc="4aef4095"/>
@@ -9364,6 +9720,18 @@
 		<year>1989</year>
 		<manufacturer>Players Software</manufacturer>
 		<rom name="Joe Blade (Euro, GB)(1989)(Players Software)[BLOAD'CAS-',R].cas" size="26791" crc="c958dd10"/>
+		<rom name="msx.rom" merge="msx.rom" size="32768" crc="a317e6b4"/>
+		<rom name="msxj.rom" merge="msxj.rom" size="32768" crc="071135e0"/>
+		<rom name="kanji.rom" merge="kanji.rom" size="262144" crc="1f6406fb"/>
+		<video type="raster" orientation="horizontal" width="272" height="228" aspectx="4" aspecty="3"/>
+		<driver status="good"/>
+	</game>
+	<game name="jumpjoses" cloneof="jumpjosen" romof="jumpjosen" sourcefile="msx/d_msx.cpp">
+		<comment>Homebrew</comment>
+		<description>Joselin El Saltarin (Spanish) (HB)</description>
+		<year>2026</year>
+		<manufacturer>joesg</manufacturer>
+		<rom name="Joselin El Saltarin ES (2026)(joesg).rom" size="32768" crc="1cfe705d"/>
 		<rom name="msx.rom" merge="msx.rom" size="32768" crc="a317e6b4"/>
 		<rom name="msxj.rom" merge="msxj.rom" size="32768" crc="071135e0"/>
 		<rom name="kanji.rom" merge="kanji.rom" size="262144" crc="1f6406fb"/>
@@ -9409,6 +9777,18 @@
 		<year>1985</year>
 		<manufacturer>Nippon Columbia - Colpax - Universal</manufacturer>
 		<rom name="Jump Land (Japan)(1985)(Nippon Columbia, Colpax, Universal).rom" size="16384" crc="0f8699ba"/>
+		<rom name="msx.rom" merge="msx.rom" size="32768" crc="a317e6b4"/>
+		<rom name="msxj.rom" merge="msxj.rom" size="32768" crc="071135e0"/>
+		<rom name="kanji.rom" merge="kanji.rom" size="262144" crc="1f6406fb"/>
+		<video type="raster" orientation="horizontal" width="272" height="228" aspectx="4" aspecty="3"/>
+		<driver status="good"/>
+	</game>
+	<game name="jumpjosen" romof="msx" sourcefile="msx/d_msx.cpp">
+		<comment>Homebrew</comment>
+		<description>Jumpin Joselin (English) (HB)</description>
+		<year>2026</year>
+		<manufacturer>joesg</manufacturer>
+		<rom name="Jumpin Joselin EN (2026)(joesg).rom" size="32768" crc="756c1e26"/>
 		<rom name="msx.rom" merge="msx.rom" size="32768" crc="a317e6b4"/>
 		<rom name="msxj.rom" merge="msxj.rom" size="32768" crc="071135e0"/>
 		<rom name="kanji.rom" merge="kanji.rom" size="262144" crc="1f6406fb"/>
@@ -9483,6 +9863,42 @@
 		<video type="raster" orientation="horizontal" width="272" height="228" aspectx="4" aspecty="3"/>
 		<driver status="good"/>
 	</game>
+	<game name="jurl" romof="msx" sourcefile="msx/d_msx.cpp">
+		<comment>Homebrew</comment>
+		<description>Jurl (HB, v1.1a)</description>
+		<year>2025</year>
+		<manufacturer>Tonsomo Entertainment</manufacturer>
+		<rom name="Jurl v1.1a (2025)(Tonsomo Entertainment).rom" size="16384" crc="7e34d5b7"/>
+		<rom name="msx.rom" merge="msx.rom" size="32768" crc="a317e6b4"/>
+		<rom name="msxj.rom" merge="msxj.rom" size="32768" crc="071135e0"/>
+		<rom name="kanji.rom" merge="kanji.rom" size="262144" crc="1f6406fb"/>
+		<video type="raster" orientation="horizontal" width="272" height="228" aspectx="4" aspecty="3"/>
+		<driver status="good"/>
+	</game>
+	<game name="kcmunch" romof="msx" sourcefile="msx/d_msx.cpp">
+		<comment>Homebrew, Porting of a Odyssey2 game</comment>
+		<description>K.C. Munchkin (HB)</description>
+		<year>2026</year>
+		<manufacturer>Maggoo</manufacturer>
+		<rom name="K.C. Munchkin (2026)(Maggoo).rom" size="32768" crc="a6e9336b"/>
+		<rom name="msx.rom" merge="msx.rom" size="32768" crc="a317e6b4"/>
+		<rom name="msxj.rom" merge="msxj.rom" size="32768" crc="071135e0"/>
+		<rom name="kanji.rom" merge="kanji.rom" size="262144" crc="1f6406fb"/>
+		<video type="raster" orientation="horizontal" width="272" height="228" aspectx="4" aspecty="3"/>
+		<driver status="good"/>
+	</game>
+	<game name="kckrazy" romof="msx" sourcefile="msx/d_msx.cpp">
+		<comment>Homebrew, Porting of a Odyssey2 game</comment>
+		<description>K.C.'s Krazy Chase (HB)</description>
+		<year>2026</year>
+		<manufacturer>Maggoo</manufacturer>
+		<rom name="K.C.'s Krazy Chase (2026)(Maggoo).rom" size="32768" crc="3a98ace9"/>
+		<rom name="msx.rom" merge="msx.rom" size="32768" crc="a317e6b4"/>
+		<rom name="msxj.rom" merge="msxj.rom" size="32768" crc="071135e0"/>
+		<rom name="kanji.rom" merge="kanji.rom" size="262144" crc="1f6406fb"/>
+		<video type="raster" orientation="horizontal" width="272" height="228" aspectx="4" aspecty="3"/>
+		<driver status="good"/>
+	</game>
 	<game name="kaerushoot" romof="msx" sourcefile="msx/d_msx.cpp">
 		<description>Kaeru Shooter (Japan)</description>
 		<year>1984</year>
@@ -9510,6 +9926,17 @@
 		<year>1984</year>
 		<manufacturer>HAL Laboratory</manufacturer>
 		<rom name="Karamaru - Chindou Chuu (Japan)(1984)(HAL Laboratory).rom" size="16384" crc="12be29fc"/>
+		<rom name="msx.rom" merge="msx.rom" size="32768" crc="a317e6b4"/>
+		<rom name="msxj.rom" merge="msxj.rom" size="32768" crc="071135e0"/>
+		<rom name="kanji.rom" merge="kanji.rom" size="262144" crc="1f6406fb"/>
+		<video type="raster" orientation="horizontal" width="272" height="228" aspectx="4" aspecty="3"/>
+		<driver status="good"/>
+	</game>
+	<game name="kerulenlospetas" romof="msx" sourcefile="msx/d_msx.cpp">
+		<description>Ke rulen los petas (Euro, Spanish)</description>
+		<year>1989</year>
+		<manufacturer>Iber Software</manufacturer>
+		<rom name="Ke rulen los petas (Euro, ES)(1989)(Iber Software)[RUN'CAS-'].cas" size="63618" crc="fa3e99ae"/>
 		<rom name="msx.rom" merge="msx.rom" size="32768" crc="a317e6b4"/>
 		<rom name="msxj.rom" merge="msxj.rom" size="32768" crc="071135e0"/>
 		<rom name="kanji.rom" merge="kanji.rom" size="262144" crc="1f6406fb"/>
@@ -9943,8 +10370,8 @@
 	<game name="koedoli" romof="msx" sourcefile="msx/d_msx.cpp">
 		<description>Koedoli (Korea)</description>
 		<year>1988</year>
-		<manufacturer>Aproman</manufacturer>
-		<rom name="Koedoli (Korea)(1988)(Aproman).rom" size="32768" crc="cb345bcc"/>
+		<manufacturer>Mickey Soft</manufacturer>
+		<rom name="Koedoli (Korea)(1988)(Mickey Soft).rom" size="32768" crc="cb345bcc"/>
 		<rom name="msx.rom" merge="msx.rom" size="32768" crc="a317e6b4"/>
 		<rom name="msxj.rom" merge="msxj.rom" size="32768" crc="071135e0"/>
 		<rom name="kanji.rom" merge="kanji.rom" size="262144" crc="1f6406fb"/>
@@ -10227,7 +10654,7 @@
 		<driver status="good"/>
 	</game>
 	<game name="koneko" romof="msx" sourcefile="msx/d_msx.cpp">
-		<description>Koneko no Daibouken - Chibi-chan ga Iku (Japan)</description>
+		<description>Koneko no Daibouken: Chibi-chan ga Iku (Japan)</description>
 		<year>1986</year>
 		<manufacturer>Casio</manufacturer>
 		<rom name="Koneko no Daibouken - Chibi-chan ga Iku (Japan)(1986)(Casio).rom" size="32768" crc="5a0b8739"/>
@@ -10452,6 +10879,18 @@
 		<video type="raster" orientation="horizontal" width="272" height="228" aspectx="4" aspecty="3"/>
 		<driver status="good"/>
 	</game>
+	<game name="legend" romof="msx" sourcefile="msx/d_msx.cpp">
+		<comment>Homebrew, Passwords: Part IV: AL ARUTNEVA AUNITNOC / Part V: ASI ACABA LA LEYENDA</comment>
+		<description>Legend (Spanish) (HB)</description>
+		<year>2019</year>
+		<manufacturer>FX Software</manufacturer>
+		<rom name="Legend ES (2019)(FX Software).rom" size="524288" crc="04936f9a"/>
+		<rom name="msx.rom" merge="msx.rom" size="32768" crc="a317e6b4"/>
+		<rom name="msxj.rom" merge="msxj.rom" size="32768" crc="071135e0"/>
+		<rom name="kanji.rom" merge="kanji.rom" size="262144" crc="1f6406fb"/>
+		<video type="raster" orientation="horizontal" width="272" height="228" aspectx="4" aspecty="3"/>
+		<driver status="good"/>
+	</game>
 	<game name="legendk" romof="msx" sourcefile="msx/d_msx.cpp">
 		<description>Legendly Knight ~ Daemaseong (Korea)</description>
 		<year>1988</year>
@@ -10490,7 +10929,7 @@
 		<description>Lift (HB)</description>
 		<year>2021</year>
 		<manufacturer>Inufuto</manufacturer>
-		<rom name="Lift (2021)(Inufuto).rom" size="8192" crc="1f12d963"/>
+		<rom name="Lift (2021)(Inufuto).cas" size="8404" crc="b05b6f6b"/>
 		<rom name="msx.rom" merge="msx.rom" size="32768" crc="a317e6b4"/>
 		<rom name="msxj.rom" merge="msxj.rom" size="32768" crc="071135e0"/>
 		<rom name="kanji.rom" merge="kanji.rom" size="262144" crc="1f6406fb"/>
@@ -10773,6 +11212,17 @@
 		<video type="raster" orientation="horizontal" width="272" height="228" aspectx="4" aspecty="3"/>
 		<driver status="good"/>
 	</game>
+	<game name="mknight26" romof="msx" sourcefile="msx/d_msx.cpp">
+		<description>Magic Knight Anniversary Collection (World)</description>
+		<year>2026</year>
+		<manufacturer>Mastertronic</manufacturer>
+		<rom name="Magic Knight Anniversary Collection (2026)(Mastertronic).rom" size="172032" crc="eaeb6972"/>
+		<rom name="msx.rom" merge="msx.rom" size="32768" crc="a317e6b4"/>
+		<rom name="msxj.rom" merge="msxj.rom" size="32768" crc="071135e0"/>
+		<rom name="kanji.rom" merge="kanji.rom" size="262144" crc="1f6406fb"/>
+		<video type="raster" orientation="horizontal" width="272" height="228" aspectx="4" aspecty="3"/>
+		<driver status="good"/>
+	</game>
 	<game name="magpinball" romof="msx" sourcefile="msx/d_msx.cpp">
 		<description>Magic Pinball (Euro, Spanish)</description>
 		<year>1987</year>
@@ -11024,11 +11474,35 @@
 		<video type="raster" orientation="horizontal" width="272" height="228" aspectx="4" aspecty="3"/>
 		<driver status="good"/>
 	</game>
+	<game name="manhole" romof="msx" sourcefile="msx/d_msx.cpp">
+		<comment>Homebrew</comment>
+		<description>Manhole (HB, v0.6b)</description>
+		<year>2024</year>
+		<manufacturer>Electric Dreams</manufacturer>
+		<rom name="Manhole v0.6b (2024)(Electric Dreams).rom" size="16384" crc="64e525ef"/>
+		<rom name="msx.rom" merge="msx.rom" size="32768" crc="a317e6b4"/>
+		<rom name="msxj.rom" merge="msxj.rom" size="32768" crc="071135e0"/>
+		<rom name="kanji.rom" merge="kanji.rom" size="262144" crc="1f6406fb"/>
+		<video type="raster" orientation="horizontal" width="272" height="228" aspectx="4" aspecty="3"/>
+		<driver status="good"/>
+	</game>
 	<game name="manicminer" romof="msx" sourcefile="msx/d_msx.cpp">
 		<description>Manic Miner (Euro)</description>
 		<year>1984</year>
 		<manufacturer>Software Projects</manufacturer>
 		<rom name="Manic Miner (Euro, GB)(1984)(Software Projects).rom" size="65536" crc="4b5cf16a"/>
+		<rom name="msx.rom" merge="msx.rom" size="32768" crc="a317e6b4"/>
+		<rom name="msxj.rom" merge="msxj.rom" size="32768" crc="071135e0"/>
+		<rom name="kanji.rom" merge="kanji.rom" size="262144" crc="1f6406fb"/>
+		<video type="raster" orientation="horizontal" width="272" height="228" aspectx="4" aspecty="3"/>
+		<driver status="good"/>
+	</game>
+	<game name="mantis" romof="msx" sourcefile="msx/d_msx.cpp">
+		<comment>Homebrew</comment>
+		<description>Mantis 1 &amp; 2 (Spanish) (HB)</description>
+		<year>2021</year>
+		<manufacturer>FX Software</manufacturer>
+		<rom name="Mantis 1 &amp; 2 ES (2021)(FX Software).rom" size="327680" crc="f463a7eb"/>
 		<rom name="msx.rom" merge="msx.rom" size="32768" crc="a317e6b4"/>
 		<rom name="msxj.rom" merge="msxj.rom" size="32768" crc="071135e0"/>
 		<rom name="kanji.rom" merge="kanji.rom" size="262144" crc="1f6406fb"/>
@@ -11125,10 +11599,10 @@
 		<driver status="good"/>
 	</game>
 	<game name="gabalin" romof="msx" sourcefile="msx/d_msx.cpp">
-		<description>Mashou no Yakata - Gabalin (Japan)</description>
+		<description>Mashou no Yakata Gabalin (Japan)</description>
 		<year>1987</year>
 		<manufacturer>Pony Canyon</manufacturer>
-		<rom name="Mashou no Yakata - Gabalin (Japan)(1987)(Pony Canyon).rom" size="65536" crc="d34d74f7"/>
+		<rom name="Mashou no Yakata Gabalin (Japan)(1987)(Pony Canyon).rom" size="65536" crc="d34d74f7"/>
 		<rom name="msx.rom" merge="msx.rom" size="32768" crc="a317e6b4"/>
 		<rom name="msxj.rom" merge="msxj.rom" size="32768" crc="071135e0"/>
 		<rom name="kanji.rom" merge="kanji.rom" size="262144" crc="1f6406fb"/>
@@ -11136,10 +11610,10 @@
 		<driver status="good"/>
 	</game>
 	<game name="gabalina" cloneof="gabalin" romof="gabalin" sourcefile="msx/d_msx.cpp">
-		<description>Mashou no Yakata - Gabalin (Japan, Alt)</description>
+		<description>Mashou no Yakata Gabalin (Japan, Alt)</description>
 		<year>1987</year>
 		<manufacturer>Pony Canyon</manufacturer>
-		<rom name="Mashou no Yakata - Gabalin (Japan, Alt)(1987)(Pony Canyon).rom" size="65536" crc="6ef086eb"/>
+		<rom name="Mashou no Yakata Gabalin (Japan, Alt)(1987)(Pony Canyon).rom" size="65536" crc="6ef086eb"/>
 		<rom name="msx.rom" merge="msx.rom" size="32768" crc="a317e6b4"/>
 		<rom name="msxj.rom" merge="msxj.rom" size="32768" crc="071135e0"/>
 		<rom name="kanji.rom" merge="kanji.rom" size="262144" crc="1f6406fb"/>
@@ -11148,7 +11622,7 @@
 	</game>
 	<game name="gabalinen" cloneof="gabalin" romof="gabalin" sourcefile="msx/d_msx.cpp">
 		<comment>Hack</comment>
-		<description>Mashou no Yakata - Gabalin ~ Evil Mansion - Goblin (Hack, English)</description>
+		<description>Mashou no Yakata Gabalin ~ Evil Mansion - Goblin (Hack, English)</description>
 		<year>2008</year>
 		<manufacturer>hap, Zan</manufacturer>
 		<rom name="Mashou no Yakata - Gabalin T-Eng (2008)(hap, Zan).rom" size="65536" crc="cb766c4a"/>
@@ -11175,6 +11649,18 @@
 		<year>1988</year>
 		<manufacturer>Gremlin Graphics</manufacturer>
 		<rom name="Mask III - Venom Strikes Back (Euro, GB)(1988)(Gremlin Graphics)[BLOAD'CAS-',R].cas" size="69362" crc="c6774b56"/>
+		<rom name="msx.rom" merge="msx.rom" size="32768" crc="a317e6b4"/>
+		<rom name="msxj.rom" merge="msxj.rom" size="32768" crc="071135e0"/>
+		<rom name="kanji.rom" merge="kanji.rom" size="262144" crc="1f6406fb"/>
+		<video type="raster" orientation="horizontal" width="272" height="228" aspectx="4" aspecty="3"/>
+		<driver status="good"/>
+	</game>
+	<game name="mastermind" romof="msx" sourcefile="msx/d_msx.cpp">
+		<comment>Homebrew</comment>
+		<description>Master Mind (HB)</description>
+		<year>2026</year>
+		<manufacturer>Y.R. Sova</manufacturer>
+		<rom name="Master Mind (2026)(Y.R. Sova).rom" size="32768" crc="82e05cff"/>
 		<rom name="msx.rom" merge="msx.rom" size="32768" crc="a317e6b4"/>
 		<rom name="msxj.rom" merge="msxj.rom" size="32768" crc="071135e0"/>
 		<rom name="kanji.rom" merge="kanji.rom" size="262144" crc="1f6406fb"/>
@@ -11252,7 +11738,7 @@
 		<description>Mazy (HB)</description>
 		<year>2021</year>
 		<manufacturer>Inufuto</manufacturer>
-		<rom name="Mazy (2021)(Inufuto).rom" size="8192" crc="7bd27e36"/>
+		<rom name="Mazy (2021)(Inufuto).cas" size="8165" crc="547738a0"/>
 		<rom name="msx.rom" merge="msx.rom" size="32768" crc="a317e6b4"/>
 		<rom name="msxj.rom" merge="msxj.rom" size="32768" crc="071135e0"/>
 		<rom name="kanji.rom" merge="kanji.rom" size="262144" crc="1f6406fb"/>
@@ -11275,7 +11761,7 @@
 		<comment>Homebrew</comment>
 		<description>Mecha-8 (HB)</description>
 		<year>2012</year>
-		<manufacturer>Oscar Toledo G.</manufacturer>
+		<manufacturer>Oscar Toledo Gutierrez</manufacturer>
 		<rom name="Mecha 8 (2012)(Oscar Toledo Gutierrez).rom" size="32768" crc="c60e346e"/>
 		<rom name="msx.rom" merge="msx.rom" size="32768" crc="a317e6b4"/>
 		<rom name="msxj.rom" merge="msxj.rom" size="32768" crc="071135e0"/>
@@ -11287,7 +11773,7 @@
 		<comment>Homebrew</comment>
 		<description>Mecha-8 EX (HB)</description>
 		<year>2012-13</year>
-		<manufacturer>Oscar Toledo G.</manufacturer>
+		<manufacturer>Oscar Toledo Gutierrez</manufacturer>
 		<rom name="Mecha 8 EX (2013)(Oscar Toledo Gutierrez).rom" size="65536" crc="b722cb45"/>
 		<rom name="msx.rom" merge="msx.rom" size="32768" crc="a317e6b4"/>
 		<rom name="msxj.rom" merge="msxj.rom" size="32768" crc="071135e0"/>
@@ -11299,8 +11785,20 @@
 		<comment>Homebrew</comment>
 		<description>Mecha-9 (HB)</description>
 		<year>2015</year>
-		<manufacturer>Oscar Toledo G.</manufacturer>
+		<manufacturer>Oscar Toledo Gutierrez</manufacturer>
 		<rom name="Mecha 9 (2015)(Oscar Toledo Gutierrez).rom" size="131072" crc="a29176e3"/>
+		<rom name="msx.rom" merge="msx.rom" size="32768" crc="a317e6b4"/>
+		<rom name="msxj.rom" merge="msxj.rom" size="32768" crc="071135e0"/>
+		<rom name="kanji.rom" merge="kanji.rom" size="262144" crc="1f6406fb"/>
+		<video type="raster" orientation="horizontal" width="272" height="228" aspectx="4" aspecty="3"/>
+		<driver status="good"/>
+	</game>
+	<game name="megacorp" romof="msx" sourcefile="msx/d_msx.cpp">
+		<comment>Homebrew, Password Part 2: REBECA</comment>
+		<description>Mega-Corp (Spanish) (HB)</description>
+		<year>2024</year>
+		<manufacturer>FX Software</manufacturer>
+		<rom name="Mega-Corp ES (2024)(FX Software).rom" size="327680" crc="5a1f057b"/>
 		<rom name="msx.rom" merge="msx.rom" size="32768" crc="a317e6b4"/>
 		<rom name="msxj.rom" merge="msxj.rom" size="32768" crc="071135e0"/>
 		<rom name="kanji.rom" merge="kanji.rom" size="262144" crc="1f6406fb"/>
@@ -11512,8 +12010,20 @@
 		<video type="raster" orientation="horizontal" width="272" height="228" aspectx="4" aspecty="3"/>
 		<driver status="preliminary"/>
 	</game>
+	<game name="mikerodys" romof="msx" sourcefile="msx/d_msx.cpp">
+		<comment>Homebrew</comment>
+		<description>Mikero-Odyssey (HB, v1.7.2)</description>
+		<year>2026</year>
+		<manufacturer>Kanon-ai</manufacturer>
+		<rom name="Mikero-Odyssey v1.7.2 (2026)(Kanon-ai).rom" size="524288" crc="0b7d4047"/>
+		<rom name="msx.rom" merge="msx.rom" size="32768" crc="a317e6b4"/>
+		<rom name="msxj.rom" merge="msxj.rom" size="32768" crc="071135e0"/>
+		<rom name="kanji.rom" merge="kanji.rom" size="262144" crc="1f6406fb"/>
+		<video type="raster" orientation="horizontal" width="272" height="228" aspectx="4" aspecty="3"/>
+		<driver status="good"/>
+	</game>
 	<game name="mikie" romof="msx" sourcefile="msx/d_msx.cpp">
-		<description>Mikie - Shinnyuushain Tooru-Kun (Japan)</description>
+		<description>Mikie: Shinnyuushain Tooru-Kun (Japan)</description>
 		<year>1985</year>
 		<manufacturer>Konami - Sega</manufacturer>
 		<rom name="Mikie - Shinnyuushain Tooru-Kun (Japan)(1985)(Konami - Sega).rom" size="32768" crc="f4567a08"/>
@@ -11553,6 +12063,18 @@
 		<year>2022</year>
 		<manufacturer>Paolo F. Pugno</manufacturer>
 		<rom name="Mine Finder v1.2 (2022)(Paolo F. Pugno).rom" size="16384" crc="429b6ade"/>
+		<rom name="msx.rom" merge="msx.rom" size="32768" crc="a317e6b4"/>
+		<rom name="msxj.rom" merge="msxj.rom" size="32768" crc="071135e0"/>
+		<rom name="kanji.rom" merge="kanji.rom" size="262144" crc="1f6406fb"/>
+		<video type="raster" orientation="horizontal" width="272" height="228" aspectx="4" aspecty="3"/>
+		<driver status="good"/>
+	</game>
+	<game name="minesweeper" romof="msx" sourcefile="msx/d_msx.cpp">
+		<comment>Homebrew</comment>
+		<description>Minesweeper (HB, v1.03)</description>
+		<year>2023</year>
+		<manufacturer>Under4Mhz</manufacturer>
+		<rom name="Minesweeper v1.03 (2023)(Under4Mhz).rom" size="16384" crc="6aa779ac"/>
 		<rom name="msx.rom" merge="msx.rom" size="32768" crc="a317e6b4"/>
 		<rom name="msxj.rom" merge="msxj.rom" size="32768" crc="071135e0"/>
 		<rom name="kanji.rom" merge="kanji.rom" size="262144" crc="1f6406fb"/>
@@ -11617,24 +12139,24 @@
 		<video type="raster" orientation="horizontal" width="272" height="228" aspectx="4" aspecty="3"/>
 		<driver status="good"/>
 	</game>
-	<game name="mitsumgtru" cloneof="mitsumgt" romof="mitsumgt" sourcefile="msx/d_msx.cpp">
-		<comment>Hack</comment>
-		<description>Mitsume Ga Tooru - The Three-Eyed One Comes Here (Hack, Russian)</description>
-		<year>2021</year>
-		<manufacturer>unknown</manufacturer>
-		<rom name="Mitsumega Toohru - The Three-Eyed One Comes Here T-Rus (1989-2021).rom" size="172032" crc="bd8c75d2"/>
-		<rom name="msx.rom" merge="msx.rom" size="32768" crc="a317e6b4"/>
-		<rom name="msxj.rom" merge="msxj.rom" size="32768" crc="071135e0"/>
-		<rom name="kanji.rom" merge="kanji.rom" size="262144" crc="1f6406fb"/>
-		<video type="raster" orientation="horizontal" width="272" height="228" aspectx="4" aspecty="3"/>
-		<driver status="good"/>
-	</game>
 	<game name="mitsumgten" cloneof="mitsumgt" romof="mitsumgt" sourcefile="msx/d_msx.cpp">
 		<comment>Hack</comment>
 		<description>Mitsume Ga Tooru: The Three-Eyed One Comes Here (Hack, English)</description>
 		<year>2021</year>
 		<manufacturer>Igor Bezhenar</manufacturer>
 		<rom name="Mitsumega Toohru - The Three-Eyed One Comes Here T-Eng (2021)(Igor Bezhenar).rom" size="172032" crc="efe1b953"/>
+		<rom name="msx.rom" merge="msx.rom" size="32768" crc="a317e6b4"/>
+		<rom name="msxj.rom" merge="msxj.rom" size="32768" crc="071135e0"/>
+		<rom name="kanji.rom" merge="kanji.rom" size="262144" crc="1f6406fb"/>
+		<video type="raster" orientation="horizontal" width="272" height="228" aspectx="4" aspecty="3"/>
+		<driver status="good"/>
+	</game>
+	<game name="mitsumgtru" cloneof="mitsumgt" romof="mitsumgt" sourcefile="msx/d_msx.cpp">
+		<comment>Hack</comment>
+		<description>Mitsume Ga Tooru: The Three-Eyed One Comes Here (Hack, Russian)</description>
+		<year>2021</year>
+		<manufacturer>unknown</manufacturer>
+		<rom name="Mitsumega Toohru - The Three-Eyed One Comes Here T-Rus (1989-2021).rom" size="172032" crc="bd8c75d2"/>
 		<rom name="msx.rom" merge="msx.rom" size="32768" crc="a317e6b4"/>
 		<rom name="msxj.rom" merge="msxj.rom" size="32768" crc="071135e0"/>
 		<rom name="kanji.rom" merge="kanji.rom" size="262144" crc="1f6406fb"/>
@@ -11709,7 +12231,7 @@
 		<driver status="good"/>
 	</game>
 	<game name="gundam" romof="msx" sourcefile="msx/d_msx.cpp">
-		<description>Mobile-Suit Gundam - Last Shooting (Japan)</description>
+		<description>Mobile-Suit Gundam: Last Shooting (Japan)</description>
 		<year>1984</year>
 		<manufacturer>Bandai</manufacturer>
 		<rom name="Mobile-Suit Gundam - Last Shooting (Japan)(1984)(Bandai).rom" size="16384" crc="1d27d31f"/>
@@ -11720,7 +12242,7 @@
 		<driver status="good"/>
 	</game>
 	<game name="gundama" cloneof="gundam" romof="gundam" sourcefile="msx/d_msx.cpp">
-		<description>Mobile-Suit Gundam - Last Shooting (Japan, Alt)</description>
+		<description>Mobile-Suit Gundam: Last Shooting (Japan, Alt)</description>
 		<year>1984</year>
 		<manufacturer>Bandai</manufacturer>
 		<rom name="Mobile-Suit Gundam - Last Shooting (Japan, Alt)(1984)(Bandai).rom" size="32768" crc="4725206f"/>
@@ -11731,7 +12253,7 @@
 		<driver status="good"/>
 	</game>
 	<game name="gundamk" cloneof="gundam" romof="gundam" sourcefile="msx/d_msx.cpp">
-		<description>Mobile-Suit Gundam - Last Shooting (Korea) (Unl)</description>
+		<description>Mobile-Suit Gundam: Last Shooting (Korea) (Unl)</description>
 		<year>198?</year>
 		<manufacturer>Zemina</manufacturer>
 		<rom name="Mobile-Suit Gundam - Last Shooting (Korea)(Unl)(198x)(Zemina).rom" size="32768" crc="5cef14d1"/>
@@ -11991,7 +12513,7 @@
 		<driver status="good"/>
 	</game>
 	<game name="moonwalker" romof="msx" sourcefile="msx/d_msx.cpp">
-		<description>Moonwalker - The Computer Game (Euro)</description>
+		<description>Moonwalker: The Computer Game (Euro)</description>
 		<year>1989</year>
 		<manufacturer>U.S. Gold</manufacturer>
 		<rom name="Moonwalker (Euro)(1989)(U.S. Gold)[RUN'CAS-'].cas" size="236833" crc="7bbf605f"/>
@@ -12334,6 +12856,114 @@
 		<video type="raster" orientation="horizontal" width="272" height="228" aspectx="4" aspecty="3"/>
 		<driver status="good"/>
 	</game>
+	<game name="msxcomp1" romof="msx" sourcefile="msx/d_msx.cpp">
+		<comment>Homebrew, Most of the games are in Spanish</comment>
+		<description>MSX Compilation Vol.1: Dinamic (HB)</description>
+		<year>2008</year>
+		<manufacturer>AAMSX</manufacturer>
+		<rom name="MSX Compilation Vol.1 Dinamic (2008)(AAMSX).rom" size="1048576" crc="78054d98"/>
+		<rom name="msx.rom" merge="msx.rom" size="32768" crc="a317e6b4"/>
+		<rom name="msxj.rom" merge="msxj.rom" size="32768" crc="071135e0"/>
+		<rom name="kanji.rom" merge="kanji.rom" size="262144" crc="1f6406fb"/>
+		<video type="raster" orientation="horizontal" width="272" height="228" aspectx="4" aspecty="3"/>
+		<driver status="good"/>
+	</game>
+	<game name="msxcomp2" romof="msx" sourcefile="msx/d_msx.cpp">
+		<comment>Homebrew, MSX2 games not selectables</comment>
+		<description>MSX Compilation Vol.2: Isometric Games (HB)</description>
+		<year>2009</year>
+		<manufacturer>AAMSX</manufacturer>
+		<rom name="MSX Compilation Vol.2 Isometric Games (2009)(AAMSX).rom" size="1048576" crc="4b8b6e62"/>
+		<rom name="msx.rom" merge="msx.rom" size="32768" crc="a317e6b4"/>
+		<rom name="msxj.rom" merge="msxj.rom" size="32768" crc="071135e0"/>
+		<rom name="kanji.rom" merge="kanji.rom" size="262144" crc="1f6406fb"/>
+		<video type="raster" orientation="horizontal" width="272" height="228" aspectx="4" aspecty="3"/>
+		<driver status="good"/>
+	</game>
+	<game name="msxcomp3" romof="msx" sourcefile="msx/d_msx.cpp">
+		<comment>Homebrew, Most of the games are in Spanish</comment>
+		<description>MSX Compilation Vol.3: Opera (HB)</description>
+		<year>2009</year>
+		<manufacturer>AAMSX</manufacturer>
+		<rom name="MSX Compilation Vol.3 Opera (2009)(AAMSX).rom" size="1048576" crc="1880bd63"/>
+		<rom name="msx.rom" merge="msx.rom" size="32768" crc="a317e6b4"/>
+		<rom name="msxj.rom" merge="msxj.rom" size="32768" crc="071135e0"/>
+		<rom name="kanji.rom" merge="kanji.rom" size="262144" crc="1f6406fb"/>
+		<video type="raster" orientation="horizontal" width="272" height="228" aspectx="4" aspecty="3"/>
+		<driver status="good"/>
+	</game>
+	<game name="msxcomp4" romof="msx" sourcefile="msx/d_msx.cpp">
+		<comment>Homebrew, Most of the games are in Spanish</comment>
+		<description>MSX Compilation Vol.4: Topo (HB)</description>
+		<year>2010</year>
+		<manufacturer>AAMSX</manufacturer>
+		<rom name="MSX Compilation Vol.4 Topo (2010)(AAMSX).rom" size="1048576" crc="b081f007"/>
+		<rom name="msx.rom" merge="msx.rom" size="32768" crc="a317e6b4"/>
+		<rom name="msxj.rom" merge="msxj.rom" size="32768" crc="071135e0"/>
+		<rom name="kanji.rom" merge="kanji.rom" size="262144" crc="1f6406fb"/>
+		<video type="raster" orientation="horizontal" width="272" height="228" aspectx="4" aspecty="3"/>
+		<driver status="good"/>
+	</game>
+	<game name="msxcomp5" romof="msx" sourcefile="msx/d_msx.cpp">
+		<comment>Homebrew, Most of the games are in Spanish</comment>
+		<description>MSX Compilation Vol.5: Zigurat (HB)</description>
+		<year>2010</year>
+		<manufacturer>AAMSX</manufacturer>
+		<rom name="MSX Compilation Vol.5 Zigurat (2010)(AAMSX).rom" size="1048576" crc="c5bc887b"/>
+		<rom name="msx.rom" merge="msx.rom" size="32768" crc="a317e6b4"/>
+		<rom name="msxj.rom" merge="msxj.rom" size="32768" crc="071135e0"/>
+		<rom name="kanji.rom" merge="kanji.rom" size="262144" crc="1f6406fb"/>
+		<video type="raster" orientation="horizontal" width="272" height="228" aspectx="4" aspecty="3"/>
+		<driver status="good"/>
+	</game>
+	<game name="msxcomp6" romof="msx" sourcefile="msx/d_msx.cpp">
+		<comment>Homebrew, MSX2 games not selectables / Manuals are in Spanish</comment>
+		<description>MSX Compilation Vol.6: Activision (HB)</description>
+		<year>2013</year>
+		<manufacturer>AAMSX</manufacturer>
+		<rom name="MSX Compilation Vol.6 Activision (2013)(AAMSX).rom" size="1048576" crc="3adf5050"/>
+		<rom name="msx.rom" merge="msx.rom" size="32768" crc="a317e6b4"/>
+		<rom name="msxj.rom" merge="msxj.rom" size="32768" crc="071135e0"/>
+		<rom name="kanji.rom" merge="kanji.rom" size="262144" crc="1f6406fb"/>
+		<video type="raster" orientation="horizontal" width="272" height="228" aspectx="4" aspecty="3"/>
+		<driver status="good"/>
+	</game>
+	<game name="msxcomp7" romof="msx" sourcefile="msx/d_msx.cpp">
+		<comment>Homebrew</comment>
+		<description>MSX Compilation Vol.7: Ocean (HB)</description>
+		<year>2014</year>
+		<manufacturer>AAMSX</manufacturer>
+		<rom name="MSX Compilation Vol.7 Ocean (2014)(AAMSX).rom" size="1048576" crc="cf2e8f5d"/>
+		<rom name="msx.rom" merge="msx.rom" size="32768" crc="a317e6b4"/>
+		<rom name="msxj.rom" merge="msxj.rom" size="32768" crc="071135e0"/>
+		<rom name="kanji.rom" merge="kanji.rom" size="262144" crc="1f6406fb"/>
+		<video type="raster" orientation="horizontal" width="272" height="228" aspectx="4" aspecty="3"/>
+		<driver status="good"/>
+	</game>
+	<game name="msxcomp8" romof="msx" sourcefile="msx/d_msx.cpp">
+		<comment>Homebrew</comment>
+		<description>MSX Compilation Vol.8: Aackosoft (HB)</description>
+		<year>2016</year>
+		<manufacturer>AAMSX</manufacturer>
+		<rom name="MSX Compilation Vol.8 Aackosoft (2016)(AAMSX).rom" size="1048576" crc="f21008eb"/>
+		<rom name="msx.rom" merge="msx.rom" size="32768" crc="a317e6b4"/>
+		<rom name="msxj.rom" merge="msxj.rom" size="32768" crc="071135e0"/>
+		<rom name="kanji.rom" merge="kanji.rom" size="262144" crc="1f6406fb"/>
+		<video type="raster" orientation="horizontal" width="272" height="228" aspectx="4" aspecty="3"/>
+		<driver status="good"/>
+	</game>
+	<game name="msxcomp9" romof="msx" sourcefile="msx/d_msx.cpp">
+		<comment>Homebrew</comment>
+		<description>MSX Compilation Vol.9: Gremlin (HB)</description>
+		<year>2018</year>
+		<manufacturer>AAMSX</manufacturer>
+		<rom name="MSX Compilation Vol.9 Gremlin (2018)(AAMSX).rom" size="1048576" crc="c121353f"/>
+		<rom name="msx.rom" merge="msx.rom" size="32768" crc="a317e6b4"/>
+		<rom name="msxj.rom" merge="msxj.rom" size="32768" crc="071135e0"/>
+		<rom name="kanji.rom" merge="kanji.rom" size="262144" crc="1f6406fb"/>
+		<video type="raster" orientation="horizontal" width="272" height="228" aspectx="4" aspecty="3"/>
+		<driver status="good"/>
+	</game>
 	<game name="msxpanic" romof="msx" sourcefile="msx/d_msx.cpp">
 		<description>MSX Panic (Euro, French)</description>
 		<year>1986</year>
@@ -12444,6 +13074,18 @@
 		<video type="raster" orientation="horizontal" width="272" height="228" aspectx="4" aspecty="3"/>
 		<driver status="good"/>
 	</game>
+	<game name="msxtennis" romof="msx" sourcefile="msx/d_msx.cpp">
+		<comment>Homebrew</comment>
+		<description>MSX Tennis (HB)</description>
+		<year>2026</year>
+		<manufacturer>Oldschool Is Beautiful</manufacturer>
+		<rom name="MSX Tennis (2026)(Oldschool Is Beautiful).rom" size="32768" crc="af0a4f71"/>
+		<rom name="msx.rom" merge="msx.rom" size="32768" crc="a317e6b4"/>
+		<rom name="msxj.rom" merge="msxj.rom" size="32768" crc="071135e0"/>
+		<rom name="kanji.rom" merge="kanji.rom" size="262144" crc="1f6406fb"/>
+		<video type="raster" orientation="horizontal" width="272" height="228" aspectx="4" aspecty="3"/>
+		<driver status="good"/>
+	</game>
 	<game name="unleashed" romof="msx" sourcefile="msx/d_msx.cpp">
 		<comment>Demo, Homebrew</comment>
 		<description>MSX Unleashed (HB, Tech-Demo)</description>
@@ -12457,7 +13099,7 @@
 		<driver status="good"/>
 	</game>
 	<game name="valis" romof="msx" sourcefile="msx/d_msx.cpp">
-		<description>Mugen Senshi Valis (Japan)</description>
+		<description>Mugen Senshi Valis ~ The Fantasm Soldier Valis (Japan)</description>
 		<year>1986</year>
 		<manufacturer>Nihon Telenet</manufacturer>
 		<rom name="Mugen Senshi Valis (Japan)(1986)(Nihon Telenet).rom" size="131072" crc="309d996c"/>
@@ -12468,7 +13110,7 @@
 		<driver status="good"/>
 	</game>
 	<game name="valisk" cloneof="valis" romof="valis" sourcefile="msx/d_msx.cpp">
-		<description>Mugen Senshi Valis (Korea) (Unl)</description>
+		<description>Mugen Senshi Valis ~ The Fantasm Soldier Valis (Korea) (Unl)</description>
 		<year>1987</year>
 		<manufacturer>Zemina</manufacturer>
 		<rom name="Mugen Senshi Valis (Korea)(Unl)(1987)(Zemina).rom" size="131072" crc="87361b76"/>
@@ -12788,6 +13430,18 @@
 		<video type="raster" orientation="horizontal" width="272" height="228" aspectx="4" aspecty="3"/>
 		<driver status="good"/>
 	</game>
+	<game name="neonrev" romof="msx" sourcefile="msx/d_msx.cpp">
+		<comment>Homebrew</comment>
+		<description>Neon Revenant (HB, Final)</description>
+		<year>2026</year>
+		<manufacturer>Kanon-ai</manufacturer>
+		<rom name="Neon Revenant Final (2026)(Kanon-ai).rom" size="524288" crc="80def2d5"/>
+		<rom name="msx.rom" merge="msx.rom" size="32768" crc="a317e6b4"/>
+		<rom name="msxj.rom" merge="msxj.rom" size="32768" crc="071135e0"/>
+		<rom name="kanji.rom" merge="kanji.rom" size="262144" crc="1f6406fb"/>
+		<video type="raster" orientation="horizontal" width="272" height="228" aspectx="4" aspecty="3"/>
+		<driver status="good"/>
+	</game>
 	<game name="nkoshien" romof="msx" sourcefile="msx/d_msx.cpp">
 		<description>Nessen Koushien (Japan)</description>
 		<year>1984</year>
@@ -12804,7 +13458,7 @@
 		<description>Neuras (HB)</description>
 		<year>2021</year>
 		<manufacturer>Inufuto</manufacturer>
-		<rom name="Neuras (2021)(Inufuto).rom" size="8760" crc="27b5df15"/>
+		<rom name="Neuras (2021)(Inufuto).cas" size="8803" crc="68760271"/>
 		<rom name="msx.rom" merge="msx.rom" size="32768" crc="a317e6b4"/>
 		<rom name="msxj.rom" merge="msxj.rom" size="32768" crc="071135e0"/>
 		<rom name="kanji.rom" merge="kanji.rom" size="262144" crc="1f6406fb"/>
@@ -12960,7 +13614,7 @@
 		<driver status="good"/>
 	</game>
 	<game name="ninjakmb" romof="msx" sourcefile="msx/d_msx.cpp">
-		<description>Ninja-kun - Majou no Bouken (Japan)</description>
+		<description>Ninja-kun: Majou no Bouken (Japan)</description>
 		<year>1985</year>
 		<manufacturer>Nihon Dexter</manufacturer>
 		<rom name="Ninja-kun - Majou no Bouken (Japan)(1985)(Nihon Dexter).rom" size="32768" crc="ef339b82"/>
@@ -13132,6 +13786,18 @@
 		<video type="raster" orientation="horizontal" width="272" height="228" aspectx="4" aspecty="3"/>
 		<driver status="good"/>
 	</game>
+	<game name="obake2" romof="msx" sourcefile="msx/d_msx.cpp">
+		<comment>Homebrew</comment>
+		<description>Obake 2 (HB)</description>
+		<year>2026</year>
+		<manufacturer>Andrs Soft</manufacturer>
+		<rom name="Obake 2 (2026)(Andrs Soft).rom" size="16384" crc="b1899bee"/>
+		<rom name="msx.rom" merge="msx.rom" size="32768" crc="a317e6b4"/>
+		<rom name="msxj.rom" merge="msxj.rom" size="32768" crc="071135e0"/>
+		<rom name="kanji.rom" merge="kanji.rom" size="262144" crc="1f6406fb"/>
+		<video type="raster" orientation="horizontal" width="272" height="228" aspectx="4" aspecty="3"/>
+		<driver status="good"/>
+	</game>
 	<game name="obakechan" romof="msx" sourcefile="msx/d_msx.cpp">
 		<comment>Homebrew, DSK2ROM conversion</comment>
 		<description>Obake-Chan (HB)</description>
@@ -13183,6 +13849,18 @@
 		<year>1986</year>
 		<manufacturer>Mastertronic</manufacturer>
 		<rom name="Octagon Squad (Euro)(1986)(Mastertronic)[RUN'CAS-'].cas" size="48159" crc="496eb3f0"/>
+		<rom name="msx.rom" merge="msx.rom" size="32768" crc="a317e6b4"/>
+		<rom name="msxj.rom" merge="msxj.rom" size="32768" crc="071135e0"/>
+		<rom name="kanji.rom" merge="kanji.rom" size="262144" crc="1f6406fb"/>
+		<video type="raster" orientation="horizontal" width="272" height="228" aspectx="4" aspecty="3"/>
+		<driver status="good"/>
+	</game>
+	<game name="odyssey" romof="msx" sourcefile="msx/d_msx.cpp">
+		<comment>Homebrew</comment>
+		<description>Odyssey, The (HB)</description>
+		<year>2026</year>
+		<manufacturer>Fausto Pracek</manufacturer>
+		<rom name="Odyssey, The (2026)(Fausto Pracek).rom" size="262144" crc="f429fa69"/>
 		<rom name="msx.rom" merge="msx.rom" size="32768" crc="a317e6b4"/>
 		<rom name="msxj.rom" merge="msxj.rom" size="32768" crc="071135e0"/>
 		<rom name="kanji.rom" merge="kanji.rom" size="262144" crc="1f6406fb"/>
@@ -13250,6 +13928,18 @@
 		<year>2021</year>
 		<manufacturer>Hakogame</manufacturer>
 		<rom name="Open Wide! (2021)(Hakogame).rom" size="131072" crc="286a11a6"/>
+		<rom name="msx.rom" merge="msx.rom" size="32768" crc="a317e6b4"/>
+		<rom name="msxj.rom" merge="msxj.rom" size="32768" crc="071135e0"/>
+		<rom name="kanji.rom" merge="kanji.rom" size="262144" crc="1f6406fb"/>
+		<video type="raster" orientation="horizontal" width="272" height="228" aspectx="4" aspecty="3"/>
+		<driver status="good"/>
+	</game>
+	<game name="operaew" romof="msx" sourcefile="msx/d_msx.cpp">
+		<comment>Homebrew, MSX2 games not working</comment>
+		<description>Opera Soft: Early Works (HB)</description>
+		<year>2026</year>
+		<manufacturer>&lt;unknown&gt;</manufacturer>
+		<rom name="Opera Soft - Early Works (2026).rom" size="770048" crc="82268c9a"/>
 		<rom name="msx.rom" merge="msx.rom" size="32768" crc="a317e6b4"/>
 		<rom name="msxj.rom" merge="msxj.rom" size="32768" crc="071135e0"/>
 		<rom name="kanji.rom" merge="kanji.rom" size="262144" crc="1f6406fb"/>
@@ -13338,7 +14028,7 @@
 		<driver status="good"/>
 	</game>
 	<game name="oyotango" romof="msx" sourcefile="msx/d_msx.cpp">
-		<description>Oyoide Tango (Japan)</description>
+		<description>Oyoide Tango ~ Swimming Tango (Japan)</description>
 		<year>1984</year>
 		<manufacturer>HAL Laboratory</manufacturer>
 		<rom name="Oyoide Tango (Japan)(1984)(HAL Laboratory).rom" size="8192" crc="01a24ca7"/>
@@ -13612,7 +14302,7 @@
 		<driver status="good"/>
 	</game>
 	<game name="parodiuse" cloneof="parodius" romof="parodius" sourcefile="msx/d_msx.cpp">
-		<description>Parodius - Tako Saves Earth (Japan, English)</description>
+		<description>Parodius: Tako Saves Earth (Japan, English)</description>
 		<year>1988-2002</year>
 		<manufacturer>Konami - A&amp;L Soft</manufacturer>
 		<rom name="Parodius - Tako Saves Earth (Japan, EN)(1988-2002)(A&amp;L Soft).rom" size="131072" crc="68dea3f0"/>
@@ -13623,7 +14313,7 @@
 		<driver status="good"/>
 	</game>
 	<game name="parodius" romof="msx" sourcefile="msx/d_msx.cpp">
-		<description>Parodius - Tako wa Chikyuu wo Sukuu (Japan)</description>
+		<description>Parodius: Tako wa Chikyuu wo Sukuu (Japan)</description>
 		<year>1988</year>
 		<manufacturer>Konami</manufacturer>
 		<rom name="Parodius (Japan)(1988)(Konami).rom" size="131072" crc="9bb308f5"/>
@@ -13634,7 +14324,7 @@
 		<driver status="good"/>
 	</game>
 	<game name="parodiusa" cloneof="parodius" romof="parodius" sourcefile="msx/d_msx.cpp">
-		<description>Parodius - Tako wa Chikyuu wo Sukuu (Japan, Alt)</description>
+		<description>Parodius: Tako wa Chikyuu wo Sukuu (Japan, Alt)</description>
 		<year>1988</year>
 		<manufacturer>Konami</manufacturer>
 		<rom name="Parodius (Japan, Alt)(1988)(Konami).rom" size="131072" crc="ca21cde4"/>
@@ -13713,7 +14403,7 @@
 		<driver status="good"/>
 	</game>
 	<game name="pengadvk2" cloneof="pengadv" romof="pengadv" sourcefile="msx/d_msx.cpp">
-		<description>Penguin Adventure - Yume Tairiku Adventure (Korea, Screen Software) (Unl)</description>
+		<description>Penguin Adventure ~ Yume Tairiku Adventure (Korea, Screen Software) (Unl)</description>
 		<year>1986</year>
 		<manufacturer>Screen Software</manufacturer>
 		<rom name="Yume Tairiku Adventure - Penguin Adventure (Korea)(Unl)(1986)(Screen).rom" size="131072" crc="38c35d99"/>
@@ -13724,7 +14414,7 @@
 		<driver status="good"/>
 	</game>
 	<game name="pengadvk1" cloneof="pengadv" romof="pengadv" sourcefile="msx/d_msx.cpp">
-		<description>Penguin Adventure - Yume Tairiku Adventure (Korea, Zemina) (Unl)</description>
+		<description>Penguin Adventure ~ Yume Tairiku Adventure (Korea, Zemina) (Unl)</description>
 		<year>1987</year>
 		<manufacturer>Zemina</manufacturer>
 		<rom name="Yume Tairiku Adventure - Penguin Adventure (Korea)(Unl)(1987)(Zemina).rom" size="131072" crc="80814e55"/>
@@ -13993,6 +14683,18 @@
 		<year>1983</year>
 		<manufacturer>Magicsoft</manufacturer>
 		<rom name="Pillbox (Japan, Alt)(1983)(Magicsoft).rom" size="16384" crc="3345caef"/>
+		<rom name="msx.rom" merge="msx.rom" size="32768" crc="a317e6b4"/>
+		<rom name="msxj.rom" merge="msxj.rom" size="32768" crc="071135e0"/>
+		<rom name="kanji.rom" merge="kanji.rom" size="262144" crc="1f6406fb"/>
+		<video type="raster" orientation="horizontal" width="272" height="228" aspectx="4" aspecty="3"/>
+		<driver status="good"/>
+	</game>
+	<game name="pinball99" romof="msx" sourcefile="msx/d_msx.cpp">
+		<comment>Homebrew, TI-99 version made by Rasmus</comment>
+		<description>Pinball 99 - TI992MSX (HB)</description>
+		<year>2026</year>
+		<manufacturer>Maggoo</manufacturer>
+		<rom name="Pinball 99 - TI992MSX (2026)(Maggoo).rom" size="360448" crc="e555fef4"/>
 		<rom name="msx.rom" merge="msx.rom" size="32768" crc="a317e6b4"/>
 		<rom name="msxj.rom" merge="msxj.rom" size="32768" crc="071135e0"/>
 		<rom name="kanji.rom" merge="kanji.rom" size="262144" crc="1f6406fb"/>
@@ -14383,7 +15085,7 @@
 		<comment>Homebrew</comment>
 		<description>Princess Quest (HB)</description>
 		<year>2012</year>
-		<manufacturer>Oscar Toledo G.</manufacturer>
+		<manufacturer>Oscar Toledo Gutierrez</manufacturer>
 		<rom name="Princess Quest (2012)(Oscar Toledo G.).rom" size="65536" crc="aa31ac36"/>
 		<rom name="msx.rom" merge="msx.rom" size="32768" crc="a317e6b4"/>
 		<rom name="msxj.rom" merge="msxj.rom" size="32768" crc="071135e0"/>
@@ -15094,6 +15796,18 @@
 		<video type="raster" orientation="horizontal" width="272" height="228" aspectx="4" aspecty="3"/>
 		<driver status="good"/>
 	</game>
+	<game name="robotik" romof="msx" sourcefile="msx/d_msx.cpp">
+		<comment>Homebrew, DSK2ROM conversion</comment>
+		<description>Robotik (HB)</description>
+		<year>2025</year>
+		<manufacturer>GameCast Entertainment</manufacturer>
+		<rom name="Robotik (2025)(GameCast).rom" size="753664" crc="633ddad5"/>
+		<rom name="msx.rom" merge="msx.rom" size="32768" crc="a317e6b4"/>
+		<rom name="msxj.rom" merge="msxj.rom" size="32768" crc="071135e0"/>
+		<rom name="kanji.rom" merge="kanji.rom" size="262144" crc="1f6406fb"/>
+		<video type="raster" orientation="horizontal" width="272" height="228" aspectx="4" aspecty="3"/>
+		<driver status="good"/>
+	</game>
 	<game name="robotto" romof="msx" sourcefile="msx/d_msx.cpp">
 		<comment>Demo, Homebrew</comment>
 		<description>Robotto (HB, Tech-Demo)</description>
@@ -15269,7 +15983,7 @@
 		<description>Ruptus (HB)</description>
 		<year>2021</year>
 		<manufacturer>Inufuto</manufacturer>
-		<rom name="Ruptus (2021)(Inufuto).rom" size="16384" crc="59ece025"/>
+		<rom name="Ruptus (2021)(Inufuto).cas" size="12268" crc="1ced4c9d"/>
 		<rom name="msx.rom" merge="msx.rom" size="32768" crc="a317e6b4"/>
 		<rom name="msxj.rom" merge="msxj.rom" size="32768" crc="071135e0"/>
 		<rom name="kanji.rom" merge="kanji.rom" size="262144" crc="1f6406fb"/>
@@ -15282,6 +15996,18 @@
 		<year>2019</year>
 		<manufacturer>RetroHard</manufacturer>
 		<rom name="S H M U P S (2019)(RetroHard).rom" size="1048576" crc="0241b504"/>
+		<rom name="msx.rom" merge="msx.rom" size="32768" crc="a317e6b4"/>
+		<rom name="msxj.rom" merge="msxj.rom" size="32768" crc="071135e0"/>
+		<rom name="kanji.rom" merge="kanji.rom" size="262144" crc="1f6406fb"/>
+		<video type="raster" orientation="horizontal" width="272" height="228" aspectx="4" aspecty="3"/>
+		<driver status="good"/>
+	</game>
+	<game name="sdo" romof="msx" sourcefile="msx/d_msx.cpp">
+		<comment>Homebrew</comment>
+		<description>S.D.O.: Star Defence Operation (HB)</description>
+		<year>2026</year>
+		<manufacturer>Xevimet4l</manufacturer>
+		<rom name="Star Defence Operation (2026)(Xevimet4l).rom" size="65536" crc="f46b2a95"/>
 		<rom name="msx.rom" merge="msx.rom" size="32768" crc="a317e6b4"/>
 		<rom name="msxj.rom" merge="msxj.rom" size="32768" crc="071135e0"/>
 		<rom name="kanji.rom" merge="kanji.rom" size="262144" crc="1f6406fb"/>
@@ -15317,6 +16043,18 @@
 		<year>1987</year>
 		<manufacturer>P.J. Soft. - Genesis Soft</manufacturer>
 		<rom name="Sabotaje (Euro, ES)(1988)(P.J. Software)[RUN'CAS-'].cas" size="35367" crc="38af0372"/>
+		<rom name="msx.rom" merge="msx.rom" size="32768" crc="a317e6b4"/>
+		<rom name="msxj.rom" merge="msxj.rom" size="32768" crc="071135e0"/>
+		<rom name="kanji.rom" merge="kanji.rom" size="262144" crc="1f6406fb"/>
+		<video type="raster" orientation="horizontal" width="272" height="228" aspectx="4" aspecty="3"/>
+		<driver status="good"/>
+	</game>
+	<game name="saboteur2" romof="msx" sourcefile="msx/d_msx.cpp">
+		<comment>Homebrew, ZX Spectrum porting</comment>
+		<description>Saboteur 2 (HB)</description>
+		<year>2026</year>
+		<manufacturer>thealfest</manufacturer>
+		<rom name="Saboteur 2 (2026)(thealfest).cas" size="30823" crc="b85ba32d"/>
 		<rom name="msx.rom" merge="msx.rom" size="32768" crc="a317e6b4"/>
 		<rom name="msxj.rom" merge="msxj.rom" size="32768" crc="071135e0"/>
 		<rom name="kanji.rom" merge="kanji.rom" size="262144" crc="1f6406fb"/>
@@ -15406,7 +16144,7 @@
 		<driver status="good"/>
 	</game>
 	<game name="salamandk" cloneof="salamand" romof="salamand" sourcefile="msx/d_msx.cpp">
-		<description>Salamander - Operation X (Korea) (Unl)</description>
+		<description>Salamander: Operation X (Korea) (Unl)</description>
 		<year>1988</year>
 		<manufacturer>Zemina</manufacturer>
 		<rom name="Salamander - Operation X (Korea)(1988)(Zemina).rom" size="131072" crc="40d19bf6"/>
@@ -15529,7 +16267,7 @@
 		<driver status="good"/>
 	</game>
 	<game name="scopeon" romof="msx" sourcefile="msx/d_msx.cpp">
-		<description>Scope On - Fight in Space (Japan)</description>
+		<description>Scope On: Fight in Space (Japan)</description>
 		<year>1983</year>
 		<manufacturer>ASCII Corp.</manufacturer>
 		<rom name="Scope On - Fight in Space (Japan)(1983)(ASCII).rom" size="16384" crc="5b33e583"/>
@@ -15677,7 +16415,7 @@
 		<driver status="good"/>
 	</game>
 	<game name="senjokam" romof="msx" sourcefile="msx/d_msx.cpp">
-		<comment>aka Commando</comment>
+		<comment>also known as 'Commando'</comment>
 		<description>Senjou no Ookami (Japan)</description>
 		<year>1987</year>
 		<manufacturer>ASCII Corp.</manufacturer>
@@ -15747,10 +16485,10 @@
 	</game>
 	<game name="shadswitch" romof="msx" sourcefile="msx/d_msx.cpp">
 		<comment>Homebrew</comment>
-		<description>Shadow Switcher (HB, v1.0)</description>
+		<description>Shadow Switcher (HB)</description>
 		<year>2022</year>
 		<manufacturer>Robosoft</manufacturer>
-		<rom name="Shadow Switcher v1.0 (2022)(Robosoft).rom" size="32768" crc="43075381"/>
+		<rom name="Shadow Switcher (2022)(Robosoft).rom" size="32768" crc="43075381"/>
 		<rom name="msx.rom" merge="msx.rom" size="32768" crc="a317e6b4"/>
 		<rom name="msxj.rom" merge="msxj.rom" size="32768" crc="071135e0"/>
 		<rom name="kanji.rom" merge="kanji.rom" size="262144" crc="1f6406fb"/>
@@ -15780,11 +16518,36 @@
 		<video type="raster" orientation="horizontal" width="272" height="228" aspectx="4" aspecty="3"/>
 		<driver status="good"/>
 	</game>
+	<game name="shift" romof="msx" sourcefile="msx/d_msx.cpp">
+		<comment>Homebrew</comment>
+		<description>Shift (HB, v1.1)</description>
+		<year>2026</year>
+		<manufacturer>Haplo</manufacturer>
+		<rom name="Shift v1.1 (2026)(Haplo).rom" size="32768" crc="d4faed12"/>
+		<rom name="msx.rom" merge="msx.rom" size="32768" crc="a317e6b4"/>
+		<rom name="msxj.rom" merge="msxj.rom" size="32768" crc="071135e0"/>
+		<rom name="kanji.rom" merge="kanji.rom" size="262144" crc="1f6406fb"/>
+		<video type="raster" orientation="horizontal" width="272" height="228" aspectx="4" aspecty="3"/>
+		<driver status="good"/>
+	</game>
 	<game name="sinbad" romof="msx" sourcefile="msx/d_msx.cpp">
-		<description>Shindobaddo Nanatsu no Bouken ~ Seven Adventures of Sindbad, The (Japan)</description>
+		<comment>Seven Adventures of Sindbad, The</comment>
+		<description>Shindobaddo Nanatsu no Bouken (Japan)</description>
 		<year>1986</year>
 		<manufacturer>Casio</manufacturer>
 		<rom name="Shindobaddo Nanatsu no Bouken (Japan)(1986)(Casio).rom" size="16384" crc="8273fd0e"/>
+		<rom name="msx.rom" merge="msx.rom" size="32768" crc="a317e6b4"/>
+		<rom name="msxj.rom" merge="msxj.rom" size="32768" crc="071135e0"/>
+		<rom name="kanji.rom" merge="kanji.rom" size="262144" crc="1f6406fb"/>
+		<video type="raster" orientation="horizontal" width="272" height="228" aspectx="4" aspecty="3"/>
+		<driver status="good"/>
+	</game>
+	<game name="shiper" romof="msx" sourcefile="msx/d_msx.cpp">
+		<comment>Homebrew</comment>
+		<description>Shiper (HB)</description>
+		<year>2026</year>
+		<manufacturer>GameCast Entertainment</manufacturer>
+		<rom name="Shiper (2026)(GameCast).rom" size="32768" crc="e3717928"/>
 		<rom name="msx.rom" merge="msx.rom" size="32768" crc="a317e6b4"/>
 		<rom name="msxj.rom" merge="msxj.rom" size="32768" crc="071135e0"/>
 		<rom name="kanji.rom" merge="kanji.rom" size="262144" crc="1f6406fb"/>
@@ -15814,23 +16577,23 @@
 		<video type="raster" orientation="horizontal" width="272" height="228" aspectx="4" aspecty="3"/>
 		<driver status="good"/>
 	</game>
-	<game name="shouganai11" romof="msx" sourcefile="msx/d_msx.cpp">
-		<comment>Homebrew</comment>
-		<description>Shouganai (HB)</description>
-		<year>2013</year>
-		<manufacturer>Paxanga Software</manufacturer>
-		<rom name="Shoganai (2013)(Paxanga Software).rom" size="16384" crc="d27ea890"/>
+	<game name="shogun" romof="msx" sourcefile="msx/d_msx.cpp">
+		<description>Shogun (Japan)</description>
+		<year>1987</year>
+		<manufacturer>Nihon Dexter</manufacturer>
+		<rom name="Shogun (Japan)(1987)(Nihon Dexter).rom" size="131072" crc="0e691c47"/>
 		<rom name="msx.rom" merge="msx.rom" size="32768" crc="a317e6b4"/>
 		<rom name="msxj.rom" merge="msxj.rom" size="32768" crc="071135e0"/>
 		<rom name="kanji.rom" merge="kanji.rom" size="262144" crc="1f6406fb"/>
 		<video type="raster" orientation="horizontal" width="272" height="228" aspectx="4" aspecty="3"/>
 		<driver status="good"/>
 	</game>
-	<game name="shogun" romof="msx" sourcefile="msx/d_msx.cpp">
-		<description>Shougun (Japan)</description>
-		<year>1987</year>
-		<manufacturer>Nihon Dexter</manufacturer>
-		<rom name="Shougun (Japan)(1987)(Nihon Dexter).rom" size="131072" crc="0e691c47"/>
+	<game name="shouganai11" romof="msx" sourcefile="msx/d_msx.cpp">
+		<comment>Homebrew</comment>
+		<description>Shouganai (HB)</description>
+		<year>2013</year>
+		<manufacturer>Paxanga Software</manufacturer>
+		<rom name="Shoganai (2013)(Paxanga Software).rom" size="16384" crc="d27ea890"/>
 		<rom name="msx.rom" merge="msx.rom" size="32768" crc="a317e6b4"/>
 		<rom name="msxj.rom" merge="msxj.rom" size="32768" crc="071135e0"/>
 		<rom name="kanji.rom" merge="kanji.rom" size="262144" crc="1f6406fb"/>
@@ -16073,6 +16836,18 @@
 		<video type="raster" orientation="horizontal" width="272" height="228" aspectx="4" aspecty="3"/>
 		<driver status="good"/>
 	</game>
+	<game name="snaik" romof="msx" sourcefile="msx/d_msx.cpp">
+		<comment>Homebrew</comment>
+		<description>snAIk (HB)</description>
+		<year>2026</year>
+		<manufacturer>Rubikon Lab</manufacturer>
+		<rom name="snAIk (2026)(Rubikon Lab).rom" size="16384" crc="7193d839"/>
+		<rom name="msx.rom" merge="msx.rom" size="32768" crc="a317e6b4"/>
+		<rom name="msxj.rom" merge="msxj.rom" size="32768" crc="071135e0"/>
+		<rom name="kanji.rom" merge="kanji.rom" size="262144" crc="1f6406fb"/>
+		<video type="raster" orientation="horizontal" width="272" height="228" aspectx="4" aspecty="3"/>
+		<driver status="good"/>
+	</game>
 	<game name="snailmaze" romof="msx" sourcefile="msx/d_msx.cpp">
 		<comment>Homebrew</comment>
 		<description>Snail Maze (HB)</description>
@@ -16154,6 +16929,18 @@
 		<video type="raster" orientation="horizontal" width="272" height="228" aspectx="4" aspecty="3"/>
 		<driver status="good"/>
 	</game>
+	<game name="soko64p" romof="msx" sourcefile="msx/d_msx.cpp">
+		<comment>Homebrew</comment>
+		<description>SOKO64+ (HB)</description>
+		<year>2024</year>
+		<manufacturer>Marco Spedaletti</manufacturer>
+		<rom name="SOKO64+ (2024)(Marco Spedaletti).rom" size="32768" crc="03004fd4"/>
+		<rom name="msx.rom" merge="msx.rom" size="32768" crc="a317e6b4"/>
+		<rom name="msxj.rom" merge="msxj.rom" size="32768" crc="071135e0"/>
+		<rom name="kanji.rom" merge="kanji.rom" size="262144" crc="1f6406fb"/>
+		<video type="raster" orientation="horizontal" width="272" height="228" aspectx="4" aspecty="3"/>
+		<driver status="good"/>
+	</game>
 	<game name="solnegro1" romof="msx" sourcefile="msx/d_msx.cpp">
 		<description>Sol Negro - Part 1 (Euro, Spanish)</description>
 		<year>1989</year>
@@ -16179,10 +16966,10 @@
 	</game>
 	<game name="solarfox2" romof="msx" sourcefile="msx/d_msx.cpp">
 		<comment>Homebrew</comment>
-		<description>Solar Fox II: Space Evaders (HB)</description>
+		<description>Solar Fox II (HB)</description>
 		<year>2025</year>
 		<manufacturer>Jess Creations</manufacturer>
-		<rom name="Solar Fox II - Space Evaders (2025)(Jess Creations).rom" size="32768" crc="7ed32582"/>
+		<rom name="Solar Fox II (2025)(Jess Creations).rom" size="32768" crc="7ed32582"/>
 		<rom name="msx.rom" merge="msx.rom" size="32768" crc="a317e6b4"/>
 		<rom name="msxj.rom" merge="msxj.rom" size="32768" crc="071135e0"/>
 		<rom name="kanji.rom" merge="kanji.rom" size="262144" crc="1f6406fb"/>
@@ -16276,6 +17063,18 @@
 		<year>2009</year>
 		<manufacturer>Dioniso</manufacturer>
 		<rom name="Sp8 Invaders (2009)(Dioniso).rom" size="8192" crc="a327b2de"/>
+		<rom name="msx.rom" merge="msx.rom" size="32768" crc="a317e6b4"/>
+		<rom name="msxj.rom" merge="msxj.rom" size="32768" crc="071135e0"/>
+		<rom name="kanji.rom" merge="kanji.rom" size="262144" crc="1f6406fb"/>
+		<video type="raster" orientation="horizontal" width="272" height="228" aspectx="4" aspecty="3"/>
+		<driver status="good"/>
+	</game>
+	<game name="spacebash" romof="msx" sourcefile="msx/d_msx.cpp">
+		<comment>Homebrew</comment>
+		<description>Space Bash: Contact !! (HB, v1.1)</description>
+		<year>2026</year>
+		<manufacturer>Dave's Retro Forge</manufacturer>
+		<rom name="Space Bash - Contact !! v1.1 (2026)(Dave's Retro Forge).rom" size="557056" crc="f57042fe"/>
 		<rom name="msx.rom" merge="msx.rom" size="32768" crc="a317e6b4"/>
 		<rom name="msxj.rom" merge="msxj.rom" size="32768" crc="071135e0"/>
 		<rom name="kanji.rom" merge="kanji.rom" size="262144" crc="1f6406fb"/>
@@ -16707,6 +17506,18 @@
 		<video type="raster" orientation="horizontal" width="272" height="228" aspectx="4" aspecty="3"/>
 		<driver status="good"/>
 	</game>
+	<game name="starling" romof="msx" sourcefile="msx/d_msx.cpp">
+		<comment>Homebrew</comment>
+		<description>Starling (HB)</description>
+		<year>2026</year>
+		<manufacturer>Zydrel</manufacturer>
+		<rom name="Starling (2026)(Zydrel).rom" size="32768" crc="90d82c58"/>
+		<rom name="msx.rom" merge="msx.rom" size="32768" crc="a317e6b4"/>
+		<rom name="msxj.rom" merge="msxj.rom" size="32768" crc="071135e0"/>
+		<rom name="kanji.rom" merge="kanji.rom" size="262144" crc="1f6406fb"/>
+		<video type="raster" orientation="horizontal" width="272" height="228" aspectx="4" aspecty="3"/>
+		<driver status="good"/>
+	</game>
 	<game name="starquak" romof="msx" sourcefile="msx/d_msx.cpp">
 		<description>Starquake (Euro)</description>
 		<year>1986</year>
@@ -16845,10 +17656,10 @@
 	</game>
 	<game name="stonewise" cloneof="stonewis" romof="stonewis" sourcefile="msx/d_msx.cpp">
 		<comment>Hack</comment>
-		<description>Stone of Wisdom, The - Kenja no Ishi (Hack, English)</description>
+		<description>Stone of Wisdom, The ~ Kenja no Ishi (Hack, English)</description>
 		<year>2021</year>
 		<manufacturer>GDX</manufacturer>
-		<rom name="Stone of Wisdom, The  (T-Eng)(2021)(GDX).rom" size="32768" crc="f728c9de"/>
+		<rom name="Stone of Wisdom, The (T-Eng)(2021)(GDX).rom" size="32768" crc="f728c9de"/>
 		<rom name="msx.rom" merge="msx.rom" size="32768" crc="a317e6b4"/>
 		<rom name="msxj.rom" merge="msxj.rom" size="32768" crc="071135e0"/>
 		<rom name="kanji.rom" merge="kanji.rom" size="262144" crc="1f6406fb"/>
@@ -16856,7 +17667,7 @@
 		<driver status="good"/>
 	</game>
 	<game name="stonewis" romof="msx" sourcefile="msx/d_msx.cpp">
-		<description>Stone of Wisdom, The - Kenja no Ishi (Japan)</description>
+		<description>Stone of Wisdom, The ~ Kenja no Ishi (Japan)</description>
 		<year>1986</year>
 		<manufacturer>Casio</manufacturer>
 		<rom name="Stone of Wisdom, The (Japan)(1986)(Casio).rom" size="32768" crc="8c7a7435"/>
@@ -16951,6 +17762,18 @@
 		<year>1992</year>
 		<manufacturer>Zemina</manufacturer>
 		<rom name="Street Master (Korea)(1992)(Zemina).rom" size="131072" crc="7269c520"/>
+		<rom name="msx.rom" merge="msx.rom" size="32768" crc="a317e6b4"/>
+		<rom name="msxj.rom" merge="msxj.rom" size="32768" crc="071135e0"/>
+		<rom name="kanji.rom" merge="kanji.rom" size="262144" crc="1f6406fb"/>
+		<video type="raster" orientation="horizontal" width="272" height="228" aspectx="4" aspecty="3"/>
+		<driver status="good"/>
+	</game>
+	<game name="structris" romof="msx" sourcefile="msx/d_msx.cpp">
+		<comment>Homebrew</comment>
+		<description>Structris (HB)</description>
+		<year>2026</year>
+		<manufacturer>unhuman</manufacturer>
+		<rom name="Structris (2026)(unhuman).rom" size="24576" crc="c56d3672"/>
 		<rom name="msx.rom" merge="msx.rom" size="32768" crc="a317e6b4"/>
 		<rom name="msxj.rom" merge="msxj.rom" size="32768" crc="071135e0"/>
 		<rom name="kanji.rom" merge="kanji.rom" size="262144" crc="1f6406fb"/>
@@ -17193,7 +18016,7 @@
 		<driver status="good"/>
 	</game>
 	<game name="slaydock" romof="msx" sourcefile="msx/d_msx.cpp">
-		<description>Super Laydock - Mission Striker (Japan)</description>
+		<description>Super Laydock: Mission Striker (Japan)</description>
 		<year>1987</year>
 		<manufacturer>T&amp;E Soft</manufacturer>
 		<rom name="Super Laydock - Mission Striker (Japan)(1987)(T&amp;E Soft).rom" size="262144" crc="5dc45624"/>
@@ -17204,10 +18027,22 @@
 		<driver status="good"/>
 	</game>
 	<game name="slaydockk" cloneof="slaydock" romof="slaydock" sourcefile="msx/d_msx.cpp">
-		<description>Super Laydock - Mission Striker (Korea) (Unl)</description>
+		<description>Super Laydock: Mission Striker (Korea) (Unl)</description>
 		<year>1988</year>
 		<manufacturer>Zemina</manufacturer>
 		<rom name="Super Laydock - Mission Striker (Korea)(Unl)(1988)(Zemina).rom" size="262144" crc="b885a464"/>
+		<rom name="msx.rom" merge="msx.rom" size="32768" crc="a317e6b4"/>
+		<rom name="msxj.rom" merge="msxj.rom" size="32768" crc="071135e0"/>
+		<rom name="kanji.rom" merge="kanji.rom" size="262144" crc="1f6406fb"/>
+		<video type="raster" orientation="horizontal" width="272" height="228" aspectx="4" aspecty="3"/>
+		<driver status="good"/>
+	</game>
+	<game name="superpacman" romof="msx" sourcefile="msx/d_msx.cpp">
+		<comment>Homebrew</comment>
+		<description>Super Pac-Man (HB)</description>
+		<year>2026</year>
+		<manufacturer>Mastropiero</manufacturer>
+		<rom name="Super Pac-Man (2026)(Mastropiero).rom" size="16384" crc="e90ca974"/>
 		<rom name="msx.rom" merge="msx.rom" size="32768" crc="a317e6b4"/>
 		<rom name="msxj.rom" merge="msxj.rom" size="32768" crc="071135e0"/>
 		<rom name="kanji.rom" merge="kanji.rom" size="262144" crc="1f6406fb"/>
@@ -17313,6 +18148,18 @@
 		<video type="raster" orientation="horizontal" width="272" height="228" aspectx="4" aspecty="3"/>
 		<driver status="good"/>
 	</game>
+	<game name="supertank" romof="msx" sourcefile="msx/d_msx.cpp">
+		<comment>Homebrew</comment>
+		<description>Super Tank (HB)</description>
+		<year>2026</year>
+		<manufacturer>Mastropiero</manufacturer>
+		<rom name="Super Tank (2026)(Mastropiero).rom" size="32768" crc="a0b9e89d"/>
+		<rom name="msx.rom" merge="msx.rom" size="32768" crc="a317e6b4"/>
+		<rom name="msxj.rom" merge="msxj.rom" size="32768" crc="071135e0"/>
+		<rom name="kanji.rom" merge="kanji.rom" size="262144" crc="1f6406fb"/>
+		<video type="raster" orientation="horizontal" width="272" height="228" aspectx="4" aspecty="3"/>
+		<driver status="good"/>
+	</game>
 	<game name="suptrip" romof="msx" sourcefile="msx/d_msx.cpp">
 		<description>Supertripper (Euro, Spanish)</description>
 		<year>1985</year>
@@ -17385,6 +18232,18 @@
 		<year>1985</year>
 		<manufacturer>Pony Canyon</manufacturer>
 		<rom name="Swing (Japan, Alt)(1985)(Pony Canyon).rom" size="16384" crc="60355c9e"/>
+		<rom name="msx.rom" merge="msx.rom" size="32768" crc="a317e6b4"/>
+		<rom name="msxj.rom" merge="msxj.rom" size="32768" crc="071135e0"/>
+		<rom name="kanji.rom" merge="kanji.rom" size="262144" crc="1f6406fb"/>
+		<video type="raster" orientation="horizontal" width="272" height="228" aspectx="4" aspecty="3"/>
+		<driver status="good"/>
+	</game>
+	<game name="swordwork" romof="msx" sourcefile="msx/d_msx.cpp">
+		<comment>Homebrew</comment>
+		<description>SwordWork (HB)</description>
+		<year>2026</year>
+		<manufacturer>Inufuto</manufacturer>
+		<rom name="SwordWork (2026)(Inufuto).cas" size="8578" crc="4273bce0"/>
 		<rom name="msx.rom" merge="msx.rom" size="32768" crc="a317e6b4"/>
 		<rom name="msxj.rom" merge="msxj.rom" size="32768" crc="071135e0"/>
 		<rom name="kanji.rom" merge="kanji.rom" size="262144" crc="1f6406fb"/>
@@ -17611,6 +18470,29 @@
 		<year>2025</year>
 		<manufacturer>Amaweks</manufacturer>
 		<rom name="Telethugs PT (2025)(Amaweks).rom" size="49152" crc="f536067d"/>
+		<rom name="msx.rom" merge="msx.rom" size="32768" crc="a317e6b4"/>
+		<rom name="msxj.rom" merge="msxj.rom" size="32768" crc="071135e0"/>
+		<rom name="kanji.rom" merge="kanji.rom" size="262144" crc="1f6406fb"/>
+		<video type="raster" orientation="horizontal" width="272" height="228" aspectx="4" aspecty="3"/>
+		<driver status="good"/>
+	</game>
+	<game name="sagradosp1" romof="msx" sourcefile="msx/d_msx.cpp">
+		<description>Templos Sagrados, Los - Part 1 (Euro, Spanish)</description>
+		<year>1991</year>
+		<manufacturer>Aventuras AD</manufacturer>
+		<rom name="Templos Sagrados, Los - Part 1 (Euro, ES)(1991)(Aventuras AD)(Side A)[RUN'CAS-'].cas" size="54497" crc="ef299ea8"/>
+		<rom name="msx.rom" merge="msx.rom" size="32768" crc="a317e6b4"/>
+		<rom name="msxj.rom" merge="msxj.rom" size="32768" crc="071135e0"/>
+		<rom name="kanji.rom" merge="kanji.rom" size="262144" crc="1f6406fb"/>
+		<video type="raster" orientation="horizontal" width="272" height="228" aspectx="4" aspecty="3"/>
+		<driver status="good"/>
+	</game>
+	<game name="sagradosp2" cloneof="sagradosp1" romof="sagradosp1" sourcefile="msx/d_msx.cpp">
+		<comment>Password: TUR KOS BON</comment>
+		<description>Templos Sagrados, Los - Part 2 (Euro, Spanish)</description>
+		<year>1991</year>
+		<manufacturer>Aventuras AD</manufacturer>
+		<rom name="Templos Sagrados, Los - Part 2 (Euro, ES)(1991)(Aventuras AD)(Side B)[RUN'CAS-'].cas" size="50065" crc="04a90ad0"/>
 		<rom name="msx.rom" merge="msx.rom" size="32768" crc="a317e6b4"/>
 		<rom name="msxj.rom" merge="msxj.rom" size="32768" crc="071135e0"/>
 		<rom name="kanji.rom" merge="kanji.rom" size="262144" crc="1f6406fb"/>
@@ -17856,7 +18738,7 @@
 		<driver status="good"/>
 	</game>
 	<game name="theseus" romof="msx" sourcefile="msx/d_msx.cpp">
-		<description>Theseus - Iligks I (Japan)</description>
+		<description>Theseus: Iligks I (Japan)</description>
 		<year>1984</year>
 		<manufacturer>ASCII Corp.</manufacturer>
 		<rom name="Theseus - Iligks I (Japan)(1984)(ASCII).rom" size="16384" crc="80495007"/>
@@ -17867,7 +18749,7 @@
 		<driver status="good"/>
 	</game>
 	<game name="theseusa" cloneof="theseus" romof="theseus" sourcefile="msx/d_msx.cpp">
-		<description>Theseus - Iligks I (Japan, Alt)</description>
+		<description>Theseus: Iligks I (Japan, Alt)</description>
 		<year>1984</year>
 		<manufacturer>ASCII Corp.</manufacturer>
 		<rom name="Theseus - Iligks I (Japan, Alt)(1984)(ASCII).rom" size="16384" crc="53236741"/>
@@ -17878,7 +18760,7 @@
 		<driver status="good"/>
 	</game>
 	<game name="theseusk" cloneof="theseus" romof="theseus" sourcefile="msx/d_msx.cpp">
-		<description>Theseus - Iligks I (Korea) (Unl)</description>
+		<description>Theseus: Iligks I (Korea) (Unl)</description>
 		<year>198?</year>
 		<manufacturer>Zemina</manufacturer>
 		<rom name="Theseus - Iligks I (Korea)(Unl)(198x)(Zemina).rom" size="16384" crc="6235de29"/>
@@ -18218,10 +19100,10 @@
 		<driver status="good"/>
 	</game>
 	<game name="toprollr" romof="msx" sourcefile="msx/d_msx.cpp">
-		<description>Top Roller! (Japan)</description>
+		<description>Top Roller (Japan)</description>
 		<year>1984</year>
 		<manufacturer>Jaleco</manufacturer>
-		<rom name="Top Roller! (Japan)(1984)(Jaleco).rom" size="16384" crc="fc609730"/>
+		<rom name="Top Roller (Japan)(1984)(Jaleco).rom" size="16384" crc="fc609730"/>
 		<rom name="msx.rom" merge="msx.rom" size="32768" crc="a317e6b4"/>
 		<rom name="msxj.rom" merge="msxj.rom" size="32768" crc="071135e0"/>
 		<rom name="kanji.rom" merge="kanji.rom" size="262144" crc="1f6406fb"/>
@@ -18280,6 +19162,18 @@
 		<year>1986</year>
 		<manufacturer>Namco</manufacturer>
 		<rom name="Tower of Druaga, The (Japan)(1986)(Namco).rom" size="32768" crc="47bef309"/>
+		<rom name="msx.rom" merge="msx.rom" size="32768" crc="a317e6b4"/>
+		<rom name="msxj.rom" merge="msxj.rom" size="32768" crc="071135e0"/>
+		<rom name="kanji.rom" merge="kanji.rom" size="262144" crc="1f6406fb"/>
+		<video type="raster" orientation="horizontal" width="272" height="228" aspectx="4" aspecty="3"/>
+		<driver status="good"/>
+	</game>
+	<game name="toxictubes" romof="msx" sourcefile="msx/d_msx.cpp">
+		<comment>Homebrew</comment>
+		<description>Toxic Tubes (HB)</description>
+		<year>2026</year>
+		<manufacturer>Murilo T. Carmello</manufacturer>
+		<rom name="Toxic Tubes (2026)(Murilo T. Carmello).rom" size="49152" crc="5931a8cd"/>
 		<rom name="msx.rom" merge="msx.rom" size="32768" crc="a317e6b4"/>
 		<rom name="msxj.rom" merge="msxj.rom" size="32768" crc="071135e0"/>
 		<rom name="kanji.rom" merge="kanji.rom" size="262144" crc="1f6406fb"/>
@@ -18523,6 +19417,18 @@
 		<video type="raster" orientation="horizontal" width="272" height="228" aspectx="4" aspecty="3"/>
 		<driver status="good"/>
 	</game>
+	<game name="turtles" romof="msx" sourcefile="msx/d_msx.cpp">
+		<comment>Homebrew, Porting of a Odyssey2 game</comment>
+		<description>Turtles (HB, v2)</description>
+		<year>2026</year>
+		<manufacturer>adlroc</manufacturer>
+		<rom name="Turtles v2 (2026)(adlroc).rom" size="32768" crc="8e6334d2"/>
+		<rom name="msx.rom" merge="msx.rom" size="32768" crc="a317e6b4"/>
+		<rom name="msxj.rom" merge="msxj.rom" size="32768" crc="071135e0"/>
+		<rom name="kanji.rom" merge="kanji.rom" size="262144" crc="1f6406fb"/>
+		<video type="raster" orientation="horizontal" width="272" height="228" aspectx="4" aspecty="3"/>
+		<driver status="good"/>
+	</game>
 	<game name="tuttut" romof="msx" sourcefile="msx/d_msx.cpp">
 		<comment>Homebrew</comment>
 		<description>Tut Tut (HB)</description>
@@ -18619,6 +19525,18 @@
 		<year>1986</year>
 		<manufacturer>ASCII Corp.</manufacturer>
 		<rom name="TZR - GrandPrix Rider (Japan)(1986)(ASCII).rom" size="32768" crc="d792c827"/>
+		<rom name="msx.rom" merge="msx.rom" size="32768" crc="a317e6b4"/>
+		<rom name="msxj.rom" merge="msxj.rom" size="32768" crc="071135e0"/>
+		<rom name="kanji.rom" merge="kanji.rom" size="262144" crc="1f6406fb"/>
+		<video type="raster" orientation="horizontal" width="272" height="228" aspectx="4" aspecty="3"/>
+		<driver status="good"/>
+	</game>
+	<game name="uchotos" romof="msx" sourcefile="msx/d_msx.cpp">
+		<comment>Homebrew</comment>
+		<description>Uchotos (HB)</description>
+		<year>2026</year>
+		<manufacturer>Inufuto</manufacturer>
+		<rom name="Uchotos (2026)(Inufuto).cas" size="7749" crc="911c2339"/>
 		<rom name="msx.rom" merge="msx.rom" size="32768" crc="a317e6b4"/>
 		<rom name="msxj.rom" merge="msxj.rom" size="32768" crc="071135e0"/>
 		<rom name="kanji.rom" merge="kanji.rom" size="262144" crc="1f6406fb"/>
@@ -18839,6 +19757,18 @@
 		<year>1989</year>
 		<manufacturer>Topo Soft</manufacturer>
 		<rom name="Viaje al Centro de la Tierra (Euro, ES)(1989)(Topo Soft)[RUN'CAS-'].cas" size="139146" crc="aeae84ea"/>
+		<rom name="msx.rom" merge="msx.rom" size="32768" crc="a317e6b4"/>
+		<rom name="msxj.rom" merge="msxj.rom" size="32768" crc="071135e0"/>
+		<rom name="kanji.rom" merge="kanji.rom" size="262144" crc="1f6406fb"/>
+		<video type="raster" orientation="horizontal" width="272" height="228" aspectx="4" aspecty="3"/>
+		<driver status="good"/>
+	</game>
+	<game name="viajecentroe" cloneof="viajecentro" romof="viajecentro" sourcefile="msx/d_msx.cpp">
+		<comment>Homebrew, Passwords: Fase 2: EVAMARIASEFUE / Fase 3: LOU REED / Fase 4: MEGADETH / Fase 5: KREATOR</comment>
+		<description>Viaje al Centro de la Tierra - Version Extendida (Spanish) (HB, v1.3)</description>
+		<year>2017</year>
+		<manufacturer>Topo Siglo XXI - FX Software</manufacturer>
+		<rom name="Viaje al Centro de la Tierra - Version Extendida v1.3 ES (2017)(Topo Siglo XXI - FX Software)[RUN'CAS-'].cas" size="193480" crc="69246d1b"/>
 		<rom name="msx.rom" merge="msx.rom" size="32768" crc="a317e6b4"/>
 		<rom name="msxj.rom" merge="msxj.rom" size="32768" crc="071135e0"/>
 		<rom name="kanji.rom" merge="kanji.rom" size="262144" crc="1f6406fb"/>
@@ -19131,7 +20061,7 @@
 	</game>
 	<game name="whereisit" romof="msx" sourcefile="msx/d_msx.cpp">
 		<comment>Homebrew</comment>
-		<description>Where Is it - The Quest For the 10th Island (HB)</description>
+		<description>Where Is it: The Quest For the 10th Island (HB)</description>
 		<year>2021</year>
 		<manufacturer>Eric Mendel</manufacturer>
 		<rom name="Where Is it - The Quest For the 10th Island (2021)(Eric Mendel).rom" size="32768" crc="e1abcfb8"/>
@@ -19489,7 +20419,7 @@
 		<description>Yewdow (HB)</description>
 		<year>2023</year>
 		<manufacturer>Inufuto</manufacturer>
-		<rom name="Yewdow (2023)(Inufuto).rom" size="8927" crc="c99ba689"/>
+		<rom name="Yewdow (2023)(Inufuto).cas" size="8919" crc="370b2706"/>
 		<rom name="msx.rom" merge="msx.rom" size="32768" crc="a317e6b4"/>
 		<rom name="msxj.rom" merge="msxj.rom" size="32768" crc="071135e0"/>
 		<rom name="kanji.rom" merge="kanji.rom" size="262144" crc="1f6406fb"/>
@@ -19568,6 +20498,18 @@
 		<year>2017</year>
 		<manufacturer>Paxanga Software</manufacturer>
 		<rom name="Yokai no Atuki Tatakai - Heated Yokai Battle, The (2017)(Paxanga Software).rom" size="65536" crc="e5a9b2ba"/>
+		<rom name="msx.rom" merge="msx.rom" size="32768" crc="a317e6b4"/>
+		<rom name="msxj.rom" merge="msxj.rom" size="32768" crc="071135e0"/>
+		<rom name="kanji.rom" merge="kanji.rom" size="262144" crc="1f6406fb"/>
+		<video type="raster" orientation="horizontal" width="272" height="228" aspectx="4" aspecty="3"/>
+		<driver status="good"/>
+	</game>
+	<game name="yokoxevi" romof="msx" sourcefile="msx/d_msx.cpp">
+		<comment>Homebrew</comment>
+		<description>YokoXevi (HB, v1.1)</description>
+		<year>2026</year>
+		<manufacturer>GW's Workshop</manufacturer>
+		<rom name="YokoXevi v1.1 (2026)(GW's Workshop).rom" size="49152" crc="2c6a13f9"/>
 		<rom name="msx.rom" merge="msx.rom" size="32768" crc="a317e6b4"/>
 		<rom name="msxj.rom" merge="msxj.rom" size="32768" crc="071135e0"/>
 		<rom name="kanji.rom" merge="kanji.rom" size="262144" crc="1f6406fb"/>
@@ -19776,6 +20718,29 @@
 		<video type="raster" orientation="horizontal" width="272" height="228" aspectx="4" aspecty="3"/>
 		<driver status="good"/>
 	</game>
+	<game name="zipiyzape1" romof="msx" sourcefile="msx/d_msx.cpp">
+		<description>Zipi y Zape - Part 1 (Euro, Spanish)</description>
+		<year>1989</year>
+		<manufacturer>Dro Soft</manufacturer>
+		<rom name="Zipi y Zape - Part 1 (Euro, ES)(1989)(Dro Soft)(Side A)[RUN'CAS-'].cas" size="35224" crc="7061c0ca"/>
+		<rom name="msx.rom" merge="msx.rom" size="32768" crc="a317e6b4"/>
+		<rom name="msxj.rom" merge="msxj.rom" size="32768" crc="071135e0"/>
+		<rom name="kanji.rom" merge="kanji.rom" size="262144" crc="1f6406fb"/>
+		<video type="raster" orientation="horizontal" width="272" height="228" aspectx="4" aspecty="3"/>
+		<driver status="good"/>
+	</game>
+	<game name="zipiyzape2" cloneof="zipiyzape1" romof="zipiyzape1" sourcefile="msx/d_msx.cpp">
+		<comment>Password: tito</comment>
+		<description>Zipi y Zape - Part 2 (Euro, Spanish)</description>
+		<year>1989</year>
+		<manufacturer>Dro Soft</manufacturer>
+		<rom name="Zipi y Zape - Part 2 (Euro, ES)(1989)(Dro Soft)(Side B)[RUN'CAS-'].cas" size="36065" crc="5baf3c84"/>
+		<rom name="msx.rom" merge="msx.rom" size="32768" crc="a317e6b4"/>
+		<rom name="msxj.rom" merge="msxj.rom" size="32768" crc="071135e0"/>
+		<rom name="kanji.rom" merge="kanji.rom" size="262144" crc="1f6406fb"/>
+		<video type="raster" orientation="horizontal" width="272" height="228" aspectx="4" aspecty="3"/>
+		<driver status="good"/>
+	</game>
 	<game name="zipper" romof="msx" sourcefile="msx/d_msx.cpp">
 		<description>Zipper (Japan)</description>
 		<year>1985</year>
@@ -19815,7 +20780,7 @@
 		<comment>Homebrew</comment>
 		<description>Zombie Near (HB)</description>
 		<year>2011</year>
-		<manufacturer>Oscar Toledo G.</manufacturer>
+		<manufacturer>Oscar Toledo Gutierrez</manufacturer>
 		<rom name="Zombie Near (2011)(Oscar Toledo G.).rom" size="131072" crc="edea8c56"/>
 		<rom name="msx.rom" merge="msx.rom" size="32768" crc="a317e6b4"/>
 		<rom name="msxj.rom" merge="msxj.rom" size="32768" crc="071135e0"/>

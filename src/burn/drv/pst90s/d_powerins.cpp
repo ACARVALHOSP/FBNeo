@@ -54,6 +54,8 @@ static INT32 game_drv = 0;
 static INT32 nCyclesDone[2], nCyclesTotal[2];
 static INT32 nCyclesSegment;
 
+static ClearOpposite<2, UINT8> clear_opposite;
+
 inline static void CalcCol(INT32 idx)
 {
 	/* RRRR GGGG BBBB RGBx */
@@ -716,6 +718,8 @@ static INT32 DrvDoReset()
 	tile_bank = 0;
 	soundlatch = 0;
 
+	clear_opposite.reset();
+
 	HiscoreReset();
 
 	return 0;
@@ -1273,14 +1277,14 @@ static void TileForeground()
  			UINT16 c = ((BURN_ENDIAN_SWAP_INT16(RamFg[offs]) & 0xF000) >> 8) | 0x200;
  			UINT16 *p = pTransDraw + y * 320 + x;
 			for (INT32 k=0;k<8;k++) {
- 				if ((d[0] >>  4) != 15) p[0] = BURN_ENDIAN_SWAP_INT16((d[0] >>  4) | c);
- 				if ((d[0] & 0xF) != 15) p[1] = BURN_ENDIAN_SWAP_INT16((d[0] & 0xF) | c);
- 				if ((d[1] >>  4) != 15) p[2] = BURN_ENDIAN_SWAP_INT16((d[1] >>  4) | c);
- 				if ((d[1] & 0xF) != 15) p[3] = BURN_ENDIAN_SWAP_INT16((d[1] & 0xF) | c);
- 				if ((d[2] >>  4) != 15) p[4] = BURN_ENDIAN_SWAP_INT16((d[2] >>  4) | c);
- 				if ((d[2] & 0xF) != 15) p[5] = BURN_ENDIAN_SWAP_INT16((d[2] & 0xF) | c);
- 				if ((d[3] >>  4) != 15) p[6] = BURN_ENDIAN_SWAP_INT16((d[3] >>  4) | c);
- 				if ((d[3] & 0xF) != 15) p[7] = BURN_ENDIAN_SWAP_INT16((d[3] & 0xF) | c);
+ 				if ((d[0] >>  4) != 15) p[0] = (d[0] >>  4) | c;
+ 				if ((d[0] & 0xF) != 15) p[1] = (d[0] & 0xF) | c;
+ 				if ((d[1] >>  4) != 15) p[2] = (d[1] >>  4) | c;
+ 				if ((d[1] & 0xF) != 15) p[3] = (d[1] & 0xF) | c;
+ 				if ((d[2] >>  4) != 15) p[4] = (d[2] >>  4) | c;
+ 				if ((d[2] & 0xF) != 15) p[5] = (d[2] & 0xF) | c;
+ 				if ((d[3] >>  4) != 15) p[6] = (d[3] >>  4) | c;
+ 				if ((d[3] & 0xF) != 15) p[7] = (d[3] & 0xF) | c;
  				d += 4;
  				p += 320;
  			}
@@ -1365,6 +1369,9 @@ static INT32 powerinsFrame()
 		DrvInput[3] |= (DrvJoy2[i] & 1) << i;
 		DrvInput[0] |= (DrvButton[i] & 1) << i;
 	}
+
+	for (INT32 i = 0; i < 2; i++)
+		clear_opposite.check(i, DrvInput[i+2], 0x08, 0x04, 0x02, 0x01, nSocd[i]);
 
 	nCyclesTotal[0] = (INT32)((INT64)12000000 * nBurnCPUSpeedAdjust / (0x0100 * 56));
 	if (game_drv == GAME_POWERINB) nCyclesTotal[0] = (INT32)((INT64)12000000 * nBurnCPUSpeedAdjust / (0x0100 * 60));
@@ -1485,6 +1492,8 @@ static INT32 powerinsScan(INT32 nAction, INT32 *pnMin)
 		if (nAction & ACB_WRITE) {
 			if (game_drv == GAME_POWERINA)  MSM6295SetBank(0, MSM6295ROM + 0x30000 + 0x10000*oki_bank, 0x30000, 0x3ffff);
 		}
+
+		clear_opposite.scan();
 	}
 
 	return 0;

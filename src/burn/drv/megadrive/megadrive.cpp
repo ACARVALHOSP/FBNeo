@@ -106,7 +106,7 @@ static void z80CyclesSync()
 typedef void (*MegadriveCb)();
 static MegadriveCb MegadriveCallback;
 
-struct PicoVideo {
+struct MegadrivePicoVideo {
 	UINT8 reg[0x20];
 	UINT32 command;		// 32-bit Command
 	UINT8 pending;		// 1 if waiting for second half of 32-bit command
@@ -196,7 +196,7 @@ struct PicoMisc {
 	UINT8 MapperBank[0x10];
 };
 
-struct TileStrip
+struct MegadriveTileStrip
 {
 	INT32 nametab; // Position in VRAM of name table (for this tile line)
 	INT32 line;    // Line number in pixels 0x000-0x3ff within the virtual tilemap
@@ -238,7 +238,7 @@ static UINT8 *RamIO;
 static UINT16 *RamPal;
 static UINT16 *RamVid;
 static UINT16 *RamSVid;
-static struct PicoVideo *RamVReg;
+static struct MegadrivePicoVideo *RamVReg;
 static struct PicoMisc *RamMisc;
 static struct MegadriveJoyPad *JoyPad;
 
@@ -411,7 +411,7 @@ inline static void CalcCol(INT32 index, UINT16 nColour)
 	INT32 g = (nColour & 0x00e0) >> 4; 	// Green
 	INT32 b = (nColour & 0x0e00) >> 8;	// Blue
 
-	RamPal[index] = nColour & 0xeee;
+	RamPal[index] = BURN_ENDIAN_SWAP_INT16(nColour & 0xeee);
 
 	// Normal Color
 	MegadriveCurPal[index + 0x00] = BurnHighCol(color_ramp[r], color_ramp[g], color_ramp[b], 0);
@@ -443,7 +443,7 @@ static INT32 MemIndex()
 	RamPal		= (UINT16 *) Next; Next += 0x000040 * sizeof(UINT16);
 	RamSVid		= (UINT16 *) Next; Next += 0x000040 * sizeof(UINT16);	// VSRam
 	RamVid		= (UINT16 *) Next; Next += 0x010000 * sizeof(UINT16);	// Video Ram
-	RamVReg		= (struct PicoVideo *)Next; Next += sizeof(struct PicoVideo);
+	RamVReg		= (struct MegadrivePicoVideo *)Next; Next += sizeof(struct MegadrivePicoVideo);
 
 	JoyPad		= (struct MegadriveJoyPad *) Next; Next += sizeof(struct MegadriveJoyPad);
 
@@ -785,10 +785,10 @@ static void DmaSlow(INT32 len)
 				}
 				source+=2;
 			} else {
-				d = *pd++;
+				d = BURN_ENDIAN_SWAP_INT16(*pd++);
 			}
 			if(a&1) d=(d<<8)|(d>>8);
-			r[a>>1] = (UINT16)d; // will drop the upper bits
+			r[a>>1] = BURN_ENDIAN_SWAP_INT16((UINT16)d); // will drop the upper bits
 			// AutoIncrement
 			a = (UINT16)(a+inc);
 			// didn't src overlap?
@@ -810,9 +810,9 @@ static void DmaSlow(INT32 len)
 				}
 				source+=2;
 			} else {
-				d = *pd++;
+				d = BURN_ENDIAN_SWAP_INT16(*pd++);
 			}
-			CalcCol( a2>>1, BURN_ENDIAN_SWAP_INT16(d) );
+			CalcCol( a2>>1, d );
 			//pd++;
 			// AutoIncrement
 			a2+=inc;
@@ -835,9 +835,9 @@ static void DmaSlow(INT32 len)
 				}
 				source+=2;
 			} else {
-				d = *pd++;
+				d = BURN_ENDIAN_SWAP_INT16(*pd++);
 			}
-			r[(a2>>1)&0x3f] = (d&0x7ff);//(UINT16)d;
+			r[(a2>>1)&0x3f] = BURN_ENDIAN_SWAP_INT16(d&0x7ff);//(UINT16)d;
 			// AutoIncrement
 			a2 = (a2+inc)&0xffff;
 			// didn't src overlap?
@@ -852,7 +852,7 @@ static void DmaSlow(INT32 len)
       a |= RamVReg->addr_u << 16;
       for(; len; len--)
       {
-        VideoWrite128(a, *pd++);
+        VideoWrite128(a, BURN_ENDIAN_SWAP_INT16(*pd++));
         // AutoIncrement
         a = (a + inc) & 0x1ffff;
       }
@@ -931,7 +931,7 @@ static void DmaFill(INT32 data)
 
 static void CommandChange()
 {
-	//struct PicoVideo *pvid=&Pico.video;
+	//struct MegadrivePicoVideo *pvid=&Pico.video;
 	UINT32 cmd = RamVReg->command;
 	UINT32 addr = 0;
 
@@ -1685,7 +1685,7 @@ static INT32 MegadriveResetDo()
 	clear_opposite.reset();
 
 	// default VDP register values (based on Fusion)
-	memset(RamVReg, 0, sizeof(struct PicoVideo));
+	memset(RamVReg, 0, sizeof(struct MegadrivePicoVideo));
 	RamVReg->reg[0x00] = 0x04;
 	RamVReg->reg[0x01] = 0x04;
 	RamVReg->reg[0x0c] = 0x81;
@@ -1966,11 +1966,11 @@ static UINT16 __fastcall LK3ReadWord(UINT32 address)
 {
 	if (address < 0x100000) { // banked rom access (15 - 1 because indexing UINT16 array instead of byte)
 		UINT16 *Rom = (UINT16*)RomMain;
-		return Rom[((address >> 1) | (RamMisc->L3Bank << (15 - 1))) & (RomSize - 1)];
+		return BURN_ENDIAN_SWAP_INT16(Rom[((address >> 1) | (RamMisc->L3Bank << (15 - 1))) & (RomSize - 1)]);
 	}
 	if (address < 0x400000) { // normal rom access
 		UINT16 *Rom = (UINT16*)RomMain;
-		return Rom[(address >> 1) & (RomSize - 1)];
+		return BURN_ENDIAN_SWAP_INT16(Rom[(address >> 1) & (RomSize - 1)]);
 	}
 
 	if (address >= 0x600000 && address <= 0x6fffff) {
@@ -2527,7 +2527,7 @@ static UINT16 __fastcall Mc12in1ReadWordRom(UINT32 sekAddress)
 {
 	if (sekAddress < 0x200000) {
 		UINT16 *Rom = (UINT16*)RomMain;
-		return Rom[((RamMisc->MapperBank[0] * 0x20000) + sekAddress) >> 1];
+		return BURN_ENDIAN_SWAP_INT16(Rom[((RamMisc->MapperBank[0] * 0x20000) + sekAddress) >> 1]);
 	} else {
 		return 0xffff;
 	}
@@ -2781,7 +2781,7 @@ static void flashrom_write(UINT16 address, UINT16 data)
 		case 0xa0:
 			//bprintf(0, _T("----------------flash write word %x  ->  %x\n"), address, data);
 			UINT16 *Ram = (UINT16*)SRam;
-			Ram[(address) >> 1] = data;
+			Ram[(address) >> 1] = BURN_ENDIAN_SWAP_INT16(data);
 
 			flashrom_busy = (flashrom_chiptype == S29GL) ? 0 : 8;
 			flashrom_cmd = 0;
@@ -2815,7 +2815,7 @@ static UINT16 __fastcall sot4w_readword(UINT32 address)
 	}
 
 	UINT16 *Ram = (UINT16*)RomMain;
-	rc = Ram[(address & 0x7fffff) >> 1];
+	rc = BURN_ENDIAN_SWAP_INT16(Ram[(address & 0x7fffff) >> 1]);
 	return rc;
 }
 
@@ -2825,7 +2825,7 @@ static UINT8 __fastcall sot4w_readbyte(UINT32 address)
 	return rc;
 }
 
-// vx5200 mp3 player chip
+// yx5200/vx5200 mp3 player chip
 static UINT8 vx_cmd[10] = { 0, };
 static UINT8 vx_cmdnum = 0;
 static UINT8 vx_serialnum = 0;
@@ -3386,10 +3386,10 @@ static UINT16 __fastcall MegadriveSRAMReadWord(UINT32 sekAddress)
 {
 	if (RamMisc->SRamActive) {
 		UINT16 *Ram = (UINT16*)SRam;
-		return Ram[(sekAddress - RamMisc->SRamStart) >> 1];
+		return BURN_ENDIAN_SWAP_INT16(Ram[(sekAddress - RamMisc->SRamStart) >> 1]);
 	} else {
 		UINT16 *Rom = (UINT16*)RomMain;
-		return Rom[sekAddress >> 1];
+		return BURN_ENDIAN_SWAP_INT16(Rom[sekAddress >> 1]);
 	}
 }
 
@@ -3408,7 +3408,7 @@ static void __fastcall MegadriveSRAMWriteWord(UINT32 sekAddress, UINT16 wordValu
 	if (RamMisc->SRamActive) {
 		if (!RamMisc->SRamReadOnly) {
 			UINT16 *Ram = (UINT16*)SRam;
-			Ram[(sekAddress - RamMisc->SRamStart) >> 1] = wordValue;
+			Ram[(sekAddress - RamMisc->SRamStart) >> 1] = BURN_ENDIAN_SWAP_INT16(wordValue);
 			return;
 		}
 	}
@@ -3492,7 +3492,7 @@ static UINT16 __fastcall x200000EEPROMReadWord(UINT32 sekAddress)
 
 	if (sekAddress < 0x300000) {
 		UINT16 *Rom = (UINT16*)RomMain;
-		return Rom[sekAddress >> 1];
+		return BURN_ENDIAN_SWAP_INT16(Rom[sekAddress >> 1]);
 	} else {
 		return 0xffff;
 	}
@@ -3549,11 +3549,15 @@ static void __fastcall CodemastersEEPROMWriteWord(UINT32 sekAddress, UINT16 word
 static void __fastcall MegadriveSRAMToggleWriteByte(UINT32 sekAddress, UINT8 byteValue)
 {
 	if (sekAddress == 0xa130f1) {
+		UINT32 SRamRegPrev = RamMisc->SRamReg;
 		RamMisc->SRamReg &= ~(SR_MAPPED | SR_READONLY);
 		RamMisc->SRamReg |= byteValue;
 		RamMisc->SRamActive = RamMisc->SRamReg & SR_MAPPED;
 		RamMisc->SRamReadOnly = RamMisc->SRamReg & SR_READONLY;
-		bprintf(0, _T("SRam Status: %S%S\n"), RamMisc->SRamActive ? "Active " : "Disabled ", RamMisc->SRamReadOnly ? "ReadOnly" : "Read/Write");
+
+		if (RamMisc->SRamReg != SRamRegPrev) {
+			bprintf(0, _T("SRam Status: %S%S\n"), RamMisc->SRamActive ? "Active " : "Disabled ", RamMisc->SRamReadOnly ? "ReadOnly" : "Read/Write");
+		}
 	}
 }
 
@@ -4118,7 +4122,7 @@ TileFlipMaker(TileFlip_and, pix_and)
 
 // --------------------------------------------
 
-static void DrawStrip(struct TileStrip *ts, INT32 lflags, INT32 cellskip)
+static void DrawStrip(struct MegadriveTileStrip *ts, INT32 lflags, INT32 cellskip)
 {
   UINT8 *pd = HighCol;
   INT32 tilex,dx,ty,code=0,addr=0,cells;
@@ -4140,7 +4144,7 @@ static void DrawStrip(struct TileStrip *ts, INT32 lflags, INT32 cellskip)
   {
     UINT32 pack;
 
-    code = RamVid[ts->nametab + (tilex & ts->xmask)];
+    code = BURN_ENDIAN_SWAP_INT16(RamVid[ts->nametab + (tilex & ts->xmask)]);
     if (code == blank)
       continue;
 	if ((code >> 15) | (lflags & LF_FORCE)) { // high priority tile
@@ -4160,7 +4164,7 @@ static void DrawStrip(struct TileStrip *ts, INT32 lflags, INT32 cellskip)
       pal=((code>>9)&0x30)|sh;
     }
 
-    pack = *(UINT32 *)(RamVid + addr);
+    pack = BURN_ENDIAN_SWAP_INT32(*(UINT32 *)(RamVid + addr));
     if (!pack) {
       blank = code;
       continue;
@@ -4178,7 +4182,7 @@ static void DrawStrip(struct TileStrip *ts, INT32 lflags, INT32 cellskip)
   if (oldcode == -1) RamVReg->rendstatus |= PDRAW_PLANE_HI_PRIO;
 }
 
-static void DrawStripVSRam(struct TileStrip *ts, INT32 plane_sh, INT32 cellskip)
+static void DrawStripVSRam(struct MegadriveTileStrip *ts, INT32 plane_sh, INT32 cellskip)
 {
   UINT8 *pd = HighCol;
   UINT32 *hc = ts->hc;
@@ -4195,7 +4199,7 @@ static void DrawStripVSRam(struct TileStrip *ts, INT32 plane_sh, INT32 cellskip)
     int adj = ((ts->hscroll ^ dx) >> 3) & 1;
     cell -= adj + 1;
     ts->cells -= adj;
-    RamSVid[0x3e] = RamSVid[0x3f] = plane_sh >> 16;
+    RamSVid[0x3e] = RamSVid[0x3f] = BURN_ENDIAN_SWAP_INT16(plane_sh >> 16);
   }
   cell+=cellskip;
   tilex+=cellskip;
@@ -4205,7 +4209,7 @@ static void DrawStripVSRam(struct TileStrip *ts, INT32 plane_sh, INT32 cellskip)
   if ((cell&1)==1)
   {
     INT32 line,vscroll;
-    vscroll = RamSVid[plane + (cell&0x3e)];
+    vscroll = BURN_ENDIAN_SWAP_INT16(RamSVid[plane + (cell&0x3e)]);
 
     // Find the line in the name table
     line=(vscroll+scan)&ts->line&0xffff; // ts->line is really ymask ..
@@ -4219,7 +4223,7 @@ static void DrawStripVSRam(struct TileStrip *ts, INT32 plane_sh, INT32 cellskip)
     if ((cell&1)==0)
     {
       INT32 line,vscroll;
-      vscroll = RamSVid[plane + (cell&0x3e)];
+      vscroll = BURN_ENDIAN_SWAP_INT16(RamSVid[plane + (cell&0x3e)]);
 
       // Find the line in the name table
       line=(vscroll+scan)&ts->line&0xffff; // ts->line is really ymask ..
@@ -4227,7 +4231,7 @@ static void DrawStripVSRam(struct TileStrip *ts, INT32 plane_sh, INT32 cellskip)
       ty=(line&7)<<1; // Y-Offset into tile
     }
 
-    code= RamVid[ts->nametab + nametabadd + (tilex & ts->xmask)];
+    code= BURN_ENDIAN_SWAP_INT16(RamVid[ts->nametab + nametabadd + (tilex & ts->xmask)]);
 //    code &= ~force; // forced always draw everything
     code |= ty<<16; // add ty since that can change pixel row for every 2nd tile
 
@@ -4243,7 +4247,7 @@ static void DrawStripVSRam(struct TileStrip *ts, INT32 plane_sh, INT32 cellskip)
     }
 
     pack = (code & 0x1000 ? ty^0xe : ty); // Y-flip
-    pack = *(unsigned int *)(RamVid + addr+pack);
+    pack = BURN_ENDIAN_SWAP_INT32(*(unsigned int *)(RamVid + addr+pack));
     if (!pack)
       blank = code;
 
@@ -4262,7 +4266,7 @@ static void DrawStripVSRam(struct TileStrip *ts, INT32 plane_sh, INT32 cellskip)
 
   if (oldcode == -1) RamVReg->rendstatus |= PDRAW_PLANE_HI_PRIO;
 }
-static void DrawStripInterlace(struct TileStrip *ts, INT32 plane_sh)
+static void DrawStripInterlace(struct MegadriveTileStrip *ts, INT32 plane_sh)
 {
   UINT8 *pd = HighCol;
   INT32 tilex=0,dx=0,ty=0,code=0,addr=0,cells;
@@ -4283,7 +4287,7 @@ static void DrawStripInterlace(struct TileStrip *ts, INT32 plane_sh)
   {
     UINT32 pack;
 
-    code = RamVid[ts->nametab + (tilex & ts->xmask)];
+    code = BURN_ENDIAN_SWAP_INT16(RamVid[ts->nametab + (tilex & ts->xmask)]);
     if (code==blank) continue;
     if (code>>15) { // high priority tile
       INT32 cval = (code&0xfc00) | (dx<<16) | (ty<<25);
@@ -4303,7 +4307,7 @@ static void DrawStripInterlace(struct TileStrip *ts, INT32 plane_sh)
       pal=((code>>9)&0x30) | sh;
     }
 
-    pack = *(UINT32 *)(RamVid + addr);
+    pack = BURN_ENDIAN_SWAP_INT32(*(UINT32 *)(RamVid + addr));
     if (!pack) {
       blank = code;
       continue;
@@ -4322,14 +4326,14 @@ static void DrawStripInterlace(struct TileStrip *ts, INT32 plane_sh)
 static void DrawLayer(INT32 plane_sh, UINT32 *hcache, INT32 cellskip, INT32 maxcells)
 {
   const char shift[4]={5,6,5,7}; // 32,64 or 128 sized tilemaps (2 is invalid)
-  struct TileStrip ts;
+  struct MegadriveTileStrip ts;
   INT32 width, height, ymask;
   INT32 vscroll, htab;
 
   ts.hc=hcache;
   ts.cells=maxcells;
 
-  // Work out the TileStrip to draw
+  // Work out the MegadriveTileStrip to draw
 
   // Work out the name table size: 32 64 or 128 tiles (0-3)
   width=RamVReg->reg[16];
@@ -4356,11 +4360,11 @@ static void DrawLayer(INT32 plane_sh, UINT32 *hcache, INT32 cellskip, INT32 maxc
   htab+=plane_sh&LF_PLANE; // A or B
 
   // Get horizontal scroll value, will be masked later
-  ts.hscroll = RamVid[htab & 0x7fff];
+  ts.hscroll = BURN_ENDIAN_SWAP_INT16(RamVid[htab & 0x7fff]);
 
   if((RamVReg->reg[12]&6) == 6) {
     // interlace mode 2
-    vscroll = RamSVid[plane_sh & 1]; // Get vertical scroll value
+    vscroll = BURN_ENDIAN_SWAP_INT16(RamSVid[plane_sh & 1]); // Get vertical scroll value
 
     // Find the line in the name table
     ts.line=(vscroll+(Scanline<<1)+RamVReg->field)&((ymask<<1)|1);
@@ -4373,7 +4377,7 @@ static void DrawLayer(INT32 plane_sh, UINT32 *hcache, INT32 cellskip, INT32 maxc
     ts.line=ymask|(shift[width]<<24); // save some stuff instead of line
     if (nBurnLayer & 2) DrawStripVSRam(&ts, plane_sh, cellskip);
   } else {
-    vscroll = RamSVid[plane_sh & 1]; // Get vertical scroll value
+    vscroll = BURN_ENDIAN_SWAP_INT16(RamSVid[plane_sh & 1]); // Get vertical scroll value
 
     // Find the line in the name table
     ts.line=(vscroll+Scanline)&ymask;
@@ -4412,7 +4416,7 @@ static void DrawWindow(INT32 tstart, INT32 tend, INT32 prio, INT32 sh)
   if (prio && !(RamVReg->rendstatus & PDRAW_WND_DIFF_PRIO)) {
 	  return; // derptest
     // check the first tile code
-    code = RamVid[nametab + tilex];
+    code = BURN_ENDIAN_SWAP_INT16(RamVid[nametab + tilex]);
     // if the whole window uses same priority (what is often the case), we may be able to skip this field
     if ((code>>15) != prio) return;
   }
@@ -4429,7 +4433,7 @@ static void DrawWindow(INT32 tstart, INT32 tend, INT32 prio, INT32 sh)
       INT32 dx, addr;
       INT32 pal;
 
-      code = RamVid[nametab + tilex];
+      code = BURN_ENDIAN_SWAP_INT16(RamVid[nametab + tilex]);
 //      if (code==blank) continue;
       if ((code>>15) != prio) {
         RamVReg->rendstatus |= PDRAW_WND_DIFF_PRIO;
@@ -4440,7 +4444,7 @@ static void DrawWindow(INT32 tstart, INT32 tend, INT32 prio, INT32 sh)
       addr=(code&0x7ff)<<4;
       if (code&0x1000) addr+=14-ty; else addr+=ty; // Y-flip
 
-      pack = *(UINT32 *)(RamVid + addr);
+      pack = BURN_ENDIAN_SWAP_INT32(*(UINT32 *)(RamVid + addr));
       if (!pack) {
         blank = code;
         continue;
@@ -4461,7 +4465,7 @@ static void DrawWindow(INT32 tstart, INT32 tend, INT32 prio, INT32 sh)
       INT32 dx, addr;
       INT32 pal;
 
-      code = RamVid[nametab + tilex];
+      code = BURN_ENDIAN_SWAP_INT16(RamVid[nametab + tilex]);
 //      if(code==blank) continue;
       if((code>>15) != prio) {
         RamVReg->rendstatus |= PDRAW_WND_DIFF_PRIO;
@@ -4482,7 +4486,7 @@ static void DrawWindow(INT32 tstart, INT32 tend, INT32 prio, INT32 sh)
       addr=(code&0x7ff)<<4;
       if (code&0x1000) addr+=14-ty; else addr+=ty; // Y-flip
 
-      pack = *(UINT32 *)(RamVid + addr);
+      pack = BURN_ENDIAN_SWAP_INT32(*(UINT32 *)(RamVid + addr));
       if (!pack) {
         blank = code;
         continue;
@@ -4540,7 +4544,7 @@ static void DrawTilesFromCache(UINT32 *hc, INT32 sh, INT32 rlim)
       addr = (code & 0x7ff) << 4;
       addr += code >> 25; // y offset into tile
 
-      pack = *(UINT32 *)(RamVid + addr);
+      pack = BURN_ENDIAN_SWAP_INT32(*(UINT32 *)(RamVid + addr));
       if (!pack) {
         blank = (INT16)code;
         continue;
@@ -4569,7 +4573,7 @@ static void DrawTilesFromCache(UINT32 *hc, INT32 sh, INT32 rlim)
       *zb++ &= 0xbf; *zb++ &= 0xbf; *zb++ &= 0xbf; *zb++ &= 0xbf;
       *zb++ &= 0xbf; *zb++ &= 0xbf; *zb++ &= 0xbf; *zb++ &= 0xbf;
 
-      pack = *(UINT32 *)(RamVid + addr);
+      pack = BURN_ENDIAN_SWAP_INT32(*(UINT32 *)(RamVid + addr));
       if (!pack)
         continue;
 
@@ -4672,7 +4676,7 @@ static void DrawSprite(INT32 *sprite, INT32 sh)
     if(sx<=0)   continue;
     if(sx>=328) break; // Offscreen
 
-    pack = *(UINT32 *)(RamVid + (tile & 0x7fff));
+    pack = BURN_ENDIAN_SWAP_INT32(*(UINT32 *)(RamVid + (tile & 0x7fff)));
     fTileFunc(pd + sx, pack, pal);
   }
 }
@@ -4692,7 +4696,7 @@ static void DrawTilesFromCacheForced(const UINT32 *hc)
 
     dx = (code >> 16) & 0x1ff;
     pal = ((code >> 9) & 0x30);
-    pack = *(UINT32 *)(RamVid + addr);
+    pack = BURN_ENDIAN_SWAP_INT32(*(UINT32 *)(RamVid + addr));
 
     if (code & 0x0800) TileFlip_and(pd + dx, pack, pal);
     else               TileNorm_and(pd + dx, pack, pal);
@@ -4713,7 +4717,7 @@ static void DrawSpriteInterlace(UINT32 *sprite)
 	if (~nSpriteEnable & 0x02) return;
 
 	// parse the sprite data
-	sy=sprite[0];
+	sy=BURN_ENDIAN_SWAP_INT32(sprite[0]);
 	height=sy>>24;
 	sy=(sy&0x3ff)-0x100; // Y
 	width=(height>>2)&3; height&=3;
@@ -4721,7 +4725,7 @@ static void DrawSpriteInterlace(UINT32 *sprite)
 
 	row=((Scanline<<1)+RamVReg->field)-sy; // Row of the sprite we are on
 
-	code=sprite[1];
+	code=BURN_ENDIAN_SWAP_INT32(sprite[1]);
 	sx=((code>>16)&0x1ff)-0x78; // X
 
 	if (code&0x1000) row^=(8<<height)-1; // Flip Y
@@ -4743,7 +4747,7 @@ static void DrawSpriteInterlace(UINT32 *sprite)
 		if(sx<=0)   continue;
 		if(sx>=328) break; // Offscreen
 
-		pack = *(UINT32 *)(RamVid + (tile & 0x7fff));
+		pack = BURN_ENDIAN_SWAP_INT32(*(UINT32 *)(RamVid + (tile & 0x7fff)));
 		if (code & 0x0800) TileFlip(pd + sx, pack, pal);
 		else               TileNorm(pd + sx, pack, pal);
 	}
@@ -4766,8 +4770,8 @@ static void DrawAllSpritesInterlace(INT32 pri, INT32 sh)
 		sprite=(UINT32 *)(RamVid+((table+(link<<2))&0x7ffc)); // Find sprite
 
 		// get sprite info
-		code = sprite[0];
-		sx = sprite[1];
+		code = BURN_ENDIAN_SWAP_INT32(sprite[0]);
+		sx = BURN_ENDIAN_SWAP_INT32(sprite[1]);
 		if(((sx>>15)&1) != pri) goto nextsprite; // wrong priority sprite
 
 		// check if it is on this line
@@ -4868,7 +4872,7 @@ static void DrawSpritesSHi(UINT8 *sprited)
       if(sx<=0)   continue;
       if(sx>=328) break; // Offscreen
 
-      pack = *(UINT32 *)(RamVid + (tile & 0x7fff));
+      pack = BURN_ENDIAN_SWAP_INT32(*(UINT32 *)(RamVid + (tile & 0x7fff)));
       fTileFunc(pd + sx, pack, pal);
     }
   }
@@ -4948,7 +4952,7 @@ static void DrawSpritesHiAS(UINT8 *sprited, INT32 sh)
       if(sx<=0)   continue;
       if(sx>=328) break; // Offscreen
 
-      pack = *(UINT32 *)(RamVid + (tile & 0x7fff));
+      pack = BURN_ENDIAN_SWAP_INT32(*(UINT32 *)(RamVid + (tile & 0x7fff)));
       fTileFunc(pd + sx, mb + sx, pack, pal);
     }
   }
@@ -4993,7 +4997,7 @@ static void PrepareSprites(INT32 full)
       sprite=(UINT32 *)(RamVid+((table+(link<<2))&0x7ffc)); // Find sprite
 
       // parse sprite info
-      code2 = sprite[1];
+      code2 = BURN_ENDIAN_SWAP_INT32(sprite[1]);
       sx = (code2>>16)&0x1ff;
       sx -= 0x78; // Get X coordinate + 8
       sy = (pack << 16) >> 16;
@@ -5029,7 +5033,7 @@ found:;
       pd[1] = code2;
 
       // Find next sprite
-      link=(sprite[0]>>16)&0x7f;
+      link=(BURN_ENDIAN_SWAP_INT32(sprite[0])>>16)&0x7f;
       if (!link) break; // End of sprites
     }
   }
@@ -5046,13 +5050,13 @@ found:;
       sprite=(UINT32 *)(RamVid+((table+(link<<2))&0x7ffc)); // Find sprite
 
       // parse sprite info
-      code = sprite[0];
+      code = BURN_ENDIAN_SWAP_INT32(sprite[0]);
       sy = (code&0x1ff)-0x80;
       hv = (code>>24)&0xf;
       height = (hv&3)+1;
 
       width  = (hv>>2)+1;
-      code2 = sprite[1];
+      code2 = BURN_ENDIAN_SWAP_INT32(sprite[1]);
       sx = (code2>>16)&0x1ff;
       sx -= 0x78; // Get X coordinate + 8
 
@@ -5347,6 +5351,21 @@ static INT32 PicoLine(INT32 /*scan*/)
 static INT32 screen_width = 0;
 static INT32 screen_height = 0;
 const INT32 v_res[2] = { 224, 240 };
+
+static void get_size(INT32 &s_width, INT32 &s_height)
+{
+	if (BurnDrvGetFlags() & BDF_ORIENTATION_VERTICAL) {
+		BurnDrvGetVisibleSize(&s_height, &s_width);
+	} else {
+		BurnDrvGetVisibleSize(&s_width, &s_height);
+	}
+}
+
+static void set_size(INT32 s_width, INT32 s_height)
+{
+	BurnDrvSetVisibleSize(s_width, s_height);
+}
+
 static INT32 res_check()
 {
 	if (pBurnDraw == NULL) return 1; // Don't try to change modes if display not active.
@@ -5354,11 +5373,11 @@ static INT32 res_check()
 	INT32 v_idx = (RamVReg->reg[1] & 8) >> 3;
 
 	if ((RamVReg->reg[12] & (4|2)) == (4|2)) { // interlace mode 2
-		BurnDrvGetVisibleSize(&screen_width, &screen_height);
+		get_size(screen_width, screen_height);
 
 		if (screen_height != (v_res[v_idx]*2)) {
-			bprintf(0, _T("switching to 320 x (%d*2) mode\n"), v_res[v_idx]);
-			BurnDrvSetVisibleSize(320, (v_res[v_idx]*2));
+			bprintf(0, _T("switching to 320 x (%d*2) mode (from %d x %d)\n"), v_res[v_idx], screen_width, screen_height);
+			set_size(320, (v_res[v_idx]*2));
 			if (has_gun) BurnGunResolutionChanged();
 			ReinitialiseVideo();
 			return 1;
@@ -5366,21 +5385,19 @@ static INT32 res_check()
 	}
 	else
 	if ((MegadriveDIP[1] & 3) == 3 && (~RamVReg->reg[12] & 1)) {
-		BurnDrvGetVisibleSize(&screen_width, &screen_height);
-
+		get_size(screen_width, screen_height);
 		if (screen_width != 256 || screen_height != 224) {
-			bprintf(0, _T("switching to 256 x 224 mode\n"));
-			BurnDrvSetVisibleSize(256, 224);
+			bprintf(0, _T("switching to 256 x 224 mode (from %d x %d)\n"), screen_width, screen_height);
+			set_size(256, 224);
 			if (has_gun) BurnGunResolutionChanged();
 			ReinitialiseVideo();
 			return 1;
 		}
 	} else {
-		BurnDrvGetVisibleSize(&screen_width, &screen_height);
-
+		get_size(screen_width, screen_height);
 		if (screen_width != 320 || screen_height != 224) {
-			bprintf(0, _T("switching to 320 x 224 mode\n"));
-			BurnDrvSetVisibleSize(320, 224);
+			bprintf(0, _T("switching to 320 x 224 mode (from %d x %d)\n"), screen_width, screen_height);
+			set_size(320, 224);
 			if (has_gun) BurnGunResolutionChanged();
 			ReinitialiseVideo();
 			return 1;

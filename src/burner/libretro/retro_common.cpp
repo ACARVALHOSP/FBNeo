@@ -1,10 +1,14 @@
 #include "retro_common.h"
 #include "retro_input.h"
+#ifdef BUILD_PGM2
+#include "retro_pgm2_cards.h"
+#endif
 
 #include <file/file_path.h>
 #include <retro_dirent.h>
 #include <streams/file_stream.h>
 
+#ifdef BUILD_NEOGEO
 struct RomBiosInfo neogeo_bioses[] = {
 	{"sp-s3.sp1",         0x91b64be3, 0x00, "MVS Asia/Europe ver. 6 (1 slot)", NEOGEO_MVS | NEOGEO_EUR, 0 },
 	{"sp-s2.sp1",         0x9036d879, 0x01, "MVS Asia/Europe ver. 5 (1 slot)", NEOGEO_MVS | NEOGEO_EUR, 0 },
@@ -40,15 +44,18 @@ struct RomBiosInfo neogeo_bioses[] = {
 	{"uni-bios_1_0.rom",  0x0ce453a0, 0x21, "Universe BIOS ver. 1.0"         , NEOGEO_UNI,              0 },
 	{NULL,                0,          0,    NULL,                                                       0 }
 };
+#endif
 
 std::vector<dipswitch_core_option> dipswitch_core_options;
 struct GameInp *pgi_reset;
 struct GameInp *pgi_diag;
 struct GameInp *pgi_debug_dip_1;
 struct GameInp *pgi_debug_dip_2;
+#ifdef BUILD_NEOGEO
 bool bIsNeogeoCartGame                = false;
 bool allow_neogeo_mode                = true;
 bool neogeo_use_specific_default_bios = false;
+#endif
 bool bAllowDepth32                    = false;
 bool bPatchedRomsetsEnabled           = true;
 bool bLibretroSupportsAudioBuffStatus = false;
@@ -85,7 +92,7 @@ static struct retro_core_option_v2_definition var_fbneo_allow_depth_32 = {
 	NULL,
 	"Change pixel format, some games require this to render properly, it could impact performances on some platforms",
 	NULL,
-	NULL,
+	"video",
 	{
 		{ "disabled", NULL },
 		{ "enabled",  NULL },
@@ -99,7 +106,7 @@ static struct retro_core_option_v2_definition var_fbneo_vertical_mode = {
 	NULL,
 	"Rotate display for vertical screens",
 	NULL,
-	NULL,
+	"video",
 	{
 		{ "disabled",       NULL },
 		{ "enabled",        NULL },
@@ -116,7 +123,7 @@ static struct retro_core_option_v2_definition var_fbneo_force_60hz = {
 	NULL,
 	"Ignore game's original refresh rate and try to run it at 60hz instead. It will cause incorrect game speed and frame pacing. It will try to use your monitor's correct refresh rate instead of 60hz if this refresh rate is between 59hz and 61hz.",
 	NULL,
-	NULL,
+	"video",
 	{
 		{ "disabled", NULL },
 		{ "enabled",  NULL },
@@ -130,7 +137,7 @@ static struct retro_core_option_v2_definition var_fbneo_resolution = {
 	NULL,
 	"Set resolution in certain games (vector)",
 	NULL,
-	NULL,
+	"video",
 	{
 		{ "640x480",        NULL },
 		{ "800x600",        NULL },
@@ -333,7 +340,7 @@ static struct retro_core_option_v2_definition var_fbneo_analog_speed = {
 	NULL,
 	"Mitigate analog controls speed, some games might require low values to be playable",
 	NULL,
-	NULL,
+	"input",
 	{
 		PERCENT_VALUES
 	},
@@ -347,7 +354,7 @@ static struct retro_core_option_v2_definition var_fbneo_socd = {
 	NULL,
 	"Change ULDR priority, mostly useful for keyboard users",
 	NULL,
-	NULL,
+	"input",
 	{
 		{ "0",  "disabled" },
 		{ "1",  "Simultaneous Neutral" },
@@ -366,7 +373,7 @@ static struct retro_core_option_v2_definition var_fbneo_lightgun_crosshair_emula
 	NULL,
 	"Change emulated crosshair behavior, \"hide with lightgun device\" will also hide it on touchscreen device",
 	NULL,
-	NULL,
+	"input",
 	{
 		{ "hide with lightgun device", NULL },
 		{ "always hide",               NULL },
@@ -392,6 +399,7 @@ static struct retro_core_option_v2_definition var_fbneo_cyclone = {
 };
 #endif
 
+#ifdef BUILD_NEOGEO
 // Neo Geo core options
 static struct retro_core_option_v2_definition var_fbneo_neogeo_mode = {
 	"fbneo-neogeo-mode",
@@ -651,6 +659,7 @@ static struct retro_core_option_v2_definition var_fbneo_debug_dip_2_8 = {
 	},
 	"disabled"
 };
+#endif
 
 #ifdef FBNEO_DEBUG
 static struct retro_core_option_v2_definition var_fbneo_debug_layer_1 = {
@@ -835,6 +844,7 @@ char* str_char_replace(char* destination, char c_find, char c_replace)
 	return destination;
 }
 
+#ifdef BUILD_NEOGEO
 void set_neogeo_bios_availability(char *szName, uint32_t crc, bool ignoreCrc)
 {
 	for (int i = 0; neogeo_bioses[i].filename != NULL; i++)
@@ -862,7 +872,6 @@ static RomBiosInfo* find_neogeo_bios(uint32_t categories)
 
 void set_neo_system_bios()
 {
-#ifndef NO_NEOGEO
 	if (g_opt_neo_geo_mode == 0)
 	{
 		// Nothing to do in DIPSWITCH mode because the NeoSystem variable is changed by the DIP Switch core option
@@ -882,7 +891,6 @@ void set_neo_system_bios()
 			log_cb(RETRO_LOG_INFO, "No bios found for requested mode, falling back to DIPSWITCH => NeoSystem: 0x%02x.\n", NeoSystem);
 		}
 	}
-#endif
 }
 
 void evaluate_neogeo_bios_mode(const char* drvname)
@@ -925,6 +933,7 @@ void evaluate_neogeo_bios_mode(const char* drvname)
 		g_opt_neo_geo_mode = 0;
 	}
 }
+#endif
 
 void set_environment()
 {
@@ -932,30 +941,68 @@ void set_environment()
 	struct retro_core_option_v2_definition *option_defs_us;
 	struct retro_vfs_interface_info vfs_iface_info;
 
-	// Add the Global core options
-	var_fbneo_allow_depth_32.desc                          = RETRO_DEPTH32_CAT_DESC;
-	var_fbneo_allow_depth_32.info                          = RETRO_DEPTH32_CAT_INFO;
-	vars_systems.push_back(&var_fbneo_allow_depth_32);
-
-	var_fbneo_vertical_mode.desc                           = RETRO_VERTICAL_CAT_DESC;
-	var_fbneo_vertical_mode.info                           = RETRO_VERTICAL_CAT_INFO;
-	var_fbneo_vertical_mode.values[2].value                = RETRO_VERTICAL_VALUE_2;
-	var_fbneo_vertical_mode.values[4].value                = RETRO_VERTICAL_VALUE_4;
-	vars_systems.push_back(&var_fbneo_vertical_mode);
-
-	var_fbneo_resolution.desc                              = RETRO_RESOLUTION_DESC;
-	var_fbneo_resolution.info                              = RETRO_RESOLUTION_INFO;
-
-	var_fbneo_force_60hz.desc                              = RETRO_FORCE60_CAT_DESC;
-	var_fbneo_force_60hz.info                              = RETRO_FORCE60_CAT_INFO;
-	vars_systems.push_back(&var_fbneo_force_60hz);
-
-	vars_systems.push_back(&var_fbneo_resolution);
-
+	// Add the uncategorized core options
 	var_fbneo_allow_patched_romsets.desc                   = RETRO_PATCHED_CAT_DESC;
 	var_fbneo_allow_patched_romsets.info                   = RETRO_PATCHED_CAT_INFO;
 	vars_systems.push_back(&var_fbneo_allow_patched_romsets);
 
+	var_fbneo_cpu_speed_adjust.desc                        = RETRO_CPUSPEED_CAT_DESC;
+	var_fbneo_cpu_speed_adjust.info                        = RETRO_CPUSPEED_CAT_INFO;
+	vars_systems.push_back(&var_fbneo_cpu_speed_adjust);
+
+#ifdef USE_CYCLONE
+	var_fbneo_cyclone.desc = RETRO_CYCLONE_CAT_DESC;
+	var_fbneo_cyclone.info = RETRO_CYCLONE_CAT_INFO;
+	vars_systems.push_back(&var_fbneo_cyclone);
+#endif
+
+	if (pgi_diag)
+	{
+		var_fbneo_diagnostic_input.desc             = RETRO_DIAGNOSTIC_CAT_DESC;
+		var_fbneo_diagnostic_input.info             = RETRO_DIAGNOSTIC_CAT_INFO;
+		var_fbneo_diagnostic_input.values[ 0].value = RETRO_DIAGNOSTIC_VALUE_0;
+		var_fbneo_diagnostic_input.values[ 1].value = RETRO_DIAGNOSTIC_VALUE_1;
+		var_fbneo_diagnostic_input.values[ 3].value = RETRO_DIAGNOSTIC_VALUE_3;
+		var_fbneo_diagnostic_input.values[ 5].value = RETRO_DIAGNOSTIC_VALUE_5;
+		var_fbneo_diagnostic_input.values[ 6].value = RETRO_DIAGNOSTIC_VALUE_6;
+		var_fbneo_diagnostic_input.values[ 8].value = RETRO_DIAGNOSTIC_VALUE_8;
+		var_fbneo_diagnostic_input.values[10].value = RETRO_DIAGNOSTIC_VALUE_10;
+		var_fbneo_diagnostic_input.default_value    = RETRO_DIAGNOSTIC_VALUE_1;
+		vars_systems.push_back(&var_fbneo_diagnostic_input);
+	}
+
+	if (BurnDrvGetFlags() & BDF_HISCORE_SUPPORTED)
+	{
+		var_fbneo_hiscores.desc = RETRO_HISCORES_CAT_DESC;
+		var_fbneo_hiscores.info = RETRO_HISCORES_CAT_INFO;
+		vars_systems.push_back(&var_fbneo_hiscores);
+	}
+
+	// Add the audio core options
+	if (nGameType != RETRO_GAME_TYPE_NEOCD)
+	{
+		var_fbneo_samplerate.desc = RETRO_SAMPLERATE_DEF_DESC;
+		var_fbneo_samplerate.info = RETRO_SAMPLERATE_DEF_INFO;
+		vars_systems.push_back(&var_fbneo_samplerate);
+	}
+	var_fbneo_sample_interpolation.desc            = RETRO_SAMPLE_INTERPOLATION_DEF_DESC;
+	var_fbneo_sample_interpolation.info            = RETRO_SAMPLE_INTERPOLATION_DEF_INFO;
+	var_fbneo_sample_interpolation.values[1].value = RETRO_SAMPLE_INTERPOLATION_VALUE_1;
+	var_fbneo_sample_interpolation.values[2].value = RETRO_SAMPLE_INTERPOLATION_VALUE_2;
+	var_fbneo_sample_interpolation.default_value   = RETRO_SAMPLE_INTERPOLATION_VALUE_2;
+	vars_systems.push_back(&var_fbneo_sample_interpolation);
+
+	var_fbneo_fm_interpolation.desc                = RETRO_FM_INTERPOLATION_DEF_DESC;
+	var_fbneo_fm_interpolation.info                = RETRO_FM_INTERPOLATION_DEF_INFO;
+	var_fbneo_fm_interpolation.values[1].value     = RETRO_FM_INTERPOLATION_VALUE_1;
+	var_fbneo_fm_interpolation.default_value       = RETRO_FM_INTERPOLATION_VALUE_1;
+	vars_systems.push_back(&var_fbneo_fm_interpolation);
+
+	var_fbneo_lowpass_filter.desc                  = RETRO_LOWPASS_FILTER_DEF_DESC;
+	var_fbneo_lowpass_filter.info                  = RETRO_LOWPASS_FILTER_DEF_INFO;
+	vars_systems.push_back(&var_fbneo_lowpass_filter);
+
+	// Add the input core options
 	var_fbneo_analog_speed.desc                            = RETRO_ANALOG_CAT_DESC;
 	var_fbneo_analog_speed.info                            = RETRO_ANALOG_CAT_INFO;
 	vars_systems.push_back(&var_fbneo_analog_speed);
@@ -978,40 +1025,54 @@ void set_environment()
 	var_fbneo_lightgun_crosshair_emulation.default_value   = RETRO_CROSSHAIR_VALUE_0;
 	vars_systems.push_back(&var_fbneo_lightgun_crosshair_emulation);
 
-	var_fbneo_cpu_speed_adjust.desc                        = RETRO_CPUSPEED_CAT_DESC;
-	var_fbneo_cpu_speed_adjust.info                        = RETRO_CPUSPEED_CAT_INFO;
-	vars_systems.push_back(&var_fbneo_cpu_speed_adjust);
+	// Add the video core options
+	var_fbneo_force_60hz.desc                              = RETRO_FORCE60_CAT_DESC;
+	var_fbneo_force_60hz.info                              = RETRO_FORCE60_CAT_INFO;
+	vars_systems.push_back(&var_fbneo_force_60hz);
 
-#ifdef USE_CYCLONE
-	var_fbneo_cyclone.desc = RETRO_CYCLONE_CAT_DESC;
-	var_fbneo_cyclone.info = RETRO_CYCLONE_CAT_INFO;
-	vars_systems.push_back(&var_fbneo_cyclone);
-#endif
-	if (BurnDrvGetFlags() & BDF_HISCORE_SUPPORTED)
+	var_fbneo_resolution.desc                              = RETRO_RESOLUTION_DESC;
+	var_fbneo_resolution.info                              = RETRO_RESOLUTION_INFO;
+	vars_systems.push_back(&var_fbneo_resolution);
+
+	var_fbneo_allow_depth_32.desc                          = RETRO_DEPTH32_CAT_DESC;
+	var_fbneo_allow_depth_32.info                          = RETRO_DEPTH32_CAT_INFO;
+	vars_systems.push_back(&var_fbneo_allow_depth_32);
+
+	var_fbneo_vertical_mode.desc                           = RETRO_VERTICAL_CAT_DESC;
+	var_fbneo_vertical_mode.info                           = RETRO_VERTICAL_CAT_INFO;
+	var_fbneo_vertical_mode.values[2].value                = RETRO_VERTICAL_VALUE_2;
+	var_fbneo_vertical_mode.values[4].value                = RETRO_VERTICAL_VALUE_4;
+	vars_systems.push_back(&var_fbneo_vertical_mode);
+
+	// Add the frameskip core options
+	if (bLibretroSupportsAudioBuffStatus)
 	{
-		var_fbneo_hiscores.desc = RETRO_HISCORES_CAT_DESC;
-		var_fbneo_hiscores.info = RETRO_HISCORES_CAT_INFO;
-		vars_systems.push_back(&var_fbneo_hiscores);
+		var_fbneo_frameskip_type.desc             = RETRO_FRAMESKIP_DEF_DESC;
+		var_fbneo_frameskip_type.info             = RETRO_FRAMESKIP_DEF_INFO;
+		var_fbneo_frameskip_type.values[1].value  = RETRO_FRAMESKIP_VALUE_1;
+		var_fbneo_frameskip_type.values[2].value  = RETRO_FRAMESKIP_VALUE_2;
+		var_fbneo_frameskip_type.values[3].value  = RETRO_FRAMESKIP_VALUE_3;
+		vars_systems.push_back(&var_fbneo_frameskip_type);
+
+		var_fbneo_frameskip_manual_threshold.desc = RETRO_FSTHRESHOLD_DEF_DESC;
+		var_fbneo_frameskip_manual_threshold.info = RETRO_FSTHRESHOLD_DEF_INFO;
+		vars_systems.push_back(&var_fbneo_frameskip_manual_threshold);
 	}
 
-	if (pgi_diag)
-	{
-		var_fbneo_diagnostic_input.desc             = RETRO_DIAGNOSTIC_CAT_DESC;
-		var_fbneo_diagnostic_input.info             = RETRO_DIAGNOSTIC_CAT_INFO;
-		var_fbneo_diagnostic_input.values[ 0].value = RETRO_DIAGNOSTIC_VALUE_0;
-		var_fbneo_diagnostic_input.values[ 1].value = RETRO_DIAGNOSTIC_VALUE_1;
-		var_fbneo_diagnostic_input.values[ 3].value = RETRO_DIAGNOSTIC_VALUE_3;
-		var_fbneo_diagnostic_input.values[ 5].value = RETRO_DIAGNOSTIC_VALUE_5;
-		var_fbneo_diagnostic_input.values[ 6].value = RETRO_DIAGNOSTIC_VALUE_6;
-		var_fbneo_diagnostic_input.values[ 8].value = RETRO_DIAGNOSTIC_VALUE_8;
-		var_fbneo_diagnostic_input.values[10].value = RETRO_DIAGNOSTIC_VALUE_10;
-		var_fbneo_diagnostic_input.default_value    = RETRO_DIAGNOSTIC_VALUE_1;
-		vars_systems.push_back(&var_fbneo_diagnostic_input);
-	}
+	var_fbneo_fixed_frameskip.desc            = RETRO_FSFIXED_DEF_DESC;
+	var_fbneo_fixed_frameskip.info            = RETRO_FSFIXED_DEF_INFO;
+	var_fbneo_fixed_frameskip.values[0].label = RETRO_FSFIXED_LABEL_0;
+	var_fbneo_fixed_frameskip.values[1].label = RETRO_FSFIXED_LABEL_1;
+	var_fbneo_fixed_frameskip.values[2].label = RETRO_FSFIXED_LABEL_2;
+	var_fbneo_fixed_frameskip.values[3].label = RETRO_FSFIXED_LABEL_3;
+	var_fbneo_fixed_frameskip.values[4].label = RETRO_FSFIXED_LABEL_4;
+	var_fbneo_fixed_frameskip.values[5].label = RETRO_FSFIXED_LABEL_5;
+	vars_systems.push_back(&var_fbneo_fixed_frameskip);
 
+#ifdef BUILD_NEOGEO
+	// Add the Neo Geo core options
 	if (bIsNeogeoCartGame)
 	{
-		// Add the Neo Geo core options
 		if (allow_neogeo_mode)
 		{
 			var_fbneo_neogeo_mode.desc            = RETRO_NGMODE_DEF_DESC;
@@ -1095,55 +1156,11 @@ void set_environment()
 			vars_systems.push_back(&var_fbneo_debug_dip_2_8);
 		}
 	}
+#endif
 
-	// Frameskip settings
-	if (bLibretroSupportsAudioBuffStatus)
-	{
-		var_fbneo_frameskip_type.desc             = RETRO_FRAMESKIP_DEF_DESC;
-		var_fbneo_frameskip_type.info             = RETRO_FRAMESKIP_DEF_INFO;
-		var_fbneo_frameskip_type.values[1].value  = RETRO_FRAMESKIP_VALUE_1;
-		var_fbneo_frameskip_type.values[2].value  = RETRO_FRAMESKIP_VALUE_2;
-		var_fbneo_frameskip_type.values[3].value  = RETRO_FRAMESKIP_VALUE_3;
-		vars_systems.push_back(&var_fbneo_frameskip_type);
-
-		var_fbneo_frameskip_manual_threshold.desc = RETRO_FSTHRESHOLD_DEF_DESC;
-		var_fbneo_frameskip_manual_threshold.info = RETRO_FSTHRESHOLD_DEF_INFO;
-		vars_systems.push_back(&var_fbneo_frameskip_manual_threshold);
-	}
-
-	var_fbneo_fixed_frameskip.desc            = RETRO_FSFIXED_DEF_DESC;
-	var_fbneo_fixed_frameskip.info            = RETRO_FSFIXED_DEF_INFO;
-	var_fbneo_fixed_frameskip.values[0].label = RETRO_FSFIXED_LABEL_0;
-	var_fbneo_fixed_frameskip.values[1].label = RETRO_FSFIXED_LABEL_1;
-	var_fbneo_fixed_frameskip.values[2].label = RETRO_FSFIXED_LABEL_2;
-	var_fbneo_fixed_frameskip.values[3].label = RETRO_FSFIXED_LABEL_3;
-	var_fbneo_fixed_frameskip.values[4].label = RETRO_FSFIXED_LABEL_4;
-	var_fbneo_fixed_frameskip.values[5].label = RETRO_FSFIXED_LABEL_5;
-	vars_systems.push_back(&var_fbneo_fixed_frameskip);
-
-	// Audio settings
-	if (nGameType != RETRO_GAME_TYPE_NEOCD)
-	{
-		var_fbneo_samplerate.desc = RETRO_SAMPLERATE_DEF_DESC;
-		var_fbneo_samplerate.info = RETRO_SAMPLERATE_DEF_INFO;
-		vars_systems.push_back(&var_fbneo_samplerate);
-	}
-	var_fbneo_sample_interpolation.desc            = RETRO_SAMPLE_INTERPOLATION_DEF_DESC;
-	var_fbneo_sample_interpolation.info            = RETRO_SAMPLE_INTERPOLATION_DEF_INFO;
-	var_fbneo_sample_interpolation.values[1].value = RETRO_SAMPLE_INTERPOLATION_VALUE_1;
-	var_fbneo_sample_interpolation.values[2].value = RETRO_SAMPLE_INTERPOLATION_VALUE_2;
-	var_fbneo_sample_interpolation.default_value   = RETRO_SAMPLE_INTERPOLATION_VALUE_2;
-	vars_systems.push_back(&var_fbneo_sample_interpolation);
-
-	var_fbneo_fm_interpolation.desc                = RETRO_FM_INTERPOLATION_DEF_DESC;
-	var_fbneo_fm_interpolation.info                = RETRO_FM_INTERPOLATION_DEF_INFO;
-	var_fbneo_fm_interpolation.values[1].value     = RETRO_FM_INTERPOLATION_VALUE_1;
-	var_fbneo_fm_interpolation.default_value       = RETRO_FM_INTERPOLATION_VALUE_1;
-	vars_systems.push_back(&var_fbneo_fm_interpolation);
-
-	var_fbneo_lowpass_filter.desc                  = RETRO_LOWPASS_FILTER_DEF_DESC;
-	var_fbneo_lowpass_filter.info                  = RETRO_LOWPASS_FILTER_DEF_INFO;
-	vars_systems.push_back(&var_fbneo_lowpass_filter);
+#ifdef BUILD_PGM2
+	retro_pgm2_cards_push_options(vars_systems);
+#endif
 
 #ifdef FBNEO_DEBUG
 	// Debug settings
@@ -1224,11 +1241,13 @@ void set_environment()
 		option_defs_us[idx_var].desc             = dipswitch_core_options[dip_idx].friendly_name.c_str();
 		option_defs_us[idx_var].desc_categorized = dipswitch_core_options[dip_idx].friendly_name_categorized.c_str();
 		option_defs_us[idx_var].default_value    = dipswitch_core_options[dip_idx].default_bdi.szText;
+#ifdef BUILD_NEOGEO
 		// Instead of filtering out the dips, make the description a warning if it's a neogeo game using a different default bios
 		if (neogeo_use_specific_default_bios && bIsNeogeoCartGame && dipswitch_core_options[dip_idx].friendly_name.compare("[Dipswitch] BIOS") == 0)
 			option_defs_us[idx_var].info         = RETRO_NGBIOS_DEF_INFO_0;
 		else
 			option_defs_us[idx_var].info         = RETRO_NGBIOS_DEF_INFO_1;
+#endif
 		for (int dip_value_idx = 0; dip_value_idx < dipswitch_core_options[dip_idx].values.size(); dip_value_idx++)
 		{
 			option_defs_us[idx_var].values[dip_value_idx].value = dipswitch_core_options[dip_idx].values[dip_value_idx].friendly_name.c_str();
@@ -1288,19 +1307,31 @@ void set_environment()
 	static struct retro_core_option_v2_category option_cats_us[] =
 	{
 		{
-			"neogeo",
-			RETRO_NEOGEO_CAT_DESC,
-			RETRO_NEOGEO_CAT_INFO
-		},
-		{
-			"frameskip",
-			RETRO_FRAME_CAT_DESC,
-			RETRO_FRAME_CAT_INFO
+			"video",
+			RETRO_VIDEO_CAT_DESC,
+			RETRO_VIDEO_CAT_INFO
 		},
 		{
 			"audio",
 			RETRO_AUDIO_CAT_DESC,
 			RETRO_AUDIO_CAT_INFO
+		},
+		{
+			"input",
+			RETRO_INPUT_CAT_DESC,
+			RETRO_INPUT_CAT_INFO
+		},
+#ifdef BUILD_NEOGEO
+		{
+			"neogeo",
+			RETRO_NEOGEO_CAT_DESC,
+			RETRO_NEOGEO_CAT_INFO
+		},
+#endif
+		{
+			"frameskip",
+			RETRO_FRAME_CAT_DESC,
+			RETRO_FRAME_CAT_INFO
 		},
 		{
 			"dipswitch",
@@ -1322,6 +1353,13 @@ void set_environment()
 			"RomData",
 			RETRO_ROMDATA_CAT_INFO
 		},
+#ifdef BUILD_PGM2
+		{
+			"pgm2_memory_card",
+			RETRO_PGM2_MEMORY_CARD_DESC,
+			RETRO_PGM2_MEMORY_CARD_INFO
+		},
+#endif
 #ifdef FBNEO_DEBUG
 		{
 			"debug",
@@ -1691,6 +1729,7 @@ void check_variables(void)
 		}
 	}
 
+#ifdef BUILD_NEOGEO
 	if (bIsNeogeoCartGame)
 	{
 		if (allow_neogeo_mode)
@@ -1865,6 +1904,7 @@ void check_variables(void)
 				*(pgi_debug_dip_2->Input.pVal) = pgi_debug_dip_2->Input.nVal;
 		}
 	}
+#endif
 
 	if (BurnDrvGetFlags() & BDF_HISCORE_SUPPORTED)
 	{
@@ -1891,7 +1931,7 @@ void check_variables(void)
 			bPatchedRomsetsEnabled = false;
 	}
 
-	if (nGameType != RETRO_GAME_TYPE_NEOCD)
+	if (nGameType != RETRO_GAME_TYPE_NEOCD && nGameType != RETRO_GAME_TYPE_PCECD)
 	{
 		var.key = var_fbneo_samplerate.key;
 		if (environ_cb(RETRO_ENVIRONMENT_GET_VARIABLE, &var) && var.value)
@@ -1907,6 +1947,7 @@ void check_variables(void)
 	else
 	{
 		// src/burn/drv/neogeo/neo_run.cpp is mentioning issues with ngcd cdda playback if samplerate isn't 44100
+		HandleMessage(RETRO_LOG_INFO, "CD hardware detected: samplerate will be 44100.\n");
 		g_audio_samplerate = 44100;
 	}
 
@@ -2087,6 +2128,10 @@ void check_variables(void)
 		else if (strcmp(var.value, "disabled") == 0)
 			nSpriteEnable &= ~0x80;
 	}
+#endif
+
+#ifdef BUILD_PGM2
+	retro_pgm2_cards_apply_variables();
 #endif
 }
 

@@ -62,7 +62,7 @@ Note : Here is a non-exhaustive list of additional parameters you might want to 
 
 ## Building romsets for FBNeo
 
-Arcade emulation won't work properly without the romsets matching the emulator. FBNeo being an emulator under active development, a given romset might change from time to time to stay in sync with the best dump available for that game.
+You won't be able to emulate games without the romsets matching this emulator. FBNeo being an emulator under active development, a given romset might change from time to time to stay in sync with the best dump available for that game.
 
 Don't expect things to work properly if you didn't build valid romsets, and don't report issues because your romsets are invalid.
 
@@ -74,6 +74,7 @@ You can download the dat files for the latest version of the core from the [dats
 
 It mostly consists of latest dumps available for MAME.
 The other romsets are usually a mix of hacks and homebrews, most of them can be found in HBMAME dumps.
+Console/computer romsets come from different sources (recently emulated systems are likely to be based on No-Intro, but older ones were mostly based on MESS, there are also a lot of hacks/homebrews you won't find in those sets).
 Having an older FBAlpha/FBNeo set among your ingredients will also help a lot.
 
 ### Step 3: Building the romsets
@@ -82,27 +83,27 @@ Refer to a [clrmamepro tutorial](https://docs.libretro.com/guides/arcade-getting
 
 ## Features
 
-| Feature           | Supported |
-|-------------------|-----------|
-| Saves             | ✔         |
-| States            | ✔         |
-| Rewind            | ✔         |
-| Run-Ahead         | ✔         |
-| Preemptive Frames | ✔         |
-| Netplay           | ✔         |
-| RetroAchievements | ✔         |
-| RetroArch Cheats  | ✔         |
-| Native Cheats     | ✔         |
-| Controllers       | ✔         |
-| Multi-Mouse       | ✔         |
-| Rumble            | ✕         |
-| Sensors           | ✕         |
-| Camera            | ✕         |
-| Location          | ✕         |
-| Subsystem         | ✔         |
-| IPS Patch         | ✔         |
-| RomData           | ✔         |
-| Multi-language    | ✔         |
+| Feature                                                           | Supported |
+|-------------------------------------------------------------------|-----------|
+| Saves                                                             | ✔         |
+| States                                                            | ✔         |
+| Rewind                                                            | ✔         |
+| Run-Ahead                                                         | ✔         |
+| Preemptive Frames                                                 | ✔         |
+| Netplay                                                           | ✔         |
+| [Memory Monitoring (achievements)](../guides/memorymonitoring.md) | ✔         |
+| RetroArch Cheats                                                  | ✔         |
+| Native Cheats                                                     | ✔         |
+| Controllers                                                       | ✔         |
+| Multi-Mouse                                                       | ✔         |
+| Rumble                                                            | ✕         |
+| Sensors                                                           | ✕         |
+| Camera                                                            | ✕         |
+| Location                                                          | ✕         |
+| Subsystem                                                         | ✔         |
+| IPS Patch                                                         | ✔         |
+| RomData                                                           | ✔         |
+| Multi-language                                                    | ✔         |
 
 ## Mapping
 
@@ -128,19 +129,22 @@ The following device types are mostly WIP, they haven't been thoroughly tested a
 
 ## Emulating consoles and computers
 
-It also requires usage of specific romsets, meaning the rom must have the expected crc/size, and be packaged in an archive with a specific name (the instructions to build those romsets don't differ from arcade's).
+It also requires usage of specific romsets, meaning the rom must have the expected crc/size, and be packaged in an archive with a specific name ([the instructions to build those romsets aren't different from arcade](#building-romsets-for-fbneo)).
 
 You can use specific folder's name for detection, it's the easiest and recommended method, especially if you are using RetroArch playlists or if your device is not compatible with subsystems (android and consoles) :
 
+* Bally Astrocade : `astro` | `astrohome` | `astrocade`
 * CBS ColecoVision : `coleco` | `colecovision`
 * Fairchild ChannelF : `chf` | `channelf`
 * MSX 1 : `msx` | `msx1`
 * Nec PC-Engine : `pce` | `pcengine`
+* Nec PC-Engine CD : `pcecd`
 * Nec SuperGrafX : `sgx` | `supergrafx`
 * Nec TurboGrafx-16 : `tg16`
 * Nintendo Entertainment System : `nes`
 * Nintendo Family Disk System : `fds`
 * Super Nintendo Entertainment System : `snes`
+* Nintendo Game Boy Advance : `gba`
 * Sega GameGear : `gamegear`
 * Sega Master System : `sms` | `mastersystem`
 * Sega Megadrive : `megadriv` | `megadrive` | `genesis`
@@ -151,15 +155,18 @@ You can use specific folder's name for detection, it's the easiest and recommend
 
 You can also emulate consoles by prefixing the name of the roms with `XXX_` and removing the `zip|7z` extension in the command line, or adding the `--subsystem XXX` argument, here is the list of available prefixes :
 
+* Bally Astrocade : `astro`
 * CBS ColecoVision : `cv`
 * Fairchild ChannelF : `chf`
 * MSX 1 : `msx`
 * Nec PC-Engine : `pce`
+* Nec PC-Engine CD : `pcecd`
 * Nec SuperGrafX : `sgx`
 * Nec TurboGrafx-16 : `tg`
 * Nintendo Entertainment System : `nes`
 * Nintendo Family Disk System : `fds`
 * Super Nintendo Entertainment System : `snes`
+* Nintendo Game Boy Advance : `gba`
 * Sega GameGear : `gg`
 * Sega Master System : `sms`
 * Sega Megadrive : `md`
@@ -180,12 +187,12 @@ The following bios romsets are required for some of the emulated arcade systems 
 
 | Romset name | Note                                       |
 |-------------|--------------------------------------------|
+| atarisy1    | Atari System 1 BIOS                        |
 | bubsys      | Bubble System BIOS                         |
 | cchip       | C-Chip Internal ROM                        |
 | decocass    | DECO Cassette System BIOS                  |
 | isgsm       | ISG Selection Master Type 2006 System BIOS |
 | midssio     | Midway SSIO Sound Board Internal ROM       |
-| msx         | MSX1 System BIOS                           |
 | namcoc69    | Namco C69 BIOS                             |
 | namcoc70    | Namco C70 BIOS                             |
 | namcoc75    | Namco C75 BIOS                             |
@@ -199,6 +206,7 @@ The following bios romsets are required for some of the emulated non-arcade syst
 
 | Romset name | Note                     |
 |-------------|--------------------------|
+| astrocde    | Bally Astrocade BIOS     |
 | channelf    | Fairchild Channel F BIOS |
 | coleco      | ColecoVision System BIOS |
 | dsp1        | SNES DSP-1               |
@@ -207,6 +215,8 @@ The following bios romsets are required for some of the emulated non-arcade syst
 | dsp3        | SNES DSP-3               |
 | dsp4        | SNES DSP-4               |
 | fdsbios     | FDS System BIOS          |
+| gba         | Game Boy Advance BIOS    |
+| msx         | MSX1 System BIOS         |
 | neocdz      | Neo Geo CDZ System BIOS  |
 | ngp         | NeoGeo Pocket BIOS       |
 | spectrum    | ZX Spectrum BIOS         |
@@ -214,66 +224,23 @@ The following bios romsets are required for some of the emulated non-arcade syst
 | spec1282a   | ZX Spectrum 128 +2a BIOS |
 | st010       | SNES Seta ST010          |
 | st011       | SNES Seta ST011          |
+| st018       | SNES Seta ST018          |
+| scdsys      | PCE CD BIOS              |
 
 ## Samples
 
 Samples should be put under `SYSTEM_DIRECTORY/fbneo/samples`.
 
-Here is a list of samples currently in use :
+You can get the list of samples (and download some of them) [here](https://wiki.neo-source.com/downloads).
 
-| Sample name  | Note                                                                   |
-|--------------|------------------------------------------------------------------------|
-| blockade     |                                                                        |
-| buckrog      |                                                                        |
-| carnival     |                                                                        |
-| cheekyms     | Not from MAME                                                          |
-| congo        |                                                                        |
-| depthch      |                                                                        |
-| digger       | Not from MAME                                                          |
-| dkongjr      |                                                                        |
-| dkong        |                                                                        |
-| donpachi     | Not from MAME, optional, replace OG music by HQ music, requires dipsw. |
-| elim2        |                                                                        |
-| fantasy      |                                                                        |
-| galaga       |                                                                        |
-| gaplus       |                                                                        |
-| gridlee      |                                                                        |
-| heiankyo     | Not from MAME                                                          |
-| invaders     |                                                                        |
-| journey      |                                                                        |
-| mario        |                                                                        |
-| mmagic       |                                                                        |
-| natodef      |                                                                        |
-| nitedrvr     | Not from MAME                                                          |
-| nsub         |                                                                        |
-| paprium      | Not from MAME, megadrive, huge usage of disk space and ram (2.1GB)     |
-| qbert        |                                                                        |
-| radarscp     | Not from MAME                                                          |
-| rallyx       |                                                                        |
-| reactor      |                                                                        |
-| safarir      |                                                                        |
-| sasuke       |                                                                        |
-| seawolf      |                                                                        |
-| sfz3mix      | Not from MAME, optional, replace OG music by HQ music, no dipsw.       |
-| sharkatt     |                                                                        |
-| spacefb      |                                                                        |
-| spacfury     |                                                                        |
-| stinger      | Not from MAME                                                          |
-| subroc3d     |                                                                        |
-| thehand      |                                                                        |
-| thief        |                                                                        |
-| tr606drumkit | Not from MAME                                                          |
-| turbo        |                                                                        |
-| twotiger     |                                                                        |
-| vanguard     |                                                                        |
-| xevious      |                                                                        |
-| zaxxon       |                                                                        |
-| zektor       |                                                                        |
-| zerohour     |                                                                        |
+Notes:
+* `donpachi` replaces original chip tune by high quality OST, it requires to be enabled in dipswitches.
+* `sfz3mix` replaces original chip tune by high quality OST.
+* `paprium` uses a lot of disk space and ram, you might need to set the `Song Preload` dipswitch to `On Demand` if your device lacks memory.
 
 ## Hiscores
 
-Copy [hiscore.dat](https://github.com/libretro/FBNeo/raw/master/metadata/hiscore.dat) to `SYSTEM_DIRECTORY/fbneo/` and have the hiscore core option enabled.
+Copy [hiscore.dat](https://github.com/libretro/FBNeo/raw/master/metadata/hiscore.dat) to `SYSTEM_DIRECTORY/fbneo/` and have `Quick Menu > Core Options > Hiscores` enabled.
 
 It doesn't guarantee hiscores will work for a specific game though, sometimes a driver could just be missing the necessary support code for this feature, or `hiscore.dat` might have a missing or broken entry for that romset. You can request support in the issue tracker. 
 
@@ -285,7 +252,7 @@ This core widely supports the RetroArch input latency reduction features, with *
 
 Proper support for **runahead second instance** is not guaranteed because it doesn't exist in standalone FBNeo unlike the other methods.
 
-Note : There seems to be possible conflicts when rewind is active simultaneously, see https://github.com/libretro/RetroArch/issues/16374.
+Note : ~~There seems to be possible conflicts when rewind is active simultaneously, see https://github.com/libretro/RetroArch/issues/16374.~~ Edit 2026-05-12: this bug is seemingly fixed.
 
 ## RetroAchievements
 
@@ -293,7 +260,7 @@ This core provides support for RetroAchievements, and some were added for popula
 
 ## Dipswitches
 
-They are either directly available from `Quick Menu > Core Options`, or from the service menu after setting its shortcut in the `Diagnostic Input` core option.
+They are either directly available from `Quick Menu > Core Options > DIP Switches`, or from the service menu after setting its shortcut at `Quick Menu > Core Options > Diagnostic Input`.
 
 ## Cheats
 
@@ -301,7 +268,7 @@ This core supports the RetroArch cheat feature with the `.cht` files. However it
 
 * Download the pack of cheats from [here](https://github.com/finalburnneo/FBNeo-cheats/archive/master.zip)
 * Uncompress **all of them** into the `SYSTEM_DIRECTORY/fbneo/cheats/` folder (which is **NOT** the same folder as the RetroArch feature with the `.cht` files)
-* Cheats will become available through core options (`Quick Menu > Core Options`, **NOT** `Quick Menu > Cheats`) afterward.
+* Cheats will become available through core options (`Quick Menu > Core Options > Cheat`, **NOT** `Quick Menu > Cheats`) afterward.
 
 ## Multi-language
 
@@ -320,34 +287,44 @@ As far as we are concerned, you are supposed to dump your own games, so we can't
 
 If present, the line `Verify the following romsets : <romset> <parent> <bios>` gives you the list of split romsets required by the game you are trying to run. This is mainly for reference since you might not be striving to use romsets in split format. The next few lines give you the list of files it couldn't find within those romsets.
 
-Otherwise, a `Romset is unknown` message means the romset couldn't be found by its filename in our database.
+Otherwise, a `Romset is unknown` message means the romset couldn't be found by its filename in our database, meaning it's either not supported at all or wrongly named.
 
-Both problems result from not reading the [arcade documentation](https://docs.libretro.com/guides/arcade-getting-started/#step-3-use-the-correct-version-romsets-for-that-emulator). Exceptionally there might be false positives due to your files being unreadable for some reason (file corruption during transfer, file permission, damaged disk drive, ...). This is a rabbit hole and something you should only concern yourself after using clrmamepro to verify your romsets.
+Both problems result from not reading the [arcade documentation](https://docs.libretro.com/guides/arcade-getting-started/#step-3-use-the-correct-version-romsets-for-that-emulator).
+Exceptionally there might be false positives due to your files being unreadable for some reason (file corruption during transfer, file permission, damaged disk drive, [retroarch regression](https://github.com/libretro/RetroArch/issues/18582), ...). This is usually a rabbit hole and something you should only concern yourself after using clrmamepro to verify your romsets.
 
 Rarely you could get a "Failed initializing driver" message, this is something you should report [here](https://github.com/finalburnneo/FBNeo/issues)
+
+### Is XXX supported ?
+
+You can check our wiki's [game list](https://wiki.neo-source.com/database/list).
+
+We don't accept requests for supporting a game, and questions regarding the lack of support for a game are also regarded as requesting for its support.
+One exception to that rule would be for consoles/computers we already support, and you should make that request [here](https://neo-source.com/index.php?topic=3656.0).
+Games running on already emulated arcade systems will also be tolerated, the most common case for this would be romhacks of already emulated games, don't ask if you are not absolutely sure.
 
 ### How can i run that romhack i found ?
 
 A lot of romhacks are supported natively, so your romhack might already be supported under a specific romset name.
 
-For the unsupported romhacks, there are 3 methods, but those romhacks are not allowed and must be disabled by toggling off the `Allow patched romsets` core option if you intend to use RetroAchievements : 
+For the unsupported romhacks, there are 3 methods, but those romhacks are not allowed if you intend to use RetroAchievements and must be disabled by toggling off `Quick Menu > Core Options > Allow patched romsets` : 
 
 #### Using the "patched" folder
 
 * Put the patched version of the romset into `SYSTEM_DIRECTORY/fbneo/patched`, this folder has special privileges allowing it to ignore crcs. Sizes and names still need to match the original romset though.
 * Optional : you could strip the patched version from any file that don't differ from the original romset.
-* Note : **The romset you must launch is still the original non-patched romset (its content will be overriden at runtime by the content of the patched one)**.
 
 #### Using IPS Patches
 
 * Put all IPS patch files (including: driver name directory/**.dat|**.ips) into the `SYSTEM_DIRECTORY/fbneo/ips/` folder.
-* IPS Patch will become available through core options (`Quick Menu > Core Options`) afterward. To apply them, you need to launch the game, enable them in core options, then use RetroArch's "restart" action.
+* IPS Patch will become available through core options (`Quick Menu > Core Options > IPS Patch`) afterward. To apply them, you need to launch the game, enable them in core options, then use RetroArch's "restart" action.
 * Note : To avoid competing with loaded games for startup privileges, IPS Patches is initially disabled by default.
 
 #### Using RomData
 
 * Put all RomData files (including: driver name directory/**.dat) into the `SYSTEM_DIRECTORY/fbneo/romdata/` folder
-* RomData will become available through core options (`Quick Menu > Core Options`) afterward. To apply them, you need to launch the game, enable them in core options, then use RetroArch's "restart" action.
+* RomData will become available through core options (`Quick Menu > Core Options > RomData`) afterward. To apply them, you need to launch the game, enable them in core options, then use RetroArch's "restart" action.
+
+Please note that all 3 methods still require that you launch the original non-patched romset, it will be patched/replaced at runtime.
 
 ### How can i run that unibios i bought from http://unibios.free.fr/ ?
 
@@ -370,10 +347,16 @@ Your hardware is probably too slow to run the game with your current settings. T
 * Try setting a value for frameskip in core options (note : "Fixed" frameskip is recommended, the other methods don't seem to be nearly as reliable).
 * Try lowering CPU clock in core options (note : some games don't support this feature).
 * Try lowering audio settings in the core options.
-* With m68k games (most boards from the late 80s and early 90s) on arm platforms, you can try enabling cyclone in core options, however this is really a last resort since some games won't work properly with this, furthermore it's causing savestates incompatibilities.
+* With m68k games (most boards from the late 80s and early 90s) on arm platforms, you can try enabling cyclone in core options as a last resort.
 * If it is not enough, upgrade/overclock your hardware, or use another core.
 
 We won't accept requests for "making the core faster", as far as we are concerned this core has a good balance between accuracy & speed, and for the most part will already run really well on low-end devices (rpi3, ...).
+
+Additional notes about cyclone:
+It is a dynamic recompiler for emulating the m68k cpu on arm 32-bits platform.
+Some games won't work with it, furthermore it's causing savestates incompatibilities.
+It is meant for older and ultra-low-end arm devices (the likes of rpi1), other arm devices really shouldn't use this (generally they are 64-bits hence can't).
+It is mostly unsupported (standalone and other platforms don't use this), so use it at your own risk. **Don't report issues if you are using it.**
 
 ### Why does game XXX have choppy sound ?
 
@@ -384,16 +367,15 @@ Most likely for the same reason as above.
 Overall, FBNeo is slower than old MAME version, because it's more accurate, meaning graphics, sound and gameplay are more likely to be faithful to the real machine.
 This libretro port also supports various features which are usually buggy or totally missing in MAME cores (runahead, netplay, rewind, retroachievements, ...), those features might require additional resources.
 
-### How do i launch a neogeo CD game ?
+### How do i launch a CD game ?
 
 There are several things to know :
 
 * You need to follow the instructions about [emulating consoles](#emulating-consoles-and-computers)
-* You need a copy of the `neocdz.zip` and `neogeo.zip` bioses
-* The supported format is single file MODE1/2352 cue/bin (the format where there is one .cue file with one single .bin file). Use "CDmage" to convert your dump if needed. **It must not be compressed**
+* You need the corresponding bioses in your FBNeo bios folder : `neocdz.zip` and `neogeo.zip` for neogeo CD, `scdsys.zip` for PCE CD
+* The image must not be compressed
 
-You can convert your unsupported dumps by following this tutorial :
-
+As of august 2026, all image formats should be supported. Previously you needed a MODE1/2352 DAO dump (one .cue file and **one** .bin file), and the following method could be used to convert them :
 * Get [CDMage 1.02.1 (beta)](https://www.videohelp.com/software/CDMage) (freeware & no ads). **Don't get CDMage 1.01.5, it doesn't have the "Save As" function**
 * File > Open > select your dump (NB : always choose the .cue file if there is one)
 * File > Save As > write the name of your new file
@@ -402,11 +384,11 @@ You can convert your unsupported dumps by following this tutorial :
 
 ### Why can't i launch Killer instinct ? I heard it's supported.
 
-That driver was disabled for now, it didn't meet our quality criteria.
+That driver was disabled, it didn't meet our quality criteria. There are no plans for fixing it at the moment.
 
 ### Where is the hires dipswitch on vector games ? It seems gone.
 
-It was streamlined into a global `Resolution` core option affecting all vector games at once, with new resolutions available.
+It was streamlined into a global `Video Settings > Resolution` core option affecting all vector games at once, with new resolutions available.
 
 For best visual results, it's recommended to match your screen's height, some examples using a 1080p screen :
 * for horizontal games, you'll want to use 1440x1080
@@ -424,19 +406,22 @@ If you are wondering why this isn't required for the MAME core, you can find mor
 
 Additionally :
 
-* If you are playing on a vertical screen, you'll want to use the `Vertical Mode` core option to rotate the display for your needs, it should also be possible to rotate display from `Settings > Video > Output > Video Rotation` but that method might handle the aspect ratio incorrectly.
+* If you are playing on a vertical screen, you'll want to use the `Video Settings > Vertical Mode` core option to rotate the display for your needs, it should also be possible to rotate display from `Settings > Video > Output > Video Rotation` but that method might handle the aspect ratio incorrectly.
 * If you are using a bezel pack, make sure it's compatible with FBNeo (apparently, some were written specifically to work with MAME's internal rotation) and to follow its official instructions. In some case it seems enabling `Settings > On-Screen Display > On-Screen Overlay > Auto-Scale Overlay` (`input_overlay_auto_scale = "true"` in `retroarch.cfg`) can help.
 
-### Why is the music high-pitched, too fast and/or different from upstream ?
+### Why is the music high-pitched, too fast and/or different from what i think it should be ?
 
-For better or worse, it was decided to use different default audio settings from standalone in the libretro port. 
+The first question you should be asking yourself is "what am i comparing this to ?", emulation is meant to be faithful to real hardware (here the original arcade board), not to some console port, remaster, other emulator, or ost.
+
+If you are comparing this to FBNeo standalone, you must be warned that the libretro port is using different default audio settings. 
 By default standalone has 44100 samplerate and both interpolations off, and that's what you should set in core options if you want the same audio output.
 
-You might also want to make sure you are running the game at the correct speed, most crt games don't run at 60Hz and if you want the proper refresh rate to be emulated you'll need to make sure `Force 60Hz` isn't enabled in core options and `Settings > Video > Synchronization > Sync to Exact Content Framerate` is enabled (`vrr_runloop_enable = "true"` in `retroarch.cfg`). Please note that your screen might not handle well the correct refresh rate, in which case you'll have to make a choice between smoothness and correct refresh rate.
+Last but not least, you might also want to make sure you are running the game at the correct speed, most crt games don't run at 60Hz and if you want the proper refresh rate to be emulated you'll need to make sure `Video Settings > Force 60Hz` isn't enabled in core options and `Settings > Video > Synchronization > Sync to Exact Content Framerate` is enabled (`vrr_runloop_enable = "true"` in `retroarch.cfg`). 
+Please note that it'll likely cause frame duping if your video hardware (video card, screen) is not compatible with VRR (Variable Refresh Rate), in which case you'll have to make a choice between animation smoothness and correct refresh rate.
 
 ### Why do i get a black screen and/or can't i change bios in neogeo games ?
 
-The `neogeo` romset is a collection of neogeo bioses, and most of them are considered as optional so they won't cause a "white screen" when missing. Only `MVS Asia/Europe ver. 6 (1 slot)` is mandatory.
+The `neogeo` romset is a collection of neogeo bioses, and most of them are considered optional so they won't cause a "white screen" when missing. Only `MVS Asia/Europe ver. 6 (1 slot)` is mandatory.
 
 However, having an incomplete romset can still cause various issues :
 
@@ -476,7 +461,21 @@ NVRAM/EEPROM are saved in the `SAVEFILES_DIRECTORY/fbneo` folder, and you can ge
 
 ### Should i use retroarch's analog-to-digital feature ?
 
-You should **NEVER** use that feature with this core, it already converts analog to digital and digital to analog internally. Exceptionally it might not do that conversion because each of those controls are already doing their own thing.
+You should **NEVER** use that feature with this core, it already converts analog to digital and digital to analog internally. Exceptionally it might not do that conversion because each of those controls are already doing their own thing, meaning you don't want that conversion either.
+
+### Why is my old savestate not working anymore after updating my core ?
+
+A core's savestates are only guaranteed to keep working as long as you NEVER update that core.
+Savestates are tied to how a game is emulated, and updating a core might significantly change how that game is emulated, breaking older savestates in the process.
+This does apply to any core, but is likely to be more frequent for actively developed multi-system emulators like FBNeo.
+You should be wary of updating your cores if this is a major concern for you.
+Note that rollback netplay with mismatching core versions can also be affected by this.
+
+### Why am i having trouble playing with a keyboard ?
+
+Keyboards, especially cheaper ones, are often affected by ghosting, which will prevent some key combinations from working and hinder your experience. You can test your keyboard [here](https://www.microsoft.com/applied-sciences/projects/anti-ghosting-demo).
+
+Additionally, keyboards are kind of unsuitable for arcade emulation, because they allow things that were impossible on real hardware, like pressing opposite directions. This commonly leads to problems while doing special moves involving opposite directions in fighting games. The FBNeo core has a core option at `Input Settings > SOCD Mode` to mitigate this, and some value might work better than another for your play style.
 
 ### Where is SYSTEM_DIRECTORY ?
 
@@ -486,6 +485,7 @@ Open your `retroarch.cfg` file and look for `system_directory`, or check `Settin
 
 - [Official FBNeo forum](https://neo-source.com/)
 - [Official FBNeo github repository](https://github.com/finalburnneo/FBNeo)
+- [Wiki and game list](https://wiki.neo-source.com/)
 - [Libretro FBNeo github repository](https://github.com/libretro/FBNeo)
 - [[GUIDE] Setting up RetroArch playlists with FBNeo](https://neo-source.com/index.php?topic=3725.0)
 - [Gameplay Videos](https://www.youtube.com/playlist?list=PLRbgg4gk_0IfsAHeGqGD-DkRzI87q7V_Q)
